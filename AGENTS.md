@@ -25,7 +25,7 @@ src/
   layouts/             — PublicLayout (site), AdminLayout (panel), BlankLayout (login, 404)
   pages/public/, pages/admin/
   types/               — hand-written mirrors of backend DTOs (keep in sync manually)
-vercel.json — Vercel build (pnpm 11), SPA rewrite, security and cache headers
+vercel.json — Vercel build (pnpm 11), proxy of backend routes to Railway, SPA rewrite, security and cache headers
 ```
 
 ## Admin session
@@ -93,3 +93,11 @@ updating the CSP**, or it breaks only in production. `frame-ancestors` and other
 - Editor uses `@tiptap/extension-typography` (only in edit mode): `--` → —, "…" → «…», `...` → …
 - `SITE_URL` (build env) fills absolute Open Graph URLs in `index.html`; `robots.txt` is generated at build and points
   to `${API_BASE_URL}/sitemap.xml`.
+
+## Same-site proxy (Vercel → Railway)
+
+`vercel.json` proxies `/api/*`, `/oauth2/*`, `/login/oauth2/*`, `/share/*` and `/sitemap.xml` to the Railway backend,
+and production sets `API_BASE_URL` to the front's own URL. The browser only ever talks to `canal-avuuna.vercel.app`, so
+the session cookie is first-party (`SameSite=Lax`): cross-site cookies (`vercel.app` → `railway.app`) were blocked by
+browsers and the admin got 401 after logging in. Keep proxy rules ABOVE the SPA catch-all. If the backend URL changes,
+update `vercel.json`. Backend `PUBLIC_URL` must be the front URL (OAuth callback goes through the proxy).
