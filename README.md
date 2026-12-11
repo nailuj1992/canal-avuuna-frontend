@@ -30,11 +30,15 @@ Toda la configuración está en `vercel.json`; en el panel de Vercel solo hay qu
 
 - **Project name:** `canal-avuuna` (la dirección queda `https://canal-avuuna.vercel.app`).
 - **Production branch:** `dev` (Settings → Git; por defecto Vercel usa `main`, que no existe).
-- **Variables de entorno:** `API_BASE_URL` = URL pública del back (sin barra final) y `SITE_URL` = URL pública del front.
+- **Variables de entorno:** `API_BASE_URL` y `SITE_URL`, las dos = URL pública del front
+  (`https://canal-avuuna.vercel.app`): el front llama a su mismo dominio y Vercel reenvía al back (ver abajo).
 
 `vercel.json` fija:
 
 - Instalación y build con pnpm 11.1.1 (la misma versión que la CI) y salida en `dist/spa`.
+- **Reenvío al back** de `/api/*`, `/oauth2/*`, `/login/oauth2/*`, `/share/*` y `/sitemap.xml` (Railway). Para el
+  navegador todo es el mismo sitio: la cookie de sesión es de primera parte (`SameSite=Lax`, funciona también en
+  Safari y con cookies de terceros bloqueadas) y no hace falta CORS. Si cambia la URL del back, cambiarla aquí.
 - Reescritura de toda ruta a `index.html` (SPA en modo history): recargar `/relatos/...` no da 404. Los archivos que
   existen (assets, logos, `robots.txt`) se sirven antes que la reescritura.
 - Cabeceras de seguridad que una `<meta>` CSP no puede llevar: `X-Frame-Options`, `frame-ancestors`, `nosniff`,
@@ -42,8 +46,5 @@ Toda la configuración está en `vercel.json`; en el panel de Vercel solo hay qu
 - Caché: un año para `/assets/*` (llevan hash en el nombre) y una semana para logos, iconos y `og-image.jpg` (sin
   hash: si cambian, renombrar el archivo).
 
-En el back (Railway) hay que poner la URL de Vercel en `FRONTEND_URL` y en `CORS_ALLOWED_ORIGINS`.
-
-**Cookie de sesión:** `*.vercel.app` y `*.up.railway.app` son sitios distintos, así que el navegador puede bloquear la
-cookie del panel (Safari lo hace por defecto). Lo recomendado es un dominio propio (p. ej. `canalavuuna.com` y
-`api.canalavuuna.com`).
+**En el back (Railway):** `PUBLIC_URL` y `FRONTEND_URL` = URL del front, `SESSION_COOKIE_SAMESITE=Lax`. La callback de
+la OAuth App de GitHub es `https://canal-avuuna.vercel.app/login/oauth2/code/github` (pasa por el reenvío).
