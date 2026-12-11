@@ -1,0 +1,115 @@
+import type { RouteRecordRaw } from 'vue-router'
+
+const routes: RouteRecordRaw[] = [
+  {
+    // Sitio publico: lo ve cualquiera, sin sesion.
+    path: '/',
+    component: () => import('layouts/PublicLayout.vue'),
+    children: [
+      { path: '', name: 'home', component: () => import('pages/public/HomePage.vue') },
+      {
+        path: 'enlaces',
+        name: 'links',
+        component: () => import('pages/public/LinksPage.vue'),
+        meta: { titleKey: 'links.title' },
+      },
+      {
+        path: 'videos',
+        name: 'videos',
+        component: () => import('pages/public/VideosPage.vue'),
+        meta: { titleKey: 'videos.title' },
+      },
+      {
+        path: 'videos/playlist/:playlistId',
+        name: 'playlist',
+        component: () => import('pages/public/PlaylistPage.vue'),
+        meta: { titleKey: 'videos.playlist' },
+      },
+      {
+        path: 'relatos',
+        name: 'stories',
+        component: () => import('pages/public/StoriesPage.vue'),
+        meta: { titleKey: 'stories.title' },
+      },
+      {
+        // El titulo lo pone la pagina con el del relato.
+        path: 'relatos/:storySlug',
+        name: 'story',
+        component: () => import('pages/public/StoryPage.vue'),
+        meta: { titleKey: 'stories.title' },
+      },
+      {
+        // El titulo lo pone la pagina con el del capitulo.
+        path: 'relatos/:storySlug/:bookSlug/:chapterSlug',
+        name: 'chapter',
+        component: () => import('pages/public/ChapterPage.vue'),
+        meta: { titleKey: 'stories.title' },
+      },
+    ],
+  },
+  {
+    path: '/admin/login',
+    component: () => import('layouts/BlankLayout.vue'),
+    meta: { guestOnly: true, titleKey: 'admin.login.title' },
+    children: [{ path: '', name: 'admin-login', component: () => import('pages/admin/AdminLoginPage.vue') }],
+  },
+  {
+    // Panel: solo con sesion de administrador (cookie del back). El guard lo comprueba con GET /api/admin/me.
+    path: '/admin',
+    component: () => import('layouts/AdminLayout.vue'),
+    meta: { requiresAdmin: true, titleKey: 'admin.title' },
+    children: [
+      { path: '', name: 'admin-home', component: () => import('pages/admin/AdminHomePage.vue') },
+      {
+        path: 'enlaces',
+        name: 'admin-links',
+        component: () => import('pages/admin/AdminLinksPage.vue'),
+        meta: { titleKey: 'links.admin.title' },
+      },
+      {
+        path: 'youtube',
+        name: 'admin-youtube',
+        component: () => import('pages/admin/AdminYoutubePage.vue'),
+        meta: { titleKey: 'youtube.admin.title' },
+      },
+      {
+        path: 'relatos',
+        name: 'admin-stories',
+        component: () => import('pages/admin/AdminStoriesPage.vue'),
+        meta: { titleKey: 'stories.admin.title' },
+      },
+      {
+        path: 'relatos/:storyId',
+        name: 'admin-story',
+        component: () => import('pages/admin/AdminStoryPage.vue'),
+        meta: { titleKey: 'stories.admin.title' },
+      },
+      {
+        path: 'relatos/:storyId/libro/:bookId/nuevo',
+        name: 'admin-chapter-new',
+        component: () => import('pages/admin/AdminChapterEditorPage.vue'),
+        meta: { titleKey: 'stories.admin.editorTitle' },
+      },
+      {
+        path: 'respaldos',
+        name: 'admin-backups',
+        component: () => import('pages/admin/AdminBackupsPage.vue'),
+        meta: { titleKey: 'backups.title' },
+      },
+      {
+        path: 'relatos/capitulo/:chapterId',
+        name: 'admin-chapter',
+        component: () => import('pages/admin/AdminChapterEditorPage.vue'),
+        meta: { titleKey: 'stories.admin.editorTitle' },
+      },
+    ],
+  },
+  {
+    path: '/:catchAll(.*)*',
+    component: () => import('layouts/BlankLayout.vue'),
+    meta: { titleKey: 'notFound.title' },
+    children: [{ path: '', component: () => import('pages/ErrorNotFound.vue') }],
+  },
+]
+
+export default routes

@@ -1,0 +1,21 @@
+{
+  "backups": {
+    "title": "Backups",
+    "subtitle": "Copies of the links and the stories (drafts included). Videos are not needed: they are synced again from YouTube.",
+    "loadError": "The backups could not be loaded.",
+    "now": {
+      "title": "Download a copy now",
+      "text": "A JSON file with everything stored in the database. Keep it wherever you like (your PC, Google Drive…).",
+      "download": "Download copy"
+    },
+    "saved": {
+      "title": "Automatic backups",
+      "text": "Every Sunday a copy is stored in a private Supabase bucket. The {keep} most recent are kept.",
+      "notConfigured": "Disabled: SUPABASE_URL and SUPABASE_SERVICE_KEY are missing in the backend. Meanwhile, use the direct download.",
+      "create": "Store one now",
+      "created": "Backup stored",
+      "empty": "No backups stored yet.",
+      "download": "Download the backup from {date}"
+    }
+  }
+}

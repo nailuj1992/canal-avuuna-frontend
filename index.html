@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <title>Avuuna &amp; Náiluj</title>
+    <meta
+      name="description"
+      content="Avuuna &amp; Náiluj: enlaces oficiales, videos del canal y los relatos de Avuuna."
+    />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#140f1f" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <!-- Vista previa al compartir la portada. Los capitulos tienen la suya en el back (/share/...). -->
+    <meta property="og:site_name" content="Avuuna &amp; Náiluj" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:title" content="Avuuna &amp; Náiluj" />
+    <meta property="og:description" content="Enlaces oficiales, videos del canal y los relatos de Avuuna." />
+    <meta property="og:image" content="<%= siteUrl %>/og-image.jpg" />
+    <% if (siteUrl) { %><meta property="og:url" content="<%= siteUrl %>/" /><% } %>
+    <meta name="twitter:card" content="summary" />
+    <% if (ctx.prod) { %>
+    <!--
+      Content-Security-Policy solo en la build de produccion (el servidor de desarrollo necesita scripts en linea).
+      Limita de donde puede cargar y a donde puede conectar la pagina: un XSS no puede ejecutar scripts de terceros
+      ni enviar datos a otro servidor. style-src permite 'unsafe-inline' porque Quasar escribe estilos en linea.
+      img-src: avatares de GitHub (panel), miniaturas de YouTube (catalogo) e imagenes de los relatos (Supabase Storage). frame-src: reproductor de YouTube. frame-ancestors y demas cabeceras
+      van en public/_headers (Cloudflare Pages).
+    -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://avatars.githubusercontent.com https://i.ytimg.com https://*.supabase.co; font-src 'self' data:; connect-src 'self' <%= apiOrigin %>; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'"
+    />
+    <% } %>
+  </head>
+  <body>
+    <!-- quasar:entry-point -->
+  </body>
+</html>

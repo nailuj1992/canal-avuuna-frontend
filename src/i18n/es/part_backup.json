@@ -1,0 +1,21 @@
+{
+  "backups": {
+    "title": "Respaldos",
+    "subtitle": "Copias de los enlaces y de los relatos (con borradores). Los videos no hacen falta: se vuelven a sincronizar desde YouTube.",
+    "loadError": "No se pudieron cargar los respaldos.",
+    "now": {
+      "title": "Descargar una copia ahora",
+      "text": "Un archivo JSON con todo lo que vive en la base de datos. Guárdalo donde quieras (tu PC, Google Drive…).",
+      "download": "Descargar copia"
+    },
+    "saved": {
+      "title": "Respaldos automáticos",
+      "text": "Cada domingo se guarda una copia en un bucket privado de Supabase. Se conservan las {keep} más recientes.",
+      "notConfigured": "Desactivados: faltan SUPABASE_URL y SUPABASE_SERVICE_KEY en el back. Mientras tanto, usa la descarga directa.",
+      "create": "Guardar uno ahora",
+      "created": "Respaldo guardado",
+      "empty": "Todavía no hay respaldos guardados.",
+      "download": "Descargar el respaldo del {date}"
+    }
+  }
+}

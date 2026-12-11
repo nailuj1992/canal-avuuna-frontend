@@ -1,0 +1,317 @@
+// Canal Avuuna: estilos globales. Identidad: violeta draenei + dorado de la Luz, oscuro por defecto.
+
+:root {
+  --ca-bg: #faf8fd;
+  --ca-bg-soft: #f3eff9;
+  --ca-card: #ffffff;
+  --ca-text: #241a35;
+  --ca-muted: #6b5d85;
+  --ca-border: #e4dcf0;
+  --ca-primary: #6b3fa0;
+  --ca-gold: #a8761c;
+  --ca-glow: radial-gradient(ellipse at 50% 0%, rgba(232, 184, 74, 0.22) 0%, rgba(107, 63, 160, 0.1) 45%, transparent 75%);
+  --ca-shadow: 0 10px 30px rgba(74, 40, 120, 0.12);
+  --ca-radius: 14px;
+}
+
+.body--dark {
+  --ca-bg: #120d1c;
+  --ca-bg-soft: #0e0a17;
+  --ca-card: #1d1530;
+  --ca-text: #ece6f7;
+  --ca-muted: #a99cc4;
+  --ca-border: #33284a;
+  --ca-primary: #b39af0;
+  --ca-gold: #e8b84a;
+  --ca-glow: radial-gradient(ellipse at 50% 0%, rgba(232, 184, 74, 0.18) 0%, rgba(155, 123, 234, 0.12) 40%, transparent 75%);
+  --ca-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+
+  // Botones y textos "primary" legibles sobre fondo oscuro.
+  --q-primary: #b39af0;
+  --q-secondary: #e8b84a;
+
+  .q-card,
+  .q-menu,
+  .q-dialog__inner > .q-card {
+    background: var(--ca-card);
+  }
+}
+
+body {
+  color: var(--ca-text);
+  background: var(--ca-bg);
+}
+
+.q-layout,
+.q-page-container {
+  background: transparent;
+}
+
+a {
+  color: var(--ca-primary);
+}
+
+.text-muted {
+  color: var(--ca-muted);
+}
+
+.text-gold {
+  color: var(--ca-gold);
+}
+
+// ---- Marca ------------------------------------------------------------------------------------------------------
+.app-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: 0.01em;
+  color: var(--ca-text);
+  text-decoration: none;
+
+  img {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1.5px solid var(--ca-gold);
+  }
+}
+
+// ---- Cabecera y pie ---------------------------------------------------------------------------------------------
+.app-header {
+  background: color-mix(in srgb, var(--ca-bg) 85%, transparent);
+  backdrop-filter: blur(10px);
+  color: var(--ca-text);
+  border-bottom: 1px solid var(--ca-border);
+}
+
+.app-nav-link {
+  color: var(--ca-muted);
+  font-weight: 600;
+  text-decoration: none;
+  padding: 6px 12px;
+  border-radius: 8px;
+
+  &:hover,
+  &.router-link-active {
+    color: var(--ca-text);
+    background: color-mix(in srgb, var(--ca-primary) 14%, transparent);
+  }
+
+  &.router-link-exact-active {
+    color: var(--ca-gold);
+  }
+}
+
+.app-footer {
+  border-top: 1px solid var(--ca-border);
+  color: var(--ca-muted);
+  font-size: 0.8rem;
+}
+
+// ---- Tarjetas ---------------------------------------------------------------------------------------------------
+.ca-card {
+  background: var(--ca-card);
+  border: 1px solid var(--ca-border);
+  border-radius: var(--ca-radius);
+  box-shadow: var(--ca-shadow);
+}
+
+.ca-section-card {
+  display: block;
+  height: 100%;
+  padding: 24px;
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+
+  &:hover,
+  &:focus-visible {
+    transform: translateY(-3px);
+    border-color: var(--ca-gold);
+  }
+}
+
+// ---- Portada ----------------------------------------------------------------------------------------------------
+.ca-hero {
+  background: var(--ca-glow);
+  text-align: center;
+  padding: 40px 16px 24px;
+
+  &__logo {
+    display: block;
+    width: 128px;
+    height: 128px;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--ca-gold);
+    box-shadow: var(--ca-shadow);
+  }
+
+  &__name {
+    font-size: clamp(1.9rem, 5vw, 2.6rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    margin: 0 0 8px;
+  }
+
+  &__kicker {
+    color: var(--ca-gold);
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-size: 0.78rem;
+  }
+
+  &__quote {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(1.1rem, 3vw, 1.35rem);
+    line-height: 1.4;
+    font-style: italic;
+    color: var(--ca-muted);
+    max-width: 620px;
+    margin: 12px auto 0;
+  }
+
+  &__source {
+    color: var(--ca-muted);
+    font-style: italic;
+  }
+
+  &__intro {
+    color: var(--ca-muted);
+    max-width: 640px;
+    margin: 28px auto 0;
+    font-size: 1.05rem;
+  }
+}
+
+.ca-page {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+.text-h4,
+.text-h5 {
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+/* Texto de los capitulos: el mismo estilo en el editor del panel y en la lectura publica. */
+.chapter-text {
+  font-family: Georgia, 'Iowan Old Style', 'Times New Roman', serif;
+  font-size: 1.15rem;
+  line-height: 1.8;
+  color: var(--ca-text);
+
+  p {
+    margin: 0 0 1.1em;
+  }
+
+  h2,
+  h3 {
+    font-family: inherit;
+    line-height: 1.3;
+    margin: 1.6em 0 0.6em;
+  }
+
+  h2 {
+    font-size: 1.6rem;
+  }
+
+  h3 {
+    font-size: 1.3rem;
+  }
+
+  blockquote {
+    margin: 1.4em 0;
+    padding: 0.2em 0 0.2em 1.2em;
+    border-left: 3px solid var(--ca-gold);
+    color: var(--ca-muted);
+    font-style: italic;
+  }
+
+  ul,
+  ol {
+    padding-left: 1.6em;
+    margin: 0 0 1.1em;
+  }
+
+  hr {
+    border: none;
+    height: auto;
+    overflow: visible;
+    text-align: center;
+    margin: 2em 0;
+
+    &::after {
+      content: '✦ ✦ ✦';
+      color: var(--ca-gold);
+      letter-spacing: 0.6em;
+    }
+  }
+
+  /* Solo al editar: en la lectura publica el editor es de solo lectura y no debe marcar nada. */
+  .ProseMirror[contenteditable='true'] .ProseMirror-selectednode {
+    outline: 2px solid var(--ca-primary);
+  }
+
+  /* Imagenes: a un lado flotan y el texto las rodea; centradas o a todo el ancho van solas. */
+  .story-image {
+    margin: 0.4em 0 1.1em;
+    width: var(--story-image-width, 60%);
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+    }
+  }
+
+  .story-image--left {
+    float: left;
+    margin-right: 1.4em;
+  }
+
+  .story-image--right {
+    float: right;
+    margin-left: 1.4em;
+  }
+
+  .story-image--center {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .story-image--full {
+    width: 100%;
+  }
+
+  /* Un titulo, cita o separador no queda pegado al lado de una imagen flotante: empieza debajo. */
+  h2,
+  h3,
+  hr {
+    clear: both;
+  }
+
+  &::after {
+    content: '';
+    display: block;
+    clear: both;
+  }
+
+  @media (max-width: 599px) {
+    .story-image {
+      float: none;
+      width: 100%;
+      margin-left: 0;
+      margin-right: 0;
+    }
+  }
+}

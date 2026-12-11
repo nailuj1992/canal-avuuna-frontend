@@ -1,0 +1,57 @@
+{
+  "videos": {
+    "title": "Videos del canal",
+    "summary": "{videos} videos · {shorts} Shorts · {playlists} playlists",
+    "openChannel": "Ver el canal en YouTube",
+    "tabs": {
+      "videos": "Videos",
+      "shorts": "Shorts",
+      "playlists": "Playlists"
+    },
+    "newestFirst": "Más recientes primero",
+    "oldestFirst": "Más antiguos primero",
+    "loadMore": "Cargar más",
+    "loadError": "No se pudieron cargar los videos.",
+    "noVideos": "Todavía no hay videos.",
+    "noShorts": "Todavía no hay Shorts.",
+    "noPlaylists": "Todavía no hay playlists.",
+    "views": "{count} vistas",
+    "videoCount": "Sin videos | 1 video | {count} videos",
+    "watchOnYoutube": "Ver en YouTube",
+    "close": "Cerrar",
+    "lastSynced": "Actualizado el {date}",
+    "playlist": "Playlist",
+    "backToPlaylists": "Todas las playlists",
+    "playlistNotFound": "Esta playlist ya no existe."
+  },
+  "youtube": {
+    "admin": {
+      "title": "YouTube",
+      "subtitle": "El catálogo se copia del canal una vez al día. Aquí puedes forzar una sincronización.",
+      "syncNow": "Sincronizar ahora",
+      "syncing": "Sincronizando…",
+      "loadError": "No se pudo consultar el estado de la sincronización.",
+      "notConfigured": "La sincronización está desactivada: define {vars} en las variables del back.",
+      "videos": "Videos",
+      "shorts": "Shorts",
+      "playlists": "Playlists",
+      "latestRun": "Última sincronización",
+      "neverRun": "Aún no se ha sincronizado nunca.",
+      "took": "{seconds} s",
+      "result": "{videos} videos, {shorts} Shorts y {playlists} playlists.",
+      "lastSuccess": "Última sincronización correcta: {date}",
+      "schedule": "Automática una vez al día (por defecto a las 04:00, hora de Colombia).",
+      "finished": "Sincronización terminada",
+      "failedRun": "La sincronización falló",
+      "status": {
+        "RUNNING": "En curso",
+        "SUCCESS": "Correcta",
+        "FAILED": "Fallida"
+      },
+      "trigger": {
+        "SCHEDULED": "Automática",
+        "MANUAL": "Manual"
+      }
+    }
+  }
+}

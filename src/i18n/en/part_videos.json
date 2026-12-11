@@ -1,0 +1,57 @@
+{
+  "videos": {
+    "title": "Channel videos",
+    "summary": "{videos} videos · {shorts} Shorts · {playlists} playlists",
+    "openChannel": "Open the channel on YouTube",
+    "tabs": {
+      "videos": "Videos",
+      "shorts": "Shorts",
+      "playlists": "Playlists"
+    },
+    "newestFirst": "Newest first",
+    "oldestFirst": "Oldest first",
+    "loadMore": "Load more",
+    "loadError": "The videos could not be loaded.",
+    "noVideos": "No videos yet.",
+    "noShorts": "No Shorts yet.",
+    "noPlaylists": "No playlists yet.",
+    "views": "{count} views",
+    "videoCount": "No videos | 1 video | {count} videos",
+    "watchOnYoutube": "Watch on YouTube",
+    "close": "Close",
+    "lastSynced": "Updated {date}",
+    "playlist": "Playlist",
+    "backToPlaylists": "All playlists",
+    "playlistNotFound": "This playlist no longer exists."
+  },
+  "youtube": {
+    "admin": {
+      "title": "YouTube",
+      "subtitle": "The catalog is copied from the channel once a day. You can force a sync here.",
+      "syncNow": "Sync now",
+      "syncing": "Syncing…",
+      "loadError": "The sync status could not be loaded.",
+      "notConfigured": "Sync is disabled: set {vars} in the backend variables.",
+      "videos": "Videos",
+      "shorts": "Shorts",
+      "playlists": "Playlists",
+      "latestRun": "Latest sync",
+      "neverRun": "It has never been synced.",
+      "took": "{seconds} s",
+      "result": "{videos} videos, {shorts} Shorts and {playlists} playlists.",
+      "lastSuccess": "Last successful sync: {date}",
+      "schedule": "Automatic once a day (09:00 UTC by default).",
+      "finished": "Sync finished",
+      "failedRun": "The sync failed",
+      "status": {
+        "RUNNING": "Running",
+        "SUCCESS": "Succeeded",
+        "FAILED": "Failed"
+      },
+      "trigger": {
+        "SCHEDULED": "Automatic",
+        "MANUAL": "Manual"
+      }
+    }
+  }
+}

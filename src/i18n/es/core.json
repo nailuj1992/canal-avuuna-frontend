@@ -1,0 +1,74 @@
+{
+  "site": {
+    "name": "Avuuna & Náiluj",
+    "tagline": "Videos, relatos y enlaces oficiales del canal"
+  },
+  "nav": {
+    "home": "Inicio",
+    "links": "Enlaces",
+    "videos": "Videos",
+    "stories": "Relatos",
+    "menu": "Menú",
+    "admin": "Panel"
+  },
+  "home": {
+    "kicker": "Avuuna · El Legado de la Luz",
+    "title": "La Luz no me enseñó a vivir sin perder.",
+    "cards": {
+      "videos": "Los videos del canal en orden cronológico, por playlist y los Shorts.",
+      "stories": "Los relatos de Avuuna: cada uno con su prólogo, sus libros y su epílogo."
+    },
+    "explore": "Ver",
+    "logoAlt": "Avuuna y Náiluj"
+  },
+  "comingSoon": {
+    "badge": "Próximamente",
+    "text": "Esta sección está en construcción. Vuelve pronto."
+  },
+  "theme": {
+    "toLight": "Cambiar a tema claro",
+    "toDark": "Cambiar a tema oscuro"
+  },
+  "language": {
+    "label": "Idioma",
+    "es": "ES",
+    "en": "EN"
+  },
+  "admin": {
+    "title": "Panel de administración",
+    "signedInAs": "Sesión iniciada como {name}",
+    "logout": "Cerrar sesión",
+    "viewSite": "Ver el sitio",
+    "welcome": "Hola, {name}",
+    "welcomeText": "Desde aquí gestionas los enlaces, los relatos y la sincronización con YouTube.",
+    "sections": {
+      "links": "Enlaces",
+      "stories": "Relatos",
+      "youtube": "YouTube",
+      "backups": "Respaldos"
+    },
+    "login": {
+      "title": "Panel de Avuuna & Náiluj",
+      "text": "Solo las cuentas de GitHub autorizadas pueden entrar.",
+      "button": "Entrar con GitHub",
+      "errors": {
+        "not_allowed": "Esa cuenta de GitHub no tiene permiso para administrar el sitio.",
+        "oauth_failed": "No se pudo completar el inicio de sesión con GitHub. Inténtalo de nuevo.",
+        "unknown": "No se pudo iniciar sesión."
+      }
+    }
+  },
+  "errors": {
+    "sessionExpired": "Tu sesión terminó. Vuelve a entrar con GitHub.",
+    "network": "No se pudo conectar con el servidor.",
+    "generic": "Algo salió mal. Inténtalo de nuevo."
+  },
+  "notFound": {
+    "title": "Página no encontrada",
+    "text": "Este camino no lleva a ninguna parte.",
+    "back": "Volver al inicio"
+  },
+  "footer": {
+    "fanContent": "Avuuna es una historia de fan ambientada en el universo de World of Warcraft®. World of Warcraft es una marca de Blizzard Entertainment, Inc. Este sitio no está afiliado a Blizzard."
+  }
+}

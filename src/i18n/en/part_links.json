@@ -1,0 +1,46 @@
+{
+  "common": {
+    "cancel": "Cancel",
+    "save": "Save",
+    "edit": "Edit",
+    "delete": "Delete",
+    "retry": "Retry"
+  },
+  "links": {
+    "title": "Official links",
+    "subtitle": "Every network and channel where you can find me.",
+    "empty": "No links published yet.",
+    "loadError": "The links could not be loaded.",
+    "retry": "Retry",
+    "opensInNewTab": "(opens in a new tab)",
+    "admin": {
+      "title": "Links",
+      "subtitle": "Order, hide or edit the links on the public page.",
+      "add": "New link",
+      "empty": "No links yet. Create the first one with “New link”.",
+      "newTitle": "New link",
+      "editTitle": "Edit link",
+      "platform": "Platform",
+      "otherPlatform": "Other",
+      "label": "Display name",
+      "url": "URL (https)",
+      "description": "Description (optional)",
+      "descriptionHint": "One line under the name, e.g. “Live Tuesday to Thursday”.",
+      "visible": "Visible on the public page",
+      "visibleFor": "Visible: {name}",
+      "required": "Required",
+      "httpsOnly": "Must be an https:// address",
+      "hidden": "Hidden",
+      "hide": "Hide from the public page",
+      "show": "Show on the public page",
+      "moveUp": "Move {name} up",
+      "moveDown": "Move {name} down",
+      "created": "Link created",
+      "updated": "Link updated",
+      "deleted": "Link deleted",
+      "reordered": "Order saved",
+      "deleteTitle": "Delete link",
+      "deleteText": "Delete “{name}”? This cannot be undone; to just remove it from the page, hide it."
+    }
+  }
+}

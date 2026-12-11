@@ -1,0 +1,95 @@
+# AGENTS.md — Canal Avuuna frontend
+
+Public site name: **Avuuna & Náiluj** (as on the YouTube channel; "Canal Avuuna" is only the project/repo name). Logo: `public/logo-96.webp` / `logo-320.webp`, favicons `favicon-32.png` and `apple-touch-icon.png`, generated from `img/Fondo Perfil.jpg`. The home page shows the official links directly (`components/links/LinksList.vue`), then Videos and Stories.
+
+Quasar 2 SPA (Vue 3 `<script setup lang="ts">`, `@quasar/app-vite`), Pinia, vue-i18n v11, axios. Same conventions as the
+DocFlow frontend. Deployed as static files on **Cloudflare Pages**; the API is the Spring Boot backend on Railway.
+
+## Rules
+
+- **pnpm only** (v11), Node 22. Before finishing a change: `pnpm run lint`, `pnpm run typecheck`, `pnpm run build`.
+- Every page lives under a layout with a `<q-layout>` (PublicLayout, AdminLayout, BlankLayout).
+- All UI text goes through i18n (`src/i18n/{es,en}/*.json`, aggregated by `index.ts`). **Spanish is the default**;
+  every key must exist in both catalogs.
+- Never commit `.env`. Single branch `dev` (default, deploys to Cloudflare Pages), protected: changes only via pull request from feature/, fix/, chore/, docs/ or refactor/ branches. Commit only when asked.
+
+## Layout
+
+```
+src/
+  boot/axios.ts        — `api` instance (withCredentials, Accept-Language), GITHUB_LOGIN_URL, session-lost handling
+  boot/i18n.ts, theme.ts
+  i18n/                — index.ts (createI18n, default es), locale.ts (applyLocale / chooseLocale)
+  router/              — routes.ts (table) + index.ts (guard, RouteMeta typing)
+  stores/admin-store.ts — admin session (profile from GET /api/admin/me)
+  layouts/             — PublicLayout (site), AdminLayout (panel), BlankLayout (login, 404)
+  pages/public/, pages/admin/
+  types/               — hand-written mirrors of backend DTOs (keep in sync manually)
+public/_redirects, _headers — Cloudflare Pages SPA fallback and security headers
+```
+
+## Admin session
+
+- The backend sets an **HttpOnly cookie** (`ca_session`) after GitHub OAuth. JavaScript never sees a token: nothing is
+  stored in localStorage, no `Authorization` header is sent. `withCredentials: true` on `api` is mandatory.
+- Login = full-page navigation to `${API_BASE_URL}/oauth2/authorization/github`. The backend redirects back to
+  `/admin` (success) or `/admin/login?error=not_allowed|oauth_failed`. Only known error codes are shown.
+- Router guard: routes with `meta.requiresAdmin` call `admin.ensureChecked()` (one `GET /api/admin/me` per page load);
+  `guestOnly` (login) redirects to the panel when a session exists. **Public routes never call the admin API.**
+- `boot/axios.ts`: a 401, or 403 `ADM-0403` (account removed from the allowlist), from any `/api/admin/*` call except
+  `/me` ends the session locally and goes to `/admin/login`. Other 403s (e.g. `ADM-0405`, origin not allowed) are
+  request errors, not session loss.
+- Writes to `/api/admin/**` must come from an origin listed in the backend's `CORS_ALLOWED_ORIGINS`.
+
+## Links (phase 3)
+
+- Public `/enlaces` (`pages/public/LinksPage.vue`) reads `GET /api/public/links`; admin `/admin/enlaces`
+  (`pages/admin/AdminLinksPage.vue` + `components/links/LinkFormDialog.vue`) uses `/api/admin/links`.
+- `components/links/platforms.ts` maps each backend `Platform` to name, brand color and icon (Font Awesome 6 SVG
+  from `@quasar/extras`, no font files; Kick has its own path). A new backend platform needs an entry here.
+- URLs are https-only on both sides (`isHttpsUrl` mirrors the backend `LinkDraft` check). Public links open with
+  `rel="noopener noreferrer me"`.
+- After every admin write the list is re-fetched; one write at a time (`busy`), since reordering sends the full id list.
+
+## Videos (phase 4)
+
+- Public `/videos` (`pages/public/VideosPage.vue`): tabs Videos / Shorts / Playlists and the order live in the URL
+  query (`?tab=shorts&order=oldest`). Paginated with "load more" (`GET /api/public/videos`); stale responses from a
+  previous tab are dropped (`requestId`). `/videos/playlist/:playlistId` shows one playlist in YouTube order.
+- Videos play in a dialog with the `youtube-nocookie.com` embed (`components/videos/VideoPlayerDialog.vue`); the id is
+  validated (`isVideoId`) before building the URL. CSP: `frame-src https://www.youtube-nocookie.com`, thumbnails from
+  `i.ytimg.com`.
+- Admin `/admin/youtube`: status + "Sync now"; polls `/api/admin/youtube/status` every 3 s while a run is in progress.
+
+## Stories (phase 5)
+
+- Stories → books (prologue, books, epilogue) → chapters. Public: `/relatos` (stories), `/relatos/:storySlug` (its books
+  and chapters), `/relatos/:storySlug/:bookSlug/:chapterSlug` (reading, prev/next within the story). Admin:
+  `/admin/relatos` (stories), `/admin/relatos/:storyId` (books and chapters), `/admin/relatos/:storyId/libro/:bookId/nuevo`,
+  `/admin/relatos/capitulo/:chapterId`. Only BOOK-kind books get move buttons; prologue/epilogue options are disabled
+  in `BookFormDialog` when the story already has one.
+- `components/stories/extensions.ts` is the single Tiptap schema for the editor (`ChapterEditor.vue`) and the reader
+  (`ChapterContent.vue`, a read-only editor: no `v-html`). The back accepts only those nodes/marks
+  (`TiptapDocument`): keep both in sync.
+- The editor sends the loaded `version` on save (409 = edited elsewhere), warns on leaving with unsaved changes, saves
+  with Ctrl+S, and saves before opening the publication dialog. Scheduling uses `<input type="datetime-local">` in the
+  browser's time zone, sent as UTC ISO.
+- Images: `story-image.ts` (node `image`; parses only its own `figure.story-image`, so pasted external images are
+  dropped). Upload via `POST /api/admin/images`, then align left/right (float, text wraps), center or full and size
+  S/M/L from the image bar. Under 600 px every image is full width. CSP `img-src` allows `https://*.supabase.co`.
+
+## Content-Security-Policy
+
+`index.html` adds a CSP `<meta>` only in production builds. `connect-src` = self + `API_BASE_URL`; `img-src` allows
+GitHub avatars and YouTube thumbnails (`i.ytimg.com`). **Adding a new external host (script, font, image, API) means
+updating the CSP**, or it breaks only in production. `frame-ancestors` and other headers live in `public/_headers`.
+
+## Phase 6 (polish)
+
+- `/admin/respaldos`: backups page. Admin downloads go through `composables/download.ts` (axios blob + cookie), never
+  a plain `<a href>` to the API (the session cookie would not be sent cross-origin).
+- Chapter "Compartir" shares the BACKEND `/share/...` URL (Open Graph for bots), not the front URL.
+- Reading progress per story in localStorage (`components/stories/progress.ts`), shown as "Continuar" on the story page.
+- Editor uses `@tiptap/extension-typography` (only in edit mode): `--` → —, "…" → «…», `...` → …
+- `SITE_URL` (build env) fills absolute Open Graph URLs in `index.html`; `robots.txt` is generated at build and points
+  to `${API_BASE_URL}/sitemap.xml`.

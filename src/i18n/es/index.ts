@@ -1,0 +1,13 @@
+import core from './core.json'
+import part_links from './part_links.json'
+import part_videos from './part_videos.json'
+import part_stories from './part_stories.json'
+import part_backup from './part_backup.json'
+
+export default {
+  ...core,
+  ...part_links,
+  ...part_videos,
+  ...part_stories,
+  ...part_backup,
+}

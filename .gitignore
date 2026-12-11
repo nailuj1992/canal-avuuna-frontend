@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Quasar/Vite build output
+dist/
+.quasar/
+
+# Local env
+.env
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editor/OS
+.DS_Store
+.idea/
+.vscode/
+
+.claude/

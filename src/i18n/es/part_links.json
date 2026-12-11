@@ -1,0 +1,46 @@
+{
+  "common": {
+    "cancel": "Cancelar",
+    "save": "Guardar",
+    "edit": "Editar",
+    "delete": "Eliminar",
+    "retry": "Reintentar"
+  },
+  "links": {
+    "title": "Enlaces oficiales",
+    "subtitle": "Todas las redes y canales donde encontrarme.",
+    "empty": "Todavía no hay enlaces publicados.",
+    "loadError": "No se pudieron cargar los enlaces.",
+    "retry": "Reintentar",
+    "opensInNewTab": "(se abre en una pestaña nueva)",
+    "admin": {
+      "title": "Enlaces",
+      "subtitle": "Ordena, oculta o edita los enlaces de la página pública.",
+      "add": "Nuevo enlace",
+      "empty": "Aún no hay enlaces. Crea el primero con «Nuevo enlace».",
+      "newTitle": "Nuevo enlace",
+      "editTitle": "Editar enlace",
+      "platform": "Plataforma",
+      "otherPlatform": "Otro",
+      "label": "Nombre visible",
+      "url": "URL (https)",
+      "description": "Descripción (opcional)",
+      "descriptionHint": "Una línea bajo el nombre, p. ej. «Directos de martes a jueves».",
+      "visible": "Visible en la página pública",
+      "visibleFor": "Visible: {name}",
+      "required": "Obligatorio",
+      "httpsOnly": "Debe ser una dirección https://",
+      "hidden": "Oculto",
+      "hide": "Ocultar de la página pública",
+      "show": "Mostrar en la página pública",
+      "moveUp": "Subir {name}",
+      "moveDown": "Bajar {name}",
+      "created": "Enlace creado",
+      "updated": "Enlace actualizado",
+      "deleted": "Enlace eliminado",
+      "reordered": "Orden guardado",
+      "deleteTitle": "Eliminar enlace",
+      "deleteText": "¿Eliminar «{name}»? No se puede deshacer; si solo quieres quitarlo de la página, ocúltalo."
+    }
+  }
+}
