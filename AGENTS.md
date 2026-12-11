@@ -3,7 +3,7 @@
 Public site name: **Avuuna & Náiluj** (as on the YouTube channel; "Canal Avuuna" is only the project/repo name). Logo: `public/logo-96.webp` / `logo-320.webp`, favicons `favicon-32.png` and `apple-touch-icon.png`, generated from `img/Fondo Perfil.jpg`. The home page shows the official links directly (`components/links/LinksList.vue`), then Videos and Stories.
 
 Quasar 2 SPA (Vue 3 `<script setup lang="ts">`, `@quasar/app-vite`), Pinia, vue-i18n v11, axios. Same conventions as the
-DocFlow frontend. Deployed as static files on **Cloudflare Pages**; the API is the Spring Boot backend on Railway.
+DocFlow frontend. Deployed as static files on **Vercel** (`vercel.json`); the API is the Spring Boot backend on Railway.
 
 ## Rules
 
@@ -11,7 +11,7 @@ DocFlow frontend. Deployed as static files on **Cloudflare Pages**; the API is t
 - Every page lives under a layout with a `<q-layout>` (PublicLayout, AdminLayout, BlankLayout).
 - All UI text goes through i18n (`src/i18n/{es,en}/*.json`, aggregated by `index.ts`). **Spanish is the default**;
   every key must exist in both catalogs.
-- Never commit `.env`. Single branch `dev` (default, deploys to Cloudflare Pages), protected: changes only via pull request from feature/, fix/, chore/, docs/ or refactor/ branches. Commit only when asked.
+- Never commit `.env`. Single branch `dev` (default, deploys to Vercel), protected: changes only via pull request from feature/, fix/, chore/, docs/ or refactor/ branches. Commit only when asked.
 
 ## Layout
 
@@ -25,7 +25,7 @@ src/
   layouts/             — PublicLayout (site), AdminLayout (panel), BlankLayout (login, 404)
   pages/public/, pages/admin/
   types/               — hand-written mirrors of backend DTOs (keep in sync manually)
-public/_redirects, _headers — Cloudflare Pages SPA fallback and security headers
+vercel.json — Vercel build (pnpm 11), SPA rewrite, security and cache headers
 ```
 
 ## Admin session
@@ -82,7 +82,7 @@ public/_redirects, _headers — Cloudflare Pages SPA fallback and security heade
 
 `index.html` adds a CSP `<meta>` only in production builds. `connect-src` = self + `API_BASE_URL`; `img-src` allows
 GitHub avatars and YouTube thumbnails (`i.ytimg.com`). **Adding a new external host (script, font, image, API) means
-updating the CSP**, or it breaks only in production. `frame-ancestors` and other headers live in `public/_headers`.
+updating the CSP**, or it breaks only in production. `frame-ancestors` and other headers live in `vercel.json`.
 
 ## Phase 6 (polish)
 
