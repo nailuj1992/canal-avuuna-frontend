@@ -1,0 +1,46 @@
+{
+  "discord": {
+    "title": "Discord",
+    "subtitle": "Every new chapter is announced in a channel of your Discord server when it comes out (at its scheduled time or when published now).",
+    "loadError": "Could not load the Discord status.",
+    "notConfigured": "The backend has no Discord application: set {vars} (see README).",
+    "notConnected": {
+      "title": "No channel connected",
+      "text": "When connecting, Discord asks you to pick the server and the channel. You need permission to manage webhooks on that server."
+    },
+    "connect": "Connect with Discord",
+    "change": "Change channel",
+    "channel": "Connected channel",
+    "webhook": "Webhook “{name}”",
+    "connectedAt": "Connected on {date}",
+    "openChannel": "Open channel in Discord",
+    "lastError": "The last message failed ({date}): {error}",
+    "role": {
+      "label": "Role to mention (optional)",
+      "hint": "Numeric role id (Discord developer mode → right-click the role → Copy ID). Empty = nobody is mentioned.",
+      "invalid": "Digits only",
+      "save": "Save",
+      "saved": "Role saved"
+    },
+    "test": "Send test message",
+    "testSent": "Test message sent: check the channel",
+    "disconnect": "Disconnect",
+    "disconnectTitle": "Disconnect Discord",
+    "disconnectText": "New chapters will no longer be announced and the channel webhook will be deleted. You can connect it again at any time.",
+    "disconnected": "Discord disconnected",
+    "connected": "Discord channel connected",
+    "errors": {
+      "state": "The connection expired or was started in another tab. Try again.",
+      "cancelled": "You cancelled the connection in Discord.",
+      "failed": "Discord did not accept the connection. Try again.",
+      "not_configured": "The backend has no Discord application."
+    },
+    "how": {
+      "title": "How it works",
+      "step1": "Every minute, chapters that are out and not announced yet are checked.",
+      "step2": "The message carries the share link: Discord shows the chapter title, excerpt and image.",
+      "step3": "If Discord fails, it retries the next minute. Chapters released more than 2 days ago are no longer announced.",
+      "step4": "A chapter is announced only once, even if you unpublish and publish it again."
+    }
+  }
+}

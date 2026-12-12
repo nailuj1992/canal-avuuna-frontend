@@ -39,6 +39,10 @@
           <q-item-section avatar><q-icon name="auto_stories" /></q-item-section>
           <q-item-section>{{ t('admin.sections.stories') }}</q-item-section>
         </q-item>
+        <q-item clickable to="/admin/discord">
+          <q-item-section avatar><q-icon :name="fabDiscord" /></q-item-section>
+          <q-item-section>{{ t('admin.sections.discord') }}</q-item-section>
+        </q-item>
         <q-item clickable to="/admin/respaldos">
           <q-item-section avatar><q-icon name="inventory_2" /></q-item-section>
           <q-item-section>{{ t('admin.sections.backups') }}</q-item-section>
@@ -61,6 +65,7 @@
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
+import { fabDiscord } from '@quasar/extras/fontawesome-v6'
 import BrandLink from 'components/BrandLink.vue'
 import LanguageSwitcher from 'components/LanguageSwitcher.vue'
 import ThemeToggle from 'components/ThemeToggle.vue'

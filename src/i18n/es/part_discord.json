@@ -1,0 +1,46 @@
+{
+  "discord": {
+    "title": "Discord",
+    "subtitle": "Cada capítulo nuevo se anuncia en un canal de tu servidor de Discord cuando sale (al llegar su hora programada o al publicarlo ahora).",
+    "loadError": "No se pudo cargar el estado de Discord.",
+    "notConfigured": "Falta la aplicación de Discord en el back: define {vars} (ver README).",
+    "notConnected": {
+      "title": "Sin canal conectado",
+      "text": "Al conectar, Discord te pedirá elegir el servidor y el canal. Necesitas permiso para gestionar webhooks en ese servidor."
+    },
+    "connect": "Conectar con Discord",
+    "change": "Cambiar de canal",
+    "channel": "Canal conectado",
+    "webhook": "Webhook «{name}»",
+    "connectedAt": "Conectado el {date}",
+    "openChannel": "Abrir canal en Discord",
+    "lastError": "El último envío falló ({date}): {error}",
+    "role": {
+      "label": "Rol a mencionar (opcional)",
+      "hint": "Id numérico del rol (modo desarrollador de Discord → clic derecho al rol → Copiar ID). Vacío = no se menciona a nadie.",
+      "invalid": "Solo dígitos",
+      "save": "Guardar",
+      "saved": "Rol guardado"
+    },
+    "test": "Enviar mensaje de prueba",
+    "testSent": "Mensaje de prueba enviado: revisa el canal",
+    "disconnect": "Desconectar",
+    "disconnectTitle": "Desconectar Discord",
+    "disconnectText": "Dejarán de anunciarse los capítulos nuevos y se borrará el webhook del canal. Puedes volver a conectarlo cuando quieras.",
+    "disconnected": "Discord desconectado",
+    "connected": "Canal de Discord conectado",
+    "errors": {
+      "state": "La conexión expiró o se inició en otra pestaña. Inténtalo de nuevo.",
+      "cancelled": "Cancelaste la conexión en Discord.",
+      "failed": "Discord no aceptó la conexión. Inténtalo de nuevo.",
+      "not_configured": "Falta la aplicación de Discord en el back."
+    },
+    "how": {
+      "title": "Cómo funciona",
+      "step1": "Cada minuto se revisan los capítulos que ya salieron y aún no se anunciaron.",
+      "step2": "El mensaje lleva el enlace para compartir: Discord muestra el título, el extracto y la imagen del capítulo.",
+      "step3": "Si Discord falla, se reintenta al minuto siguiente. Los capítulos de hace más de 2 días ya no se anuncian.",
+      "step4": "Un capítulo se anuncia una sola vez, aunque lo despubliques y vuelvas a publicarlo."
+    }
+  }
+}

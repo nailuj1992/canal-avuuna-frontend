@@ -78,6 +78,16 @@ vercel.json — Vercel build (pnpm 11), proxy of backend routes to Railway, SPA 
   dropped). Upload via `POST /api/admin/images`, then align left/right (float, text wraps), center or full and size
   S/M/L from the image bar. Under 600 px every image is full width. CSP `img-src` allows `https://*.supabase.co`.
 
+## Discord (chapter announcements)
+
+- `/admin/discord` (`pages/admin/AdminDiscordPage.vue`): connect the Discord channel where the backend announces each
+  chapter when it comes out. "Connect" is a full-page navigation to `${API_BASE_URL}/api/admin/discord/connect`; the
+  backend redirects to Discord (OAuth2 `webhook.incoming`: the admin picks server and channel there) and back to
+  `/admin/discord?connected=1` or `?error=state|cancelled|failed|not_configured`. Only those codes are shown, then the
+  query is cleared. Role to mention, test message and disconnect use `/api/admin/discord/{role,test}` and `DELETE`.
+- The status (`types/discord.ts`) never carries the webhook token. `lastError` shows why the last message failed
+  (e.g. the webhook was deleted in Discord: connect again).
+
 ## Content-Security-Policy
 
 `index.html` adds a CSP `<meta>` only in production builds. `connect-src` = self + `API_BASE_URL`; `img-src` allows
