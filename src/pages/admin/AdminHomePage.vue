@@ -32,6 +32,7 @@
 
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
+import { fabDiscord } from '@quasar/extras/fontawesome-v6'
 import { useAdminStore } from 'stores/admin-store'
 
 const { t } = useI18n()
@@ -41,6 +42,7 @@ const sections: { label: string; icon: string; to?: string }[] = [
   { label: 'admin.sections.links', icon: 'link', to: '/admin/enlaces' },
   { label: 'admin.sections.stories', icon: 'auto_stories', to: '/admin/relatos' },
   { label: 'admin.sections.youtube', icon: 'smart_display', to: '/admin/youtube' },
+  { label: 'admin.sections.discord', icon: fabDiscord, to: '/admin/discord' },
   { label: 'admin.sections.backups', icon: 'inventory_2', to: '/admin/respaldos' },
 ]
 </script>

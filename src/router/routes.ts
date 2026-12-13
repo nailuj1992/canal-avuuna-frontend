@@ -97,6 +97,12 @@ const routes: RouteRecordRaw[] = [
         meta: { titleKey: 'backups.title' },
       },
       {
+        path: 'discord',
+        name: 'admin-discord',
+        component: () => import('pages/admin/AdminDiscordPage.vue'),
+        meta: { titleKey: 'discord.title' },
+      },
+      {
         path: 'relatos/capitulo/:chapterId',
         name: 'admin-chapter',
         component: () => import('pages/admin/AdminChapterEditorPage.vue'),
