@@ -104,14 +104,16 @@ function escapeHtml(value: string): string {
 }
 
 /**
- * Formato basico de Discord para la vista previa: encabezados (#, ##, ###), **negrita**, *cursiva* y la mencion
+ * Formato basico de Discord para la vista previa: encabezados (#, ##, ###), **negrita**, *cursiva*, ~~tachado~~,
+ * ||spoiler|| y la mencion
  * inicial. Todo el texto se escapa antes, asi que el resultado es seguro para v-html.
  */
 export function previewToHtml(text: string): string {
   return text.split('\n').map((line, index) => {
     let html = escapeHtml(line)
     if (index === 0) html = html.replace(/^(@\S+) /, '<span class="md-mention">$1</span> ')
-    html = html.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/(^|[^*])\*([^*\s][^*]*?)\*/g, '$1<em>$2</em>')
+    html = html.replace(/~~(.+?)~~/g, '<s>$1</s>').replace(/\|\|(.+?)\|\|/g, '<span class="md-spoiler">$1</span>')
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/(^|[^*])\*([^*\s][^*]*?)\*/g, '$1<em>$2</em>')
     const heading = /^#{1,3} (.*)$/.exec(html)
     return heading ? `<span class="md-h">${heading[1]}</span>` : html
   }).join('<br>')

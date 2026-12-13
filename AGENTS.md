@@ -94,6 +94,10 @@ vercel.json — Vercel build (pnpm 11), proxy of backend routes to Railway, SPA 
   (numeric id), `@everyone` or `@here`. The preview (`renderPreview` + `previewToHtml` in `types/discord.ts`) mirrors the
   backend render with the sample data; `previewToHtml` escapes everything before formatting, so it is safe for
   `v-html`. "Send test" needs the saved text and a connected channel; it shows the mention but notifies nobody.
+- `MessageTagsReference` (top of the Messages tab) lists the tags each channel accepts (Stories, YouTube, Twitch),
+  built from the templates' `variables`/`sample` (a per-channel label can override `discord.variables.*` via
+  `discord.reference.vars.<PURPOSE>.<name>`), plus the mentions (`@everyone`, `@here`, role, none: chosen in the
+  selector, never typed) and the Discord formatting the preview renders (bold, italic, headings, strike, spoiler).
 - In vue-i18n messages a literal `@` must be written `{'@'}` and braces `{'{'}`/`{'}'}`.
 - Status types (`types/discord.ts`) never carry the webhook token or the Twitch subscription secret. `lastError` shows
   why the last message to that channel failed (e.g. the webhook was deleted in Discord: connect again).

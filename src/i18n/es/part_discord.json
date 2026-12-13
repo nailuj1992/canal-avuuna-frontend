@@ -130,6 +130,53 @@
       "step2": "YouTube: cada 2 minutos se revisan tus últimos videos. Un estreno se anuncia cuando empieza, no cuando lo programas.",
       "step3": "Twitch avisa al instante cuando empiezas un directo; al terminar no se anuncia nada.",
       "step4": "Si Discord falla, se reintenta. Lo que salió hace más de 2 días (p. ej. con el back apagado) ya no se anuncia. La prueba muestra la mención pero no notifica a nadie."
+    },
+    "reference": {
+      "title": "Etiquetas disponibles",
+      "intro": "Variables que puedes usar en el texto de cada aviso; al enviarlo se reemplazan por los datos reales. Haz clic en una para copiarla. {'{'}enlace{'}'} es obligatoria: es lo que Discord despliega con la vista previa.",
+      "groups": {
+        "CHAPTERS": {
+          "title": "Relatos",
+          "kinds": "Capítulo nuevo"
+        },
+        "YOUTUBE": {
+          "title": "YouTube",
+          "kinds": "Video nuevo, Short nuevo y estreno"
+        },
+        "LIVE": {
+          "title": "Twitch",
+          "kinds": "Directo en Twitch"
+        }
+      },
+      "required": "obligatoria",
+      "example": "Ejemplo:",
+      "copy": "Copiar",
+      "copied": "{tag} copiada",
+      "mentions": {
+        "title": "Menciones",
+        "intro": "Se eligen en «Mencionar a» de cada mensaje y van al principio. Escritas a mano en el texto no notifican a nadie.",
+        "EVERYONE": "Notifica a todos los miembros del servidor que pueden ver el canal.",
+        "HERE": "Notifica solo a quienes están conectados en ese momento.",
+        "ROLE": "Notifica a quienes tienen ese rol (se indica su id numérico).",
+        "NONE": "El aviso se publica sin notificar a nadie en especial."
+      },
+      "format": {
+        "title": "Formato de Discord",
+        "intro": "Puedes darle formato al texto fijo. Los datos de las variables (títulos) se muestran tal cual.",
+        "bold": "Negrita",
+        "italic": "Cursiva",
+        "heading": "Título grande (al inicio de la línea; también # y ###)",
+        "strike": "Tachado",
+        "spoiler": "Spoiler (oculto hasta hacer clic)"
+      },
+      "vars": {
+        "YOUTUBE": {
+          "titulo": "Título del video, Short o estreno"
+        },
+        "LIVE": {
+          "titulo": "Título del directo"
+        }
+      }
     }
   }
 }

@@ -51,6 +51,7 @@
       <div v-show="tab === 'messages'">
         <p class="text-muted">{{ t('discord.messages.intro') }}</p>
         <q-skeleton v-if="!templates" type="rect" height="240px" />
+        <MessageTagsReference v-else :templates="templates" />
         <MessageTemplateEditor
           v-for="template in templates ?? []"
           :key="template.kind"
@@ -78,6 +79,7 @@ import {
   type DiscordStatus, type MessageKind, type MessageTemplate, type TwitchStatus,
 } from 'src/types/discord'
 import DiscordChannelCard from 'components/discord/DiscordChannelCard.vue'
+import MessageTagsReference from 'components/discord/MessageTagsReference.vue'
 import MessageTemplateEditor from 'components/discord/MessageTemplateEditor.vue'
 import TwitchConnect from 'components/discord/TwitchConnect.vue'
 

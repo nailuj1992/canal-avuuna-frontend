@@ -232,6 +232,12 @@ function reset() {
   color: #f2f3f5;
 }
 
+.discord-preview__text :deep(.md-spoiler) {
+  background: #1e1f22;
+  border-radius: 3px;
+  padding: 0 2px;
+}
+
 .discord-preview__text :deep(.md-mention) {
   background: rgba(88, 101, 242, 0.3);
   color: #c9cdfb;

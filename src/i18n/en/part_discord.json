@@ -130,6 +130,53 @@
       "step2": "YouTube: your latest videos are checked every 2 minutes. A premiere is announced when it starts, not when you schedule it.",
       "step3": "Twitch notifies right away when you go live; nothing is announced when it ends.",
       "step4": "If Discord fails, it is retried. Anything released more than 2 days ago (e.g. while the backend was down) is not announced. The test shows the mention but notifies nobody."
+    },
+    "reference": {
+      "title": "Available tags",
+      "intro": "Variables you can use in the text of each announcement; they are replaced with the real data when it is sent. Click one to copy it. {'{'}enlace{'}'} is required: it is what Discord unfurls with the preview.",
+      "groups": {
+        "CHAPTERS": {
+          "title": "Stories",
+          "kinds": "New chapter"
+        },
+        "YOUTUBE": {
+          "title": "YouTube",
+          "kinds": "New video, new Short and premiere"
+        },
+        "LIVE": {
+          "title": "Twitch",
+          "kinds": "Live on Twitch"
+        }
+      },
+      "required": "required",
+      "example": "Example:",
+      "copy": "Copy",
+      "copied": "{tag} copied",
+      "mentions": {
+        "title": "Mentions",
+        "intro": "They are chosen in “Mention” for each message and go at the start. Typed in the text, they notify nobody.",
+        "EVERYONE": "Notifies every server member who can see the channel.",
+        "HERE": "Notifies only members who are online at that moment.",
+        "ROLE": "Notifies members with that role (given by its numeric id).",
+        "NONE": "The announcement is posted without pinging anyone."
+      },
+      "format": {
+        "title": "Discord formatting",
+        "intro": "You can format the fixed text. Variable values (titles) are shown as they are.",
+        "bold": "Bold",
+        "italic": "Italic",
+        "heading": "Large heading (at the start of the line; also # and ###)",
+        "strike": "Strikethrough",
+        "spoiler": "Spoiler (hidden until clicked)"
+      },
+      "vars": {
+        "YOUTUBE": {
+          "titulo": "Title of the video, Short or premiere"
+        },
+        "LIVE": {
+          "titulo": "Title of the live"
+        }
+      }
     }
   }
 }
