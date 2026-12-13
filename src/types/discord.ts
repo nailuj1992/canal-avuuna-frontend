@@ -1,19 +1,118 @@
-/** Espejo de DiscordStatusResponse del back. Nunca trae el token del webhook. */
-export interface DiscordStatus {
-  /** Hay aplicacion de Discord en el back (DISCORD_CLIENT_ID y DISCORD_CLIENT_SECRET): se puede conectar un canal. */
-  configured: boolean
-  connected: boolean
-  guildId: string | null
-  channelId: string | null
-  channelUrl: string | null
+/** Canal de Discord de cada tipo de anuncio (DiscordPurpose del back). */
+export const DISCORD_PURPOSES = ['CHAPTERS', 'YOUTUBE', 'LIVE'] as const
+export type DiscordPurpose = (typeof DISCORD_PURPOSES)[number]
+
+/** Tipos de anuncio (MessageKind del back), con el canal al que van. */
+export const MESSAGE_KINDS = ['CHAPTER', 'VIDEO', 'SHORT', 'PREMIERE', 'LIVE'] as const
+export type MessageKind = (typeof MESSAGE_KINDS)[number]
+
+export type Mention = 'NONE' | 'ROLE' | 'EVERYONE' | 'HERE'
+
+/** Espejo de DiscordStatusResponse.Channel. Nunca trae el token del webhook. */
+export interface DiscordChannel {
+  purpose: DiscordPurpose
+  guildId: string
+  channelId: string
+  channelUrl: string
   webhookName: string | null
-  roleId: string | null
-  connectedAt: string | null
+  connectedAt: string
   /** Por que fallo el ultimo envio (null si salio bien). */
   lastError: string | null
   lastErrorAt: string | null
 }
 
+export interface DiscordStatus {
+  /** Hay aplicacion de Discord en el back (DISCORD_CLIENT_ID y DISCORD_CLIENT_SECRET): se pueden conectar canales. */
+  configured: boolean
+  channels: DiscordChannel[]
+}
+
+/** Espejo de MessageTemplateResponse. */
+export interface MessageTemplate {
+  kind: MessageKind
+  purpose: DiscordPurpose
+  text: string
+  defaultText: string
+  usesDefaultText: boolean
+  mention: Mention
+  roleId: string | null
+  /** Variables admitidas, sin llaves. {enlace} es obligatoria. */
+  variables: string[]
+  /** Datos de ejemplo para la vista previa (los mismos del mensaje de prueba). */
+  sample: Record<string, string>
+}
+
+/** Espejo de TwitchStatusResponse. Nunca trae el secreto de la suscripcion. */
+export interface TwitchStatus {
+  /** Hay aplicacion de Twitch en el back (TWITCH_CLIENT_ID y TWITCH_CLIENT_SECRET). */
+  configured: boolean
+  connected: boolean
+  login: string | null
+  displayName: string | null
+  channelUrl: string | null
+  /** "enabled", "webhook_callback_verification_pending" u otro (fallo: el back la recrea cada hora). */
+  status: string | null
+  active: boolean
+  lastAnnouncedAt: string | null
+  connectedAt: string | null
+  checkedAt: string | null
+}
+
+export const TWITCH_ENABLED = 'enabled'
+export const TWITCH_PENDING = 'webhook_callback_verification_pending'
+
 /** Codigos fijos con los que el back vuelve al panel tras conectar (`?error=`). */
 export const DISCORD_CONNECT_ERRORS = ['state', 'cancelled', 'failed', 'not_configured'] as const
 export type DiscordConnectError = (typeof DISCORD_CONNECT_ERRORS)[number]
+
+export const MESSAGE_TEXT_MAX = 1800
+const DISCORD_MAX = 2000
+const VARIABLE = /\{([A-Za-z_]+)\}/g
+
+/** Variables de la plantilla que ese tipo no admite (el back la rechazaria). */
+export function unknownVariables(text: string, allowed: string[]): string[] {
+  return [...text.matchAll(VARIABLE)].map((m) => m[1] ?? '').filter((v) => !allowed.includes(v))
+}
+
+/**
+ * Vista previa del mensaje, como lo arma el back (MessageTemplate.render): reemplaza las variables, omite una linea
+ * cuya variable esta vacia si no le queda texto y antepone la mencion. Los valores no se escapan aqui: se muestran tal
+ * cual se veran.
+ */
+export function renderPreview(text: string, values: Record<string, string>, mention: Mention,
+  roleId: string | null): string {
+  const lines: string[] = []
+  for (const line of text.replace(/\r\n/g, '\n').trim().split('\n')) {
+    let hadEmpty = false
+    const rendered = line.replace(VARIABLE, (_, name: string) => {
+      const value = (values[name] ?? '').trim()
+      if (value === '') hadEmpty = true
+      return value
+    })
+    const rest = line.replace(VARIABLE, '')
+    if (hadEmpty && !/[\p{L}\p{N}]/u.test(rest)) continue
+    lines.push(rendered)
+  }
+  const prefix = mention === 'ROLE' ? `@${roleId ?? 'rol'} ` : mention === 'EVERYONE' ? '@everyone '
+    : mention === 'HERE' ? '@here ' : ''
+  return (prefix + lines.join('\n').trim()).slice(0, DISCORD_MAX)
+}
+
+function escapeHtml(value: string): string {
+  return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
+}
+
+/**
+ * Formato basico de Discord para la vista previa: encabezados (#, ##, ###), **negrita**, *cursiva* y la mencion
+ * inicial. Todo el texto se escapa antes, asi que el resultado es seguro para v-html.
+ */
+export function previewToHtml(text: string): string {
+  return text.split('\n').map((line, index) => {
+    let html = escapeHtml(line)
+    if (index === 0) html = html.replace(/^(@\S+) /, '<span class="md-mention">$1</span> ')
+    html = html.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/(^|[^*])\*([^*\s][^*]*?)\*/g, '$1<em>$2</em>')
+    const heading = /^#{1,3} (.*)$/.exec(html)
+    return heading ? `<span class="md-h">${heading[1]}</span>` : html
+  }).join('<br>')
+}
