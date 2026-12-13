@@ -2,8 +2,8 @@
 
 Public site name: **Avuuna & Náiluj** (as on the YouTube channel; "Canal Avuuna" is only the project/repo name). Logo: `public/logo-96.webp` / `logo-320.webp`, favicons `favicon-32.png` and `apple-touch-icon.png`, generated from `img/Fondo Perfil.jpg`. The home page shows the official links directly (`components/links/LinksList.vue`), then Videos and Stories.
 
-Quasar 2 SPA (Vue 3 `<script setup lang="ts">`, `@quasar/app-vite`), Pinia, vue-i18n v11, axios. Same conventions as the
-DocFlow frontend. Deployed as static files on **Vercel** (`vercel.json`); the API is the Spring Boot backend on Railway.
+Quasar 2 SPA (Vue 3 `<script setup lang="ts">`, `@quasar/app-vite`), Pinia, vue-i18n v11, axios.
+Deployed as static files on **Vercel** (`vercel.json`); the API is the Spring Boot backend on Railway.
 
 ## Rules
 
