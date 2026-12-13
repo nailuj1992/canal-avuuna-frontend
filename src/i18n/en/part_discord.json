@@ -1,46 +1,182 @@
 {
   "discord": {
     "title": "Discord",
-    "subtitle": "Every new chapter is announced in a channel of your Discord server when it comes out (at its scheduled time or when published now).",
+    "subtitle": "Announce new chapters, YouTube videos, Shorts and premieres, and your Twitch lives on your Discord server, each in its own channel.",
     "loadError": "Could not load the Discord status.",
-    "notConfigured": "The backend has no Discord application: set {vars} (see README).",
-    "notConnected": {
-      "title": "No channel connected",
-      "text": "When connecting, Discord asks you to pick the server and the channel. You need permission to manage webhooks on that server."
+    "notConfigured": "The Discord application is missing in the backend: set {vars} (see README).",
+    "tabs": {
+      "channels": "Channels",
+      "messages": "Messages"
     },
-    "connect": "Connect with Discord",
+    "purposes": {
+      "CHAPTERS": {
+        "title": "Chapters",
+        "text": "Every new chapter, when it comes out (at its scheduled time or when published now)."
+      },
+      "YOUTUBE": {
+        "title": "YouTube",
+        "text": "New videos and Shorts, and premieres when they start."
+      },
+      "LIVE": {
+        "title": "Twitch lives",
+        "text": "When you go live on Twitch."
+      }
+    },
+    "notConnected": "No channel connected",
+    "connect": "Connect channel",
     "change": "Change channel",
-    "channel": "Connected channel",
     "webhook": "Webhook “{name}”",
-    "connectedAt": "Connected on {date}",
-    "openChannel": "Open channel in Discord",
+    "connectedAt": "connected on {date}",
+    "openChannel": "Open in Discord",
     "lastError": "The last message failed ({date}): {error}",
-    "role": {
-      "label": "Role to mention (optional)",
-      "hint": "Numeric role id (Discord developer mode → right-click the role → Copy ID). Empty = nobody is mentioned.",
-      "invalid": "Digits only",
-      "save": "Save",
-      "saved": "Role saved"
-    },
-    "test": "Send test message",
+    "test": "Send test",
     "testSent": "Test message sent: check the channel",
     "disconnect": "Disconnect",
-    "disconnectTitle": "Disconnect Discord",
-    "disconnectText": "New chapters will no longer be announced and the channel webhook will be deleted. You can connect it again at any time.",
-    "disconnected": "Discord disconnected",
-    "connected": "Discord channel connected",
+    "disconnectTitle": "Disconnect channel",
+    "disconnectText": "“{channel}” will no longer be announced and the channel webhook will be deleted. You can connect it again at any time.",
+    "disconnected": "Channel disconnected",
+    "connected": "“{channel}” channel connected",
     "errors": {
       "state": "The connection expired or was started in another tab. Try again.",
       "cancelled": "You cancelled the connection in Discord.",
       "failed": "Discord did not accept the connection. Try again.",
-      "not_configured": "The backend has no Discord application."
+      "not_configured": "The Discord application is missing in the backend."
+    },
+    "twitch": {
+      "title": "Twitch channel",
+      "notConfigured": "The Twitch application is missing in the backend: set {vars} (see README).",
+      "login": "Your Twitch channel",
+      "hint": "The name as it appears in your channel URL.",
+      "invalid": "3 to 25 letters, digits or _",
+      "connect": "Connect",
+      "connected": "Twitch channel connected: Twitch will verify it in a few seconds",
+      "change": "Change",
+      "refresh": "Refresh",
+      "disconnect": "Remove",
+      "disconnectTitle": "Remove Twitch channel",
+      "disconnectText": "Your lives will no longer be announced. You can connect it again at any time.",
+      "disconnected": "Twitch channel removed",
+      "lastAnnounced": "Last live announced: {date}",
+      "failedHint": "Twitch stopped notifying (for example, the backend was down). It is retried every hour; you can also change and connect again.",
+      "states": {
+        "enabled": "Active",
+        "pending": "Verifying",
+        "failed": "Not notifying"
+      }
+    },
+    "kinds": {
+      "CHAPTER": {
+        "title": "New chapter",
+        "text": "When a chapter comes out"
+      },
+      "VIDEO": {
+        "title": "New video",
+        "text": "When you upload a video"
+      },
+      "SHORT": {
+        "title": "New Short",
+        "text": "When you upload a Short"
+      },
+      "PREMIERE": {
+        "title": "Premiere",
+        "text": "When a premiere starts"
+      },
+      "LIVE": {
+        "title": "Live on Twitch",
+        "text": "When you go live"
+      }
+    },
+    "mentions": {
+      "NONE": "No mention",
+      "ROLE": "A role",
+      "EVERYONE": "{'@'}everyone",
+      "HERE": "{'@'}here (online only)"
+    },
+    "variables": {
+      "relato": "Story title",
+      "libro": "Book title",
+      "capitulo": "Chapter title",
+      "titulo": "Video or live title",
+      "juego": "Live category (the line is left out when empty)",
+      "canal": "Your Twitch channel name",
+      "enlace": "Link (required): Discord shows its preview"
+    },
+    "messages": {
+      "intro": "Edit the text of each announcement and choose who it mentions. You can use Discord formatting (**bold**, ## heading). Only the mention chosen here notifies; one written in the text or in a title does not.",
+      "default": "Default text",
+      "text": "Message",
+      "variables": "Variables:",
+      "mention": "Mention",
+      "roleId": "Role id",
+      "roleInvalid": "Digits only",
+      "roleHint": "In Discord: Settings → Advanced → Developer Mode. Then Server Settings → Roles → right-click the role → Copy ID.",
+      "everyoneWarning": "It will notify the whole server every time this announcement goes out.",
+      "preview": "Preview (with sample data)",
+      "previewAuthor": "Avuuna & Náiluj",
+      "save": "Save",
+      "saved": "Message saved",
+      "reset": "Restore default text",
+      "resetDone": "Default text restored",
+      "test": "Send test",
+      "saveFirst": "Save your changes before testing",
+      "connectFirst": "Connect this announcement's channel first",
+      "required": "Write the message",
+      "linkRequired": "It must include {'{'}enlace{'}'}",
+      "unknownVariables": "This announcement does not accept: {names}"
     },
     "how": {
       "title": "How it works",
-      "step1": "Every minute, chapters that are out and not announced yet are checked.",
-      "step2": "The message carries the share link: Discord shows the chapter title, excerpt and image.",
-      "step3": "If Discord fails, it retries the next minute. Chapters released more than 2 days ago are no longer announced.",
-      "step4": "A chapter is announced only once, even if you unpublish and publish it again."
+      "step1": "Chapters: every minute the ones already out and not yet announced are checked. A chapter is announced only once.",
+      "step2": "YouTube: your latest videos are checked every 2 minutes. A premiere is announced when it starts, not when you schedule it.",
+      "step3": "Twitch notifies right away when you go live; nothing is announced when it ends.",
+      "step4": "If Discord fails, it is retried. Anything released more than 2 days ago (e.g. while the backend was down) is not announced. The test shows the mention but notifies nobody."
+    },
+    "reference": {
+      "title": "Available tags",
+      "intro": "Variables you can use in the text of each announcement; they are replaced with the real data when it is sent. Click one to copy it. {'{'}enlace{'}'} is required: it is what Discord unfurls with the preview.",
+      "groups": {
+        "CHAPTERS": {
+          "title": "Stories",
+          "kinds": "New chapter"
+        },
+        "YOUTUBE": {
+          "title": "YouTube",
+          "kinds": "New video, new Short and premiere"
+        },
+        "LIVE": {
+          "title": "Twitch",
+          "kinds": "Live on Twitch"
+        }
+      },
+      "required": "required",
+      "example": "Example:",
+      "copy": "Copy",
+      "copied": "{tag} copied",
+      "mentions": {
+        "title": "Mentions",
+        "intro": "They are chosen in “Mention” for each message and go at the start. Typed in the text, they notify nobody.",
+        "EVERYONE": "Notifies every server member who can see the channel.",
+        "HERE": "Notifies only members who are online at that moment.",
+        "ROLE": "Notifies members with that role (given by its numeric id).",
+        "NONE": "The announcement is posted without pinging anyone."
+      },
+      "format": {
+        "title": "Discord formatting",
+        "intro": "You can format the fixed text. Variable values (titles) are shown as they are.",
+        "bold": "Bold",
+        "italic": "Italic",
+        "heading": "Large heading (at the start of the line; also # and ###)",
+        "strike": "Strikethrough",
+        "spoiler": "Spoiler (hidden until clicked)"
+      },
+      "vars": {
+        "YOUTUBE": {
+          "titulo": "Title of the video, Short or premiere"
+        },
+        "LIVE": {
+          "titulo": "Title of the live"
+        }
+      }
     }
   }
 }

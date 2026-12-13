@@ -1,46 +1,182 @@
 {
   "discord": {
     "title": "Discord",
-    "subtitle": "Cada capítulo nuevo se anuncia en un canal de tu servidor de Discord cuando sale (al llegar su hora programada o al publicarlo ahora).",
+    "subtitle": "Anuncia en tu servidor de Discord los capítulos nuevos, los videos, Shorts y estrenos de YouTube y tus directos de Twitch, cada cosa en su canal.",
     "loadError": "No se pudo cargar el estado de Discord.",
     "notConfigured": "Falta la aplicación de Discord en el back: define {vars} (ver README).",
-    "notConnected": {
-      "title": "Sin canal conectado",
-      "text": "Al conectar, Discord te pedirá elegir el servidor y el canal. Necesitas permiso para gestionar webhooks en ese servidor."
+    "tabs": {
+      "channels": "Canales",
+      "messages": "Mensajes"
     },
-    "connect": "Conectar con Discord",
+    "purposes": {
+      "CHAPTERS": {
+        "title": "Capítulos",
+        "text": "Cada capítulo nuevo, cuando sale (al llegar su hora programada o al publicarlo ahora)."
+      },
+      "YOUTUBE": {
+        "title": "YouTube",
+        "text": "Videos y Shorts nuevos, y los estrenos cuando empiezan."
+      },
+      "LIVE": {
+        "title": "Directos de Twitch",
+        "text": "Cuando empiezas un directo en Twitch."
+      }
+    },
+    "notConnected": "Sin canal conectado",
+    "connect": "Conectar canal",
     "change": "Cambiar de canal",
-    "channel": "Canal conectado",
     "webhook": "Webhook «{name}»",
-    "connectedAt": "Conectado el {date}",
-    "openChannel": "Abrir canal en Discord",
+    "connectedAt": "conectado el {date}",
+    "openChannel": "Abrir en Discord",
     "lastError": "El último envío falló ({date}): {error}",
-    "role": {
-      "label": "Rol a mencionar (opcional)",
-      "hint": "Id numérico del rol (modo desarrollador de Discord → clic derecho al rol → Copiar ID). Vacío = no se menciona a nadie.",
-      "invalid": "Solo dígitos",
-      "save": "Guardar",
-      "saved": "Rol guardado"
-    },
-    "test": "Enviar mensaje de prueba",
+    "test": "Enviar prueba",
     "testSent": "Mensaje de prueba enviado: revisa el canal",
     "disconnect": "Desconectar",
-    "disconnectTitle": "Desconectar Discord",
-    "disconnectText": "Dejarán de anunciarse los capítulos nuevos y se borrará el webhook del canal. Puedes volver a conectarlo cuando quieras.",
-    "disconnected": "Discord desconectado",
-    "connected": "Canal de Discord conectado",
+    "disconnectTitle": "Desconectar canal",
+    "disconnectText": "Dejarán de anunciarse «{channel}» y se borrará el webhook del canal. Puedes volver a conectarlo cuando quieras.",
+    "disconnected": "Canal desconectado",
+    "connected": "Canal de «{channel}» conectado",
     "errors": {
       "state": "La conexión expiró o se inició en otra pestaña. Inténtalo de nuevo.",
       "cancelled": "Cancelaste la conexión en Discord.",
       "failed": "Discord no aceptó la conexión. Inténtalo de nuevo.",
       "not_configured": "Falta la aplicación de Discord en el back."
     },
+    "twitch": {
+      "title": "Canal de Twitch",
+      "notConfigured": "Falta la aplicación de Twitch en el back: define {vars} (ver README).",
+      "login": "Tu canal de Twitch",
+      "hint": "El nombre como aparece en la URL de tu canal.",
+      "invalid": "Entre 3 y 25 letras, números o _",
+      "connect": "Conectar",
+      "connected": "Canal de Twitch conectado: Twitch lo verificará en unos segundos",
+      "change": "Cambiar",
+      "refresh": "Actualizar",
+      "disconnect": "Quitar",
+      "disconnectTitle": "Quitar canal de Twitch",
+      "disconnectText": "Dejarán de anunciarse tus directos. Puedes volver a conectarlo cuando quieras.",
+      "disconnected": "Canal de Twitch quitado",
+      "lastAnnounced": "Último directo anunciado: {date}",
+      "failedHint": "Twitch dejó de avisar (por ejemplo, el back estuvo caído). Se reintenta cada hora; también puedes cambiar y volver a conectar.",
+      "states": {
+        "enabled": "Activo",
+        "pending": "Verificando",
+        "failed": "Sin aviso"
+      }
+    },
+    "kinds": {
+      "CHAPTER": {
+        "title": "Capítulo nuevo",
+        "text": "Cuando sale un capítulo"
+      },
+      "VIDEO": {
+        "title": "Video nuevo",
+        "text": "Cuando subes un video"
+      },
+      "SHORT": {
+        "title": "Short nuevo",
+        "text": "Cuando subes un Short"
+      },
+      "PREMIERE": {
+        "title": "Estreno",
+        "text": "Cuando empieza un estreno (premiere)"
+      },
+      "LIVE": {
+        "title": "Directo en Twitch",
+        "text": "Cuando empiezas un directo"
+      }
+    },
+    "mentions": {
+      "NONE": "Sin mención",
+      "ROLE": "Un rol",
+      "EVERYONE": "{'@'}everyone",
+      "HERE": "{'@'}here (solo conectados)"
+    },
+    "variables": {
+      "relato": "Título del relato",
+      "libro": "Título del libro",
+      "capitulo": "Título del capítulo",
+      "titulo": "Título del video o del directo",
+      "juego": "Categoría del directo (si no hay, se omite la línea)",
+      "canal": "Nombre de tu canal de Twitch",
+      "enlace": "Enlace (obligatorio): Discord muestra la vista previa"
+    },
+    "messages": {
+      "intro": "Edita el texto de cada aviso y elige a quién menciona. Puedes usar el formato de Discord (**negrita**, ## título). Solo notifica la mención que elijas aquí; una escrita en el texto o en un título no.",
+      "default": "Texto por defecto",
+      "text": "Mensaje",
+      "variables": "Variables:",
+      "mention": "Mencionar a",
+      "roleId": "Id del rol",
+      "roleInvalid": "Solo dígitos",
+      "roleHint": "En Discord: Ajustes → Avanzado → Modo desarrollador. Luego Ajustes del servidor → Roles → clic derecho al rol → Copiar ID.",
+      "everyoneWarning": "Notificará a todo el servidor cada vez que salga este aviso.",
+      "preview": "Vista previa (con datos de ejemplo)",
+      "previewAuthor": "Avuuna & Náiluj",
+      "save": "Guardar",
+      "saved": "Mensaje guardado",
+      "reset": "Restaurar texto por defecto",
+      "resetDone": "Texto por defecto restaurado",
+      "test": "Enviar prueba",
+      "saveFirst": "Guarda los cambios antes de probar",
+      "connectFirst": "Conecta antes el canal de este aviso",
+      "required": "Escribe el mensaje",
+      "linkRequired": "Debe incluir {'{'}enlace{'}'}",
+      "unknownVariables": "Este aviso no admite: {names}"
+    },
     "how": {
       "title": "Cómo funciona",
-      "step1": "Cada minuto se revisan los capítulos que ya salieron y aún no se anunciaron.",
-      "step2": "El mensaje lleva el enlace para compartir: Discord muestra el título, el extracto y la imagen del capítulo.",
-      "step3": "Si Discord falla, se reintenta al minuto siguiente. Los capítulos de hace más de 2 días ya no se anuncian.",
-      "step4": "Un capítulo se anuncia una sola vez, aunque lo despubliques y vuelvas a publicarlo."
+      "step1": "Capítulos: cada minuto se revisan los que ya salieron y aún no se anunciaron. Un capítulo se anuncia una sola vez.",
+      "step2": "YouTube: cada 2 minutos se revisan tus últimos videos. Un estreno se anuncia cuando empieza, no cuando lo programas.",
+      "step3": "Twitch avisa al instante cuando empiezas un directo; al terminar no se anuncia nada.",
+      "step4": "Si Discord falla, se reintenta. Lo que salió hace más de 2 días (p. ej. con el back apagado) ya no se anuncia. La prueba muestra la mención pero no notifica a nadie."
+    },
+    "reference": {
+      "title": "Etiquetas disponibles",
+      "intro": "Variables que puedes usar en el texto de cada aviso; al enviarlo se reemplazan por los datos reales. Haz clic en una para copiarla. {'{'}enlace{'}'} es obligatoria: es lo que Discord despliega con la vista previa.",
+      "groups": {
+        "CHAPTERS": {
+          "title": "Relatos",
+          "kinds": "Capítulo nuevo"
+        },
+        "YOUTUBE": {
+          "title": "YouTube",
+          "kinds": "Video nuevo, Short nuevo y estreno"
+        },
+        "LIVE": {
+          "title": "Twitch",
+          "kinds": "Directo en Twitch"
+        }
+      },
+      "required": "obligatoria",
+      "example": "Ejemplo:",
+      "copy": "Copiar",
+      "copied": "{tag} copiada",
+      "mentions": {
+        "title": "Menciones",
+        "intro": "Se eligen en «Mencionar a» de cada mensaje y van al principio. Escritas a mano en el texto no notifican a nadie.",
+        "EVERYONE": "Notifica a todos los miembros del servidor que pueden ver el canal.",
+        "HERE": "Notifica solo a quienes están conectados en ese momento.",
+        "ROLE": "Notifica a quienes tienen ese rol (se indica su id numérico).",
+        "NONE": "El aviso se publica sin notificar a nadie en especial."
+      },
+      "format": {
+        "title": "Formato de Discord",
+        "intro": "Puedes darle formato al texto fijo. Los datos de las variables (títulos) se muestran tal cual.",
+        "bold": "Negrita",
+        "italic": "Cursiva",
+        "heading": "Título grande (al inicio de la línea; también # y ###)",
+        "strike": "Tachado",
+        "spoiler": "Spoiler (oculto hasta hacer clic)"
+      },
+      "vars": {
+        "YOUTUBE": {
+          "titulo": "Título del video, Short o estreno"
+        },
+        "LIVE": {
+          "titulo": "Título del directo"
+        }
+      }
     }
   }
 }

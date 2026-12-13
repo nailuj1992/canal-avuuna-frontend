@@ -20,116 +20,47 @@
         </i18n-t>
       </q-banner>
 
-      <div v-if="!status.connected" class="ca-card q-pa-lg q-mb-md">
-        <div class="row items-center q-gutter-md">
-          <q-icon :name="fabDiscord" size="40px" style="color: #5865f2" />
-          <div class="col">
-            <div class="text-subtitle1 text-weight-bold">{{ t('discord.notConnected.title') }}</div>
-            <p class="text-muted q-mb-none">{{ t('discord.notConnected.text') }}</p>
-          </div>
-          <q-btn
-            unelevated
-            no-caps
-            color="primary"
-            :icon="fabDiscord"
-            :label="t('discord.connect')"
-            :disable="!status.configured"
-            @click="connect"
-          />
+      <q-tabs v-model="tab" dense no-caps align="left" active-color="primary" indicator-color="primary" class="q-mb-md">
+        <q-tab name="channels" icon="forum" :label="t('discord.tabs.channels')" />
+        <q-tab name="messages" icon="edit_note" :label="t('discord.tabs.messages')" />
+      </q-tabs>
+
+      <div v-show="tab === 'channels'">
+        <DiscordChannelCard
+          v-for="purpose in DISCORD_PURPOSES"
+          :key="purpose"
+          :purpose="purpose"
+          :channel="channelOf(purpose)"
+          :configured="status.configured"
+          :busy="busy?.purpose === purpose ? busy.action : null"
+          @connect="connect(purpose)"
+          @test="sendTest(TEST_KIND[purpose], purpose)"
+          @disconnect="confirmDisconnect(purpose)"
+        >
+          <TwitchConnect v-if="purpose === 'LIVE' && twitch" :status="twitch" @update="twitch = $event" />
+        </DiscordChannelCard>
+
+        <div class="ca-card q-pa-lg">
+          <div class="text-subtitle1 text-weight-bold q-mb-sm">{{ t('discord.how.title') }}</div>
+          <ul class="q-my-none q-pl-md text-muted">
+            <li v-for="step in HOW_STEPS" :key="step">{{ t(`discord.how.${step}`) }}</li>
+          </ul>
         </div>
       </div>
 
-      <div v-else class="ca-card q-pa-lg q-mb-md">
-        <div class="row items-start q-gutter-md">
-          <q-icon :name="fabDiscord" size="40px" style="color: #5865f2" />
-          <div class="col">
-            <div class="text-caption text-muted">{{ t('discord.channel') }}</div>
-            <div class="text-subtitle1 text-weight-bold">
-              {{ status.webhookName ? t('discord.webhook', { name: status.webhookName }) : status.channelId }}
-            </div>
-            <div class="text-muted text-caption">
-              <template v-if="status.connectedAt">{{ t('discord.connectedAt', { date: formatDateTime(status.connectedAt) }) }} · </template>
-              <a v-if="status.channelUrl" :href="status.channelUrl" target="_blank" rel="noopener noreferrer">
-                {{ t('discord.openChannel') }}
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <q-banner v-if="status.lastError" rounded class="bg-red-1 text-red-10 q-mt-md" role="alert">
-          <template #avatar><q-icon name="error_outline" /></template>
-          <span style="word-break: break-word">
-            {{ t('discord.lastError', { date: formatDateTime(status.lastErrorAt ?? ''), error: status.lastError }) }}
-          </span>
-        </q-banner>
-
-        <q-form class="row items-start q-col-gutter-sm q-mt-md" @submit.prevent="saveRole">
-          <div class="col-12 col-sm">
-            <q-input
-              v-model="roleId"
-              outlined
-              dense
-              inputmode="numeric"
-              maxlength="20"
-              :label="t('discord.role.label')"
-              :hint="t('discord.role.hint')"
-              :rules="[(v: string) => v.trim() === '' || /^\d{1,20}$/.test(v.trim()) || t('discord.role.invalid')]"
-            />
-          </div>
-          <div class="col-12 col-sm-auto">
-            <q-btn
-              type="submit"
-              unelevated
-              no-caps
-              color="primary"
-              :label="t('discord.role.save')"
-              :loading="busy === 'role'"
-              :disable="!!busy || roleId.trim() === (status.roleId ?? '')"
-            />
-          </div>
-        </q-form>
-
-        <q-separator class="q-my-md" />
-
-        <div class="row q-gutter-sm">
-          <q-btn
-            outline
-            no-caps
-            color="primary"
-            icon="send"
-            :label="t('discord.test')"
-            :loading="busy === 'test'"
-            :disable="!!busy"
-            @click="sendTest"
-          />
-          <q-btn
-            flat
-            no-caps
-            color="primary"
-            icon="swap_horiz"
-            :label="t('discord.change')"
-            :disable="!!busy || !status.configured"
-            @click="connect"
-          />
-          <q-space />
-          <q-btn
-            flat
-            no-caps
-            color="negative"
-            icon="link_off"
-            :label="t('discord.disconnect')"
-            :loading="busy === 'disconnect'"
-            :disable="!!busy"
-            @click="confirmDisconnect"
-          />
-        </div>
-      </div>
-
-      <div class="ca-card q-pa-lg">
-        <div class="text-subtitle1 text-weight-bold q-mb-sm">{{ t('discord.how.title') }}</div>
-        <ul class="q-my-none q-pl-md text-muted">
-          <li v-for="step in HOW_STEPS" :key="step">{{ t(`discord.how.${step}`) }}</li>
-        </ul>
+      <div v-show="tab === 'messages'">
+        <p class="text-muted">{{ t('discord.messages.intro') }}</p>
+        <q-skeleton v-if="!templates" type="rect" height="240px" />
+        <MessageTagsReference v-else :templates="templates" />
+        <MessageTemplateEditor
+          v-for="template in templates ?? []"
+          :key="template.kind"
+          :template="template"
+          :channel-connected="!!channelOf(template.purpose)"
+          :testing="testingKind === template.kind"
+          @saved="replaceTemplate"
+          @test="sendTest($event, template.purpose)"
+        />
       </div>
     </template>
   </q-page>
@@ -140,49 +71,71 @@ import { onMounted, ref } from 'vue'
 import { useQuasar } from 'quasar'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
-import { fabDiscord } from '@quasar/extras/fontawesome-v6'
 import { api, API_BASE_URL } from 'boot/axios'
 import { apiErrorMessage } from 'src/composables/apiError'
 import type { ApiEnvelope } from 'src/types/api'
-import { DISCORD_CONNECT_ERRORS, type DiscordConnectError, type DiscordStatus } from 'src/types/discord'
-import { formatDateTime } from 'components/videos/format'
+import {
+  DISCORD_CONNECT_ERRORS, DISCORD_PURPOSES, type DiscordChannel, type DiscordConnectError, type DiscordPurpose,
+  type DiscordStatus, type MessageKind, type MessageTemplate, type TwitchStatus,
+} from 'src/types/discord'
+import DiscordChannelCard from 'components/discord/DiscordChannelCard.vue'
+import MessageTagsReference from 'components/discord/MessageTagsReference.vue'
+import MessageTemplateEditor from 'components/discord/MessageTemplateEditor.vue'
+import TwitchConnect from 'components/discord/TwitchConnect.vue'
 
 const HOW_STEPS = ['step1', 'step2', 'step3', 'step4'] as const
+/** Mensaje de prueba del boton de cada canal. */
+const TEST_KIND: Record<DiscordPurpose, MessageKind> = { CHAPTERS: 'CHAPTER', YOUTUBE: 'VIDEO', LIVE: 'LIVE' }
 
 const { t } = useI18n()
 const $q = useQuasar()
 const route = useRoute()
 const router = useRouter()
 const status = ref<DiscordStatus | null>(null)
+const templates = ref<MessageTemplate[] | null>(null)
+const twitch = ref<TwitchStatus | null>(null)
 const failed = ref(false)
-const roleId = ref('')
-const busy = ref<'role' | 'test' | 'disconnect' | null>(null)
+const tab = ref<'channels' | 'messages'>('channels')
+const busy = ref<{ purpose: DiscordPurpose; action: 'test' | 'disconnect' } | null>(null)
+const testingKind = ref<MessageKind | null>(null)
 
-function show(next: DiscordStatus) {
-  status.value = next
-  roleId.value = next.roleId ?? ''
+function channelOf(purpose: DiscordPurpose): DiscordChannel | null {
+  return status.value?.channels.find((c) => c.purpose === purpose) ?? null
+}
+
+async function loadStatus() {
+  const { data } = await api.get<ApiEnvelope<DiscordStatus>>('/api/admin/discord')
+  status.value = data.data
 }
 
 async function load() {
   failed.value = false
   try {
-    const { data } = await api.get<ApiEnvelope<DiscordStatus>>('/api/admin/discord')
-    show(data.data)
+    const [, messages, live] = await Promise.all([
+      loadStatus(),
+      api.get<ApiEnvelope<MessageTemplate[]>>('/api/admin/discord/messages'),
+      api.get<ApiEnvelope<TwitchStatus>>('/api/admin/twitch'),
+    ])
+    templates.value = messages.data.data
+    twitch.value = live.data.data
   } catch {
     failed.value = true
   }
 }
 
 /** Navegacion de pagina completa: el back redirige a Discord y, al volver, a esta pagina con ?connected o ?error. */
-function connect() {
-  window.location.assign(`${API_BASE_URL}/api/admin/discord/connect`)
+function connect(purpose: DiscordPurpose) {
+  window.location.assign(`${API_BASE_URL}/api/admin/discord/connect?purpose=${purpose}`)
 }
 
 /** Resultado de la vuelta desde Discord. Solo se muestran los codigos conocidos; luego se limpia la URL. */
 function showConnectResult() {
   const { connected, error } = route.query
-  if (connected === '1') {
-    $q.notify({ type: 'positive', message: t('discord.connected') })
+  if (typeof connected === 'string' && (DISCORD_PURPOSES as readonly string[]).includes(connected)) {
+    $q.notify({
+      type: 'positive',
+      message: t('discord.connected', { channel: t(`discord.purposes.${connected}.title`) }),
+    })
   } else if (typeof error === 'string' && (DISCORD_CONNECT_ERRORS as readonly string[]).includes(error)) {
     $q.notify({ type: 'negative', message: t(`discord.errors.${error as DiscordConnectError}`) })
   }
@@ -191,43 +144,50 @@ function showConnectResult() {
   }
 }
 
-async function run(kind: 'role' | 'test' | 'disconnect', request: () => Promise<{ data: ApiEnvelope<DiscordStatus> }>,
-  success: string) {
-  busy.value = kind
+async function sendTest(kind: MessageKind, purpose: DiscordPurpose) {
+  busy.value = { purpose, action: 'test' }
+  testingKind.value = kind
   try {
-    const { data } = await request()
-    show(data.data)
-    $q.notify({ type: 'positive', message: t(success) })
+    const { data } = await api.post<ApiEnvelope<DiscordStatus>>(`/api/admin/discord/test/${kind}`)
+    status.value = data.data
+    $q.notify({ type: 'positive', message: t('discord.testSent') })
   } catch (error) {
     $q.notify({ type: 'negative', message: apiErrorMessage(error) })
     // Un envio fallido deja el ultimo error en el estado: recargarlo para mostrarlo.
-    await load()
+    await loadStatus().catch(() => undefined)
+  } finally {
+    busy.value = null
+    testingKind.value = null
+  }
+}
+
+function confirmDisconnect(purpose: DiscordPurpose) {
+  $q.dialog({
+    title: t('discord.disconnectTitle'),
+    message: t('discord.disconnectText', { channel: t(`discord.purposes.${purpose}.title`) }),
+    cancel: { flat: true, noCaps: true, label: t('common.cancel') },
+    ok: { unelevated: true, noCaps: true, color: 'negative', label: t('discord.disconnect') },
+    persistent: true,
+  }).onOk(() => {
+    void disconnect(purpose)
+  })
+}
+
+async function disconnect(purpose: DiscordPurpose) {
+  busy.value = { purpose, action: 'disconnect' }
+  try {
+    const { data } = await api.delete<ApiEnvelope<DiscordStatus>>(`/api/admin/discord/${purpose}`)
+    status.value = data.data
+    $q.notify({ type: 'positive', message: t('discord.disconnected') })
+  } catch (error) {
+    $q.notify({ type: 'negative', message: apiErrorMessage(error) })
   } finally {
     busy.value = null
   }
 }
 
-function saveRole() {
-  const value = roleId.value.trim()
-  if (value !== '' && !/^\d{1,20}$/.test(value)) return
-  void run('role', () => api.put('/api/admin/discord/role', { roleId: value === '' ? null : value }),
-    'discord.role.saved')
-}
-
-function sendTest() {
-  void run('test', () => api.post('/api/admin/discord/test'), 'discord.testSent')
-}
-
-function confirmDisconnect() {
-  $q.dialog({
-    title: t('discord.disconnectTitle'),
-    message: t('discord.disconnectText'),
-    cancel: { flat: true, noCaps: true, label: t('common.cancel') },
-    ok: { unelevated: true, noCaps: true, color: 'negative', label: t('discord.disconnect') },
-    persistent: true,
-  }).onOk(() => {
-    void run('disconnect', () => api.delete('/api/admin/discord'), 'discord.disconnected')
-  })
+function replaceTemplate(saved: MessageTemplate) {
+  templates.value = (templates.value ?? []).map((tpl) => (tpl.kind === saved.kind ? saved : tpl))
 }
 
 onMounted(() => {

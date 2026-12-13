@@ -78,15 +78,29 @@ vercel.json — Vercel build (pnpm 11), proxy of backend routes to Railway, SPA 
   dropped). Upload via `POST /api/admin/images`, then align left/right (float, text wraps), center or full and size
   S/M/L from the image bar. Under 600 px every image is full width. CSP `img-src` allows `https://*.supabase.co`.
 
-## Discord (chapter announcements)
+## Discord (announcements: chapters, YouTube, Twitch lives)
 
-- `/admin/discord` (`pages/admin/AdminDiscordPage.vue`): connect the Discord channel where the backend announces each
-  chapter when it comes out. "Connect" is a full-page navigation to `${API_BASE_URL}/api/admin/discord/connect`; the
-  backend redirects to Discord (OAuth2 `webhook.incoming`: the admin picks server and channel there) and back to
-  `/admin/discord?connected=1` or `?error=state|cancelled|failed|not_configured`. Only those codes are shown, then the
-  query is cleared. Role to mention, test message and disconnect use `/api/admin/discord/{role,test}` and `DELETE`.
-- The status (`types/discord.ts`) never carries the webhook token. `lastError` shows why the last message failed
-  (e.g. the webhook was deleted in Discord: connect again).
+- `/admin/discord` (`pages/admin/AdminDiscordPage.vue`) has two tabs. **Channels**: one `DiscordChannelCard` per
+  purpose (`CHAPTERS`, `YOUTUBE`, `LIVE`). "Connect" is a full-page navigation to
+  `${API_BASE_URL}/api/admin/discord/connect?purpose=<PURPOSE>`; the backend redirects to Discord (OAuth2
+  `webhook.incoming`: the admin picks server and channel there) and back to `/admin/discord?connected=<PURPOSE>` or
+  `?error=state|cancelled|failed|not_configured`. Only those values are shown, then the query is cleared. Test and
+  disconnect use `POST /api/admin/discord/test/{kind}` and `DELETE /api/admin/discord/{purpose}`. The LIVE card holds
+  `TwitchConnect` (`GET/PUT {login}/DELETE /api/admin/twitch`; status `enabled`, `webhook_callback_verification_pending`
+  or a failure the backend retries hourly).
+- **Messages**: one `MessageTemplateEditor` per kind (`GET /api/admin/discord/messages`,
+  `PUT /api/admin/discord/messages/{kind}`, `DELETE .../{kind}/text` restores the default text and keeps the mention).
+  Text must contain `{enlace}` and only the kind's variables (checked here and in the backend). Mention: none, role
+  (numeric id), `@everyone` or `@here`. The preview (`renderPreview` + `previewToHtml` in `types/discord.ts`) mirrors the
+  backend render with the sample data; `previewToHtml` escapes everything before formatting, so it is safe for
+  `v-html`. "Send test" needs the saved text and a connected channel; it shows the mention but notifies nobody.
+- `MessageTagsReference` (top of the Messages tab) lists the tags each channel accepts (Stories, YouTube, Twitch),
+  built from the templates' `variables`/`sample` (a per-channel label can override `discord.variables.*` via
+  `discord.reference.vars.<PURPOSE>.<name>`), plus the mentions (`@everyone`, `@here`, role, none: chosen in the
+  selector, never typed) and the Discord formatting the preview renders (bold, italic, headings, strike, spoiler).
+- In vue-i18n messages a literal `@` must be written `{'@'}` and braces `{'{'}`/`{'}'}`.
+- Status types (`types/discord.ts`) never carry the webhook token or the Twitch subscription secret. `lastError` shows
+  why the last message to that channel failed (e.g. the webhook was deleted in Discord: connect again).
 
 ## Content-Security-Policy
 
