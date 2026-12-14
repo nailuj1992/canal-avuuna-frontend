@@ -103,7 +103,8 @@ vercel.json — Vercel build (pnpm 11), proxy of backend routes to Railway, SPA 
   `?error=state|cancelled|failed|not_configured`. Only those values are shown, then the query is cleared. Test and
   disconnect use `POST /api/admin/discord/test/{kind}` and `DELETE /api/admin/discord/{purpose}`. The LIVE card holds
   `TwitchConnect` (`GET/PUT {login}/DELETE /api/admin/twitch`; status `enabled`, `webhook_callback_verification_pending`
-  or a failure the backend retries hourly).
+  or a failure the backend retries hourly) and the wait before announcing a live (`announceDelaySeconds`, options in
+  `TWITCH_ANNOUNCE_DELAYS`, saved on change with `PATCH /api/admin/twitch`; kept when the channel is disconnected).
 - **Messages**: one `MessageTemplateEditor` per kind (`GET /api/admin/discord/messages`,
   `PUT /api/admin/discord/messages/{kind}`, `DELETE .../{kind}/text` restores the default text and keeps the mention).
   Text must contain `{enlace}` when the template's `linkRequired` is true (every kind but LIVE) and only the kind's

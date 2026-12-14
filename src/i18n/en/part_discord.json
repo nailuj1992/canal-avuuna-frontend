@@ -58,6 +58,12 @@
       "disconnected": "Twitch channel removed",
       "lastAnnounced": "Last live announced: {date}",
       "failedHint": "Twitch stopped notifying (for example, the backend was down). It is retried every hour; you can also change and connect again.",
+      "delay": "Wait before announcing",
+      "delayHint": "So Twitch has time to generate the stream capture shown in the card (it takes about a minute).",
+      "delayNone": "No wait",
+      "delaySeconds": "{n} seconds",
+      "delayMinutes": "{n} minute | {n} minutes",
+      "delaySaved": "Wait saved",
       "states": {
         "enabled": "Active",
         "pending": "Verifying",

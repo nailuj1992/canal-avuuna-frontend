@@ -58,7 +58,12 @@ export interface TwitchStatus {
   lastAnnouncedAt: string | null
   connectedAt: string | null
   checkedAt: string | null
+  /** Segundos que se espera tras empezar un directo antes de anunciarlo (0 a 600; por defecto 60). */
+  announceDelaySeconds: number
 }
+
+/** Esperas que se ofrecen en el panel antes de anunciar un directo, en segundos. */
+export const TWITCH_ANNOUNCE_DELAYS = [0, 30, 60, 90, 120, 180, 300, 600]
 
 export const TWITCH_ENABLED = 'enabled'
 export const TWITCH_PENDING = 'webhook_callback_verification_pending'

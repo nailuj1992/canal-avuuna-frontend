@@ -55,6 +55,24 @@
         <q-btn v-if="editing" flat no-caps :label="t('common.cancel')" :disable="!!busy" @click="editing = false" />
       </div>
     </q-form>
+
+    <div v-if="status.configured" class="row q-mt-sm">
+      <q-select
+        :model-value="delay"
+        class="col-12 col-sm-6"
+        outlined
+        dense
+        emit-value
+        map-options
+        options-dense
+        :options="delayOptions"
+        :label="t('discord.twitch.delay')"
+        :hint="t('discord.twitch.delayHint')"
+        :loading="busy === 'delay'"
+        :disable="!!busy"
+        @update:model-value="saveDelay"
+      />
+    </div>
   </div>
 </template>
 
@@ -66,7 +84,7 @@ import { fabTwitch } from '@quasar/extras/fontawesome-v6'
 import { api } from 'boot/axios'
 import { apiErrorMessage } from 'src/composables/apiError'
 import type { ApiEnvelope } from 'src/types/api'
-import { TWITCH_ENABLED, TWITCH_PENDING, type TwitchStatus } from 'src/types/discord'
+import { TWITCH_ANNOUNCE_DELAYS, TWITCH_ENABLED, TWITCH_PENDING, type TwitchStatus } from 'src/types/discord'
 import { formatDateTime } from 'components/videos/format'
 
 /** Nombres de usuario de Twitch. */
@@ -78,7 +96,7 @@ const { t } = useI18n()
 const $q = useQuasar()
 const login = ref('')
 const editing = ref(false)
-const busy = ref<'connect' | 'disconnect' | 'refresh' | null>(null)
+const busy = ref<'connect' | 'disconnect' | 'refresh' | 'delay' | null>(null)
 
 const state = computed(() => {
   if (props.status.status === TWITCH_ENABLED) {
@@ -90,18 +108,39 @@ const state = computed(() => {
   return { label: t('discord.twitch.states.failed'), color: 'negative', icon: 'error_outline' }
 })
 
+function delayLabel(seconds: number): string {
+  if (seconds === 0) return t('discord.twitch.delayNone')
+  if (seconds % 60 === 0) return t('discord.twitch.delayMinutes', { n: seconds / 60 }, seconds / 60)
+  return t('discord.twitch.delaySeconds', { n: seconds })
+}
+
+/** La guardada (60 s si el back aun no la envia). */
+const delay = computed(() => props.status.announceDelaySeconds ?? 60)
+
+/** Las de siempre, mas la guardada si no es una de ellas. */
+const delayOptions = computed(() => {
+  const values = new Set([...TWITCH_ANNOUNCE_DELAYS, delay.value])
+  return [...values].sort((a, b) => a - b).map((value) => ({ value, label: delayLabel(value) }))
+})
+
+function saveDelay(seconds: number) {
+  if (seconds === delay.value) return
+  void run('delay', () => api.patch('/api/admin/twitch', { announceDelaySeconds: seconds }),
+    'discord.twitch.delaySaved', false)
+}
+
 function startEditing() {
   login.value = props.status.login ?? ''
   editing.value = true
 }
 
-async function run(kind: 'connect' | 'disconnect' | 'refresh',
-  request: () => Promise<{ data: ApiEnvelope<TwitchStatus> }>, success: string | null) {
+async function run(kind: 'connect' | 'disconnect' | 'refresh' | 'delay',
+  request: () => Promise<{ data: ApiEnvelope<TwitchStatus> }>, success: string | null, closeEditor = true) {
   busy.value = kind
   try {
     const { data } = await request()
     emit('update', data.data)
-    editing.value = false
+    if (closeEditor) editing.value = false
     if (success) $q.notify({ type: 'positive', message: t(success) })
   } catch (error) {
     $q.notify({ type: 'negative', message: apiErrorMessage(error) })
