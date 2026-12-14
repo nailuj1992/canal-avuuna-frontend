@@ -122,7 +122,12 @@
       "connectFirst": "Conecta antes el canal de este aviso",
       "required": "Escribe el mensaje",
       "linkRequired": "Debe incluir {'{'}enlace{'}'}",
-      "unknownVariables": "Este aviso no admite: {names}"
+      "unknownVariables": "Este aviso no admite: {names}",
+      "liveCard": "Debajo del texto va una tarjeta con la foto del canal, el título del directo, la categoría, los espectadores, la captura del directo y un botón «Ver directo». {'{'}enlace{'}'} es opcional: si lo escribes, Discord añade además su propia vista previa.",
+      "cardViewers": "Espectadores",
+      "cardCategory": "Categoría",
+      "cardAuthor": "{channel} está en directo en Twitch",
+      "cardButton": "Ver directo"
     },
     "how": {
       "title": "Cómo funciona",
@@ -174,7 +179,8 @@
           "titulo": "Título del video, Short o estreno"
         },
         "LIVE": {
-          "titulo": "Título del directo"
+          "titulo": "Título del directo",
+          "enlace": "Enlace al canal (opcional: la tarjeta ya lo lleva)"
         }
       }
     }

@@ -122,7 +122,12 @@
       "connectFirst": "Connect this announcement's channel first",
       "required": "Write the message",
       "linkRequired": "It must include {'{'}enlace{'}'}",
-      "unknownVariables": "This announcement does not accept: {names}"
+      "unknownVariables": "This announcement does not accept: {names}",
+      "liveCard": "Below the text goes a card with the channel picture, the stream title, category, viewers, the stream preview and a “Watch stream” button. {'{'}enlace{'}'} is optional: if you write it, Discord adds its own preview too.",
+      "cardViewers": "Viewers",
+      "cardCategory": "Category",
+      "cardAuthor": "{channel} is live on Twitch",
+      "cardButton": "Watch stream"
     },
     "how": {
       "title": "How it works",
@@ -174,7 +179,8 @@
           "titulo": "Title of the video, Short or premiere"
         },
         "LIVE": {
-          "titulo": "Title of the live"
+          "titulo": "Title of the live",
+          "enlace": "Channel link (optional: the card already has it)"
         }
       }
     }

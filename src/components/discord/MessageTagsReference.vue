@@ -17,7 +17,7 @@
                 <q-item-label>
                   <code class="reference-tag" role="button" tabindex="0" :title="t('discord.reference.copy')"
                     @click="copy(variable.tag)" @keydown.enter="copy(variable.tag)">{{ variable.tag }}</code>
-                  <q-badge v-if="variable.name === LINK" color="primary" class="q-ml-xs"
+                  <q-badge v-if="variable.name === LINK && group.linkRequired" color="primary" class="q-ml-xs"
                     :label="t('discord.reference.required')" />
                 </q-item-label>
                 <q-item-label caption>{{ variable.label }}</q-item-label>
@@ -111,7 +111,8 @@ const groups = computed(() => DISCORD_PURPOSES.map((purpose) => {
       }
     }
   }
-  return { purpose, ...VISUALS[purpose], variables }
+  const linkRequired = props.templates.some((tpl) => tpl.purpose === purpose && tpl.linkRequired)
+  return { purpose, ...VISUALS[purpose], variables, linkRequired }
 }))
 
 async function copy(tag: string) {

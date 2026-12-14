@@ -106,7 +106,9 @@ vercel.json — Vercel build (pnpm 11), proxy of backend routes to Railway, SPA 
   or a failure the backend retries hourly).
 - **Messages**: one `MessageTemplateEditor` per kind (`GET /api/admin/discord/messages`,
   `PUT /api/admin/discord/messages/{kind}`, `DELETE .../{kind}/text` restores the default text and keeps the mention).
-  Text must contain `{enlace}` and only the kind's variables (checked here and in the backend). Mention: none, role
+  Text must contain `{enlace}` when the template's `linkRequired` is true (every kind but LIVE) and only the kind's
+  variables (checked here and in the backend). LIVE messages carry a backend-built card (avatar, title, category,
+  viewers, stream capture, "Ver directo" button); the editor shows a static mock of it (`LiveCardPreview`). Mention: none, role
   (numeric id), `@everyone` or `@here`. The preview (`renderPreview` + `previewToHtml` in `types/discord.ts`) mirrors the
   backend render with the sample data; `previewToHtml` escapes everything before formatting, so it is safe for
   `v-html`. "Send test" needs the saved text and a connected channel; it shows the mention but notifies nobody.

@@ -36,10 +36,12 @@ export interface MessageTemplate {
   usesDefaultText: boolean
   mention: Mention
   roleId: string | null
-  /** Variables admitidas, sin llaves. {enlace} es obligatoria. */
+  /** Variables admitidas, sin llaves. */
   variables: string[]
   /** Datos de ejemplo para la vista previa (los mismos del mensaje de prueba). */
   sample: Record<string, string>
+  /** El texto debe llevar {enlace}: todos menos los directos, que van con tarjeta y boton. */
+  linkRequired: boolean
 }
 
 /** Espejo de TwitchStatusResponse. Nunca trae el secreto de la suscripcion. */
