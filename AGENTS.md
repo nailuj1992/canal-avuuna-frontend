@@ -128,6 +128,13 @@ GitHub avatars, YouTube thumbnails (`i.ytimg.com`) and Twitch clip thumbnails; `
 players. **Adding a new external host (script, font, image, API) means
 updating the CSP**, or it breaks only in production. `frame-ancestors` and other headers live in `vercel.json`.
 
+## Analytics (Vercel Web Analytics)
+
+`App.vue` mounts `<Analytics>` from `@vercel/analytics/vue` (cookieless page views, tracked per vue-router route).
+`beforeSend` drops `/admin*` so the panel is not counted. The script and its beacons are same-origin
+(`/_vercel/insights/*`, served by Vercel even with the SPA rewrite), so the CSP needs no change; locally (and in
+`quasar dev`) nothing is sent. It must be enabled in the Vercel project (Analytics tab) to collect data.
+
 ## Phase 6 (polish)
 
 - `/admin/respaldos`: backups page. Admin downloads go through `composables/download.ts` (axios blob + cookie), never
