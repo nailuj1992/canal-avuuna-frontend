@@ -58,6 +58,7 @@
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute } from 'vue-router'
+import { fabTwitch } from '@quasar/extras/fontawesome-v6'
 import BrandLink from 'components/BrandLink.vue'
 import LanguageSwitcher from 'components/LanguageSwitcher.vue'
 import ThemeToggle from 'components/ThemeToggle.vue'
@@ -71,6 +72,7 @@ const year = new Date().getFullYear()
 const sections = [
   { to: '/', label: 'nav.home', icon: 'home' },
   { to: '/videos', label: 'nav.videos', icon: 'smart_display' },
+  { to: '/clips', label: 'nav.clips', icon: fabTwitch },
   { to: '/relatos', label: 'nav.stories', icon: 'auto_stories' },
 ]
 

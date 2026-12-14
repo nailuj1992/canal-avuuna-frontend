@@ -25,12 +25,12 @@
       Content-Security-Policy solo en la build de produccion (el servidor de desarrollo necesita scripts en linea).
       Limita de donde puede cargar y a donde puede conectar la pagina: un XSS no puede ejecutar scripts de terceros
       ni enviar datos a otro servidor. style-src permite 'unsafe-inline' porque Quasar escribe estilos en linea.
-      img-src: avatares de GitHub (panel), miniaturas de YouTube (catalogo) e imagenes de los relatos (Supabase Storage). frame-src: reproductor de YouTube. frame-ancestors y demas cabeceras
+      img-src: avatares de GitHub (panel), miniaturas de YouTube (catalogo) y de los clips de Twitch, e imagenes de los relatos (Supabase Storage). frame-src: reproductores de YouTube y de clips de Twitch. frame-ancestors y demas cabeceras
       van en vercel.json.
     -->
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://avatars.githubusercontent.com https://i.ytimg.com https://*.supabase.co; font-src 'self' data:; connect-src 'self' <%= apiOrigin %>; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://avatars.githubusercontent.com https://i.ytimg.com https://static-cdn.jtvnw.net https://clips-media-assets2.twitch.tv https://*.supabase.co; font-src 'self' data:; connect-src 'self' <%= apiOrigin %>; frame-src https://www.youtube-nocookie.com https://clips.twitch.tv; object-src 'none'; base-uri 'self'; form-action 'self'"
     />
     <% } %>
   </head>

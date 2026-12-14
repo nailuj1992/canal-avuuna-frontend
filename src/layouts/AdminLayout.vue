@@ -35,6 +35,10 @@
           <q-item-section avatar><q-icon name="smart_display" /></q-item-section>
           <q-item-section>{{ t('admin.sections.youtube') }}</q-item-section>
         </q-item>
+        <q-item clickable to="/admin/clips">
+          <q-item-section avatar><q-icon :name="fabTwitch" /></q-item-section>
+          <q-item-section>{{ t('admin.sections.clips') }}</q-item-section>
+        </q-item>
         <q-item clickable to="/admin/relatos">
           <q-item-section avatar><q-icon name="auto_stories" /></q-item-section>
           <q-item-section>{{ t('admin.sections.stories') }}</q-item-section>
@@ -65,7 +69,7 @@
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
-import { fabDiscord } from '@quasar/extras/fontawesome-v6'
+import { fabDiscord, fabTwitch } from '@quasar/extras/fontawesome-v6'
 import BrandLink from 'components/BrandLink.vue'
 import LanguageSwitcher from 'components/LanguageSwitcher.vue'
 import ThemeToggle from 'components/ThemeToggle.vue'

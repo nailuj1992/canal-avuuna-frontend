@@ -7,6 +7,7 @@
     "home": "Home",
     "links": "Links",
     "videos": "Videos",
+    "clips": "Clips",
     "stories": "Stories",
     "menu": "Menu",
     "admin": "Admin"
@@ -45,6 +46,7 @@
       "links": "Links",
       "stories": "Stories",
       "youtube": "YouTube",
+      "clips": "Twitch clips",
       "backups": "Backups",
       "discord": "Discord"
     },

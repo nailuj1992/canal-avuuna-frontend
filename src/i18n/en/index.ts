@@ -4,6 +4,7 @@ import part_videos from './part_videos.json'
 import part_stories from './part_stories.json'
 import part_backup from './part_backup.json'
 import part_discord from './part_discord.json'
+import part_clips from './part_clips.json'
 
 export default {
   ...core,
@@ -12,4 +13,5 @@ export default {
   ...part_stories,
   ...part_backup,
   ...part_discord,
+  ...part_clips,
 }

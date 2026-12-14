@@ -1,0 +1,42 @@
+{
+  "clips": {
+    "title": "Clips de Twitch",
+    "summary": "Todavía no hay clips | 1 clip | {count} clips",
+    "openChannel": "Ver el canal en Twitch",
+    "order": {
+      "popular": "Más vistos",
+      "recent": "Más recientes"
+    },
+    "loadError": "No se pudieron cargar los clips.",
+    "empty": "Todavía no hay clips.",
+    "untitled": "Clip sin título",
+    "views": "{count} vistas",
+    "clippedBy": "Clip de {name}",
+    "watchOnTwitch": "Ver en Twitch",
+    "admin": {
+      "title": "Clips de Twitch",
+      "subtitle": "Los clips de tu canal de Twitch se copian cada 3 horas y se muestran en la página Clips.",
+      "syncNow": "Sincronizar ahora",
+      "loadError": "No se pudo consultar el estado de los clips.",
+      "channel": "Canal",
+      "channelHint": "Es independiente de los avisos de directos: quitar esos avisos no quita los clips.",
+      "connectHint": "El nombre como aparece en la URL de tu canal. Al conectar se traen sus clips.",
+      "total": "Clips",
+      "hidden": "Ocultos",
+      "lastSync": "Última sincronización",
+      "neverSynced": "Aún no se ha sincronizado.",
+      "lastError": "La última sincronización ({date}) falló:",
+      "schedule": "Automática cada 3 horas. Se recorren todos los clips: se actualizan las vistas y desaparecen los que borres en Twitch.",
+      "list": "Todos los clips",
+      "hideHint": "Cualquier espectador puede crear un clip. Desactiva los que no quieras mostrar en la web: seguirán ocultos aunque se vuelvan a sincronizar.",
+      "visibleLabel": "Visible en la web",
+      "hiddenLabel": "Oculto",
+      "synced": "Clips sincronizados",
+      "syncFailed": "Twitch no respondió; se conservan los clips que ya había.",
+      "connected": "Canal conectado y clips sincronizados",
+      "disconnectTitle": "Quitar canal de los clips",
+      "disconnectText": "La página Clips quedará vacía. Los clips que ocultaste se recuerdan si vuelves a conectarlo.",
+      "disconnected": "Canal quitado"
+    }
+  }
+}

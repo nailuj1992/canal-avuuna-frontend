@@ -1,0 +1,42 @@
+{
+  "clips": {
+    "title": "Twitch clips",
+    "summary": "No clips yet | 1 clip | {count} clips",
+    "openChannel": "Watch the channel on Twitch",
+    "order": {
+      "popular": "Most viewed",
+      "recent": "Most recent"
+    },
+    "loadError": "The clips could not be loaded.",
+    "empty": "No clips yet.",
+    "untitled": "Untitled clip",
+    "views": "{count} views",
+    "clippedBy": "Clipped by {name}",
+    "watchOnTwitch": "Watch on Twitch",
+    "admin": {
+      "title": "Twitch clips",
+      "subtitle": "Clips from your Twitch channel are copied every 3 hours and shown on the Clips page.",
+      "syncNow": "Sync now",
+      "loadError": "The clips status could not be loaded.",
+      "channel": "Channel",
+      "channelHint": "Independent of the live announcements: removing those does not remove the clips.",
+      "connectHint": "The name as it appears in your channel URL. Connecting fetches its clips.",
+      "total": "Clips",
+      "hidden": "Hidden",
+      "lastSync": "Last sync",
+      "neverSynced": "Never synced yet.",
+      "lastError": "The last sync ({date}) failed:",
+      "schedule": "Automatic every 3 hours. Every clip is checked: views are updated and clips you delete on Twitch disappear.",
+      "list": "All clips",
+      "hideHint": "Any viewer can create a clip. Turn off the ones you do not want on the site: they stay hidden after new syncs.",
+      "visibleLabel": "Visible on the site",
+      "hiddenLabel": "Hidden",
+      "synced": "Clips synced",
+      "syncFailed": "Twitch did not respond; the existing clips were kept.",
+      "connected": "Channel connected and clips synced",
+      "disconnectTitle": "Remove clips channel",
+      "disconnectText": "The Clips page will be empty. Clips you hid are remembered if you connect it again.",
+      "disconnected": "Channel removed"
+    }
+  }
+}
