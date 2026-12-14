@@ -103,10 +103,13 @@ vercel.json — Vercel build (pnpm 11), proxy of backend routes to Railway, SPA 
   `?error=state|cancelled|failed|not_configured`. Only those values are shown, then the query is cleared. Test and
   disconnect use `POST /api/admin/discord/test/{kind}` and `DELETE /api/admin/discord/{purpose}`. The LIVE card holds
   `TwitchConnect` (`GET/PUT {login}/DELETE /api/admin/twitch`; status `enabled`, `webhook_callback_verification_pending`
-  or a failure the backend retries hourly).
+  or a failure the backend retries hourly) and the wait before announcing a live (`announceDelaySeconds`, options in
+  `TWITCH_ANNOUNCE_DELAYS`, saved on change with `PATCH /api/admin/twitch`; kept when the channel is disconnected).
 - **Messages**: one `MessageTemplateEditor` per kind (`GET /api/admin/discord/messages`,
   `PUT /api/admin/discord/messages/{kind}`, `DELETE .../{kind}/text` restores the default text and keeps the mention).
-  Text must contain `{enlace}` and only the kind's variables (checked here and in the backend). Mention: none, role
+  Text must contain `{enlace}` when the template's `linkRequired` is true (every kind but LIVE) and only the kind's
+  variables (checked here and in the backend). LIVE messages carry a backend-built card (avatar, title, category,
+  viewers, stream capture, "Ver directo" button); the editor shows a static mock of it (`LiveCardPreview`). Mention: none, role
   (numeric id), `@everyone` or `@here`. The preview (`renderPreview` + `previewToHtml` in `types/discord.ts`) mirrors the
   backend render with the sample data; `previewToHtml` escapes everything before formatting, so it is safe for
   `v-html`. "Send test" needs the saved text and a connected channel; it shows the mention but notifies nobody.
@@ -124,6 +127,13 @@ vercel.json — Vercel build (pnpm 11), proxy of backend routes to Railway, SPA 
 GitHub avatars, YouTube thumbnails (`i.ytimg.com`) and Twitch clip thumbnails; `frame-src` the YouTube and Twitch clip
 players. **Adding a new external host (script, font, image, API) means
 updating the CSP**, or it breaks only in production. `frame-ancestors` and other headers live in `vercel.json`.
+
+## Analytics (Vercel Web Analytics)
+
+`App.vue` mounts `<Analytics>` from `@vercel/analytics/vue` (cookieless page views, tracked per vue-router route).
+`beforeSend` drops `/admin*` so the panel is not counted. The script and its beacons are same-origin
+(`/_vercel/insights/*`, served by Vercel even with the SPA rewrite), so the CSP needs no change; locally (and in
+`quasar dev`) nothing is sent. It must be enabled in the Vercel project (Analytics tab) to collect data.
 
 ## Phase 6 (polish)
 

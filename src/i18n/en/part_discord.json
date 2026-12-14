@@ -58,6 +58,12 @@
       "disconnected": "Twitch channel removed",
       "lastAnnounced": "Last live announced: {date}",
       "failedHint": "Twitch stopped notifying (for example, the backend was down). It is retried every hour; you can also change and connect again.",
+      "delay": "Wait before announcing",
+      "delayHint": "So Twitch has time to generate the stream capture shown in the card (it takes about a minute).",
+      "delayNone": "No wait",
+      "delaySeconds": "{n} seconds",
+      "delayMinutes": "{n} minute | {n} minutes",
+      "delaySaved": "Wait saved",
       "states": {
         "enabled": "Active",
         "pending": "Verifying",
@@ -122,7 +128,12 @@
       "connectFirst": "Connect this announcement's channel first",
       "required": "Write the message",
       "linkRequired": "It must include {'{'}enlace{'}'}",
-      "unknownVariables": "This announcement does not accept: {names}"
+      "unknownVariables": "This announcement does not accept: {names}",
+      "liveCard": "Below the text goes a card with the channel picture, the stream title, category, viewers, the stream preview and a “Watch stream” button. {'{'}enlace{'}'} is optional: if you write it, Discord adds its own preview too.",
+      "cardViewers": "Viewers",
+      "cardCategory": "Category",
+      "cardAuthor": "{channel} is live on Twitch",
+      "cardButton": "Watch stream"
     },
     "how": {
       "title": "How it works",
@@ -174,7 +185,8 @@
           "titulo": "Title of the video, Short or premiere"
         },
         "LIVE": {
-          "titulo": "Title of the live"
+          "titulo": "Title of the live",
+          "enlace": "Channel link (optional: the card already has it)"
         }
       }
     }

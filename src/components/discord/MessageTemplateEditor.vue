@@ -32,8 +32,8 @@
             :key="variable"
             dense
             clickable
-            :color="variable === LINK ? 'primary' : undefined"
-            :text-color="variable === LINK ? 'white' : undefined"
+            :color="variable === LINK && template.linkRequired ? 'primary' : undefined"
+            :text-color="variable === LINK && template.linkRequired ? 'white' : undefined"
             @click="insert(variable)"
           >
             <span v-text="token(variable)" />
@@ -83,6 +83,10 @@
           <div class="discord-preview__author">{{ t('discord.messages.previewAuthor') }}</div>
           <!-- eslint-disable-next-line vue/no-v-html -- previewHtml escapa todo el texto antes de dar formato -->
           <div class="discord-preview__text" v-html="previewHtml" />
+          <LiveCardPreview v-if="template.kind === 'LIVE'" :sample="template.sample" class="q-mt-sm" />
+        </div>
+        <div v-if="template.kind === 'LIVE'" class="text-caption text-muted q-mt-xs">
+          {{ t('discord.messages.liveCard') }}
         </div>
       </div>
     </div>
@@ -111,6 +115,7 @@ import { useQuasar } from 'quasar'
 import { useI18n } from 'vue-i18n'
 import { api } from 'boot/axios'
 import { apiErrorMessage } from 'src/composables/apiError'
+import LiveCardPreview from './LiveCardPreview.vue'
 import type { ApiEnvelope } from 'src/types/api'
 import {
   MESSAGE_TEXT_MAX, previewToHtml, renderPreview, unknownVariables, type Mention, type MessageKind, type MessageTemplate,
@@ -149,7 +154,7 @@ const mentionOptions = computed(() => (['NONE', 'ROLE', 'EVERYONE', 'HERE'] as c
 const textError = computed(() => {
   const value = text.value.trim()
   if (value === '') return t('discord.messages.required')
-  if (!value.includes(`{${LINK}}`)) return t('discord.messages.linkRequired')
+  if (props.template.linkRequired && !value.includes(`{${LINK}}`)) return t('discord.messages.linkRequired')
   const unknown = unknownVariables(value, props.template.variables)
   if (unknown.length > 0) return t('discord.messages.unknownVariables', { names: unknown.map((v) => `{${v}}`).join(', ') })
   return null

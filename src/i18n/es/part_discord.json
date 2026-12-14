@@ -58,6 +58,12 @@
       "disconnected": "Canal de Twitch quitado",
       "lastAnnounced": "Último directo anunciado: {date}",
       "failedHint": "Twitch dejó de avisar (por ejemplo, el back estuvo caído). Se reintenta cada hora; también puedes cambiar y volver a conectar.",
+      "delay": "Esperar antes de anunciar",
+      "delayHint": "Para que Twitch alcance a generar la captura del directo que sale en la tarjeta (tarda alrededor de un minuto).",
+      "delayNone": "Sin espera",
+      "delaySeconds": "{n} segundos",
+      "delayMinutes": "{n} minuto | {n} minutos",
+      "delaySaved": "Espera guardada",
       "states": {
         "enabled": "Activo",
         "pending": "Verificando",
@@ -122,7 +128,12 @@
       "connectFirst": "Conecta antes el canal de este aviso",
       "required": "Escribe el mensaje",
       "linkRequired": "Debe incluir {'{'}enlace{'}'}",
-      "unknownVariables": "Este aviso no admite: {names}"
+      "unknownVariables": "Este aviso no admite: {names}",
+      "liveCard": "Debajo del texto va una tarjeta con la foto del canal, el título del directo, la categoría, los espectadores, la captura del directo y un botón «Ver directo». {'{'}enlace{'}'} es opcional: si lo escribes, Discord añade además su propia vista previa.",
+      "cardViewers": "Espectadores",
+      "cardCategory": "Categoría",
+      "cardAuthor": "{channel} está en directo en Twitch",
+      "cardButton": "Ver directo"
     },
     "how": {
       "title": "Cómo funciona",
@@ -174,7 +185,8 @@
           "titulo": "Título del video, Short o estreno"
         },
         "LIVE": {
-          "titulo": "Título del directo"
+          "titulo": "Título del directo",
+          "enlace": "Enlace al canal (opcional: la tarjeta ya lo lleva)"
         }
       }
     }
