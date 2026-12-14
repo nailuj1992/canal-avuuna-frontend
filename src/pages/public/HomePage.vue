@@ -15,7 +15,7 @@
 
     <section class="ca-page home-more">
       <div class="row q-col-gutter-lg">
-        <div v-for="card in cards" :key="card.to" class="col-12 col-sm-6">
+        <div v-for="card in cards" :key="card.to" class="col-12 col-sm-4">
           <router-link :to="card.to" class="ca-card ca-section-card">
             <q-icon :name="card.icon" size="34px" class="text-gold" />
             <div class="text-h6 q-mt-md">{{ t(card.title) }}</div>
@@ -32,12 +32,14 @@
 
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
+import { fabTwitch } from '@quasar/extras/fontawesome-v6'
 import LinksList from 'components/links/LinksList.vue'
 
 const { t } = useI18n()
 
 const cards = [
   { to: '/videos', icon: 'smart_display', title: 'nav.videos', text: 'home.cards.videos' },
+  { to: '/clips', icon: fabTwitch, title: 'nav.clips', text: 'home.cards.clips' },
   { to: '/relatos', icon: 'auto_stories', title: 'nav.stories', text: 'home.cards.stories' },
 ]
 </script>
@@ -50,7 +52,7 @@ const cards = [
 }
 
 .home-more {
-  max-width: 820px;
+  max-width: 1000px;
   padding-top: 8px;
 }
 
