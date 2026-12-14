@@ -26,6 +26,12 @@ const routes: RouteRecordRaw[] = [
         meta: { titleKey: 'videos.playlist' },
       },
       {
+        path: 'clips',
+        name: 'clips',
+        component: () => import('pages/public/ClipsPage.vue'),
+        meta: { titleKey: 'clips.title' },
+      },
+      {
         path: 'relatos',
         name: 'stories',
         component: () => import('pages/public/StoriesPage.vue'),
@@ -71,6 +77,12 @@ const routes: RouteRecordRaw[] = [
         name: 'admin-youtube',
         component: () => import('pages/admin/AdminYoutubePage.vue'),
         meta: { titleKey: 'youtube.admin.title' },
+      },
+      {
+        path: 'clips',
+        name: 'admin-clips',
+        component: () => import('pages/admin/AdminClipsPage.vue'),
+        meta: { titleKey: 'clips.admin.title' },
       },
       {
         path: 'relatos',

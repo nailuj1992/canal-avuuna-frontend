@@ -2,7 +2,7 @@
 
 Public site name: **Avuuna & Náiluj** (as on the YouTube channel; "Canal Avuuna" is only the project/repo name). Logo: `public/logo-96.webp` / `logo-320.webp`, favicons `favicon-32.png` and `apple-touch-icon.png`, generated from `img/Fondo Perfil.jpg`. The home page shows the official links directly (`components/links/LinksList.vue`), then Videos and Stories.
 
-SPA en Quasar 2 (Vue 3 + TypeScript). Sitio público (inicio, enlaces, videos, relatos) y panel de administración con
+SPA en Quasar 2 (Vue 3 + TypeScript). Sitio público (inicio, enlaces, videos, clips de Twitch, relatos) y panel de administración con
 login de GitHub.
 
 ## Desarrollo local

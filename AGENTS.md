@@ -61,6 +61,22 @@ vercel.json — Vercel build (pnpm 11), proxy of backend routes to Railway, SPA 
   `i.ytimg.com`.
 - Admin `/admin/youtube`: status + "Sync now"; polls `/api/admin/youtube/status` every 3 s while a run is in progress.
 
+## Twitch clips
+
+- Public `/clips` (`pages/public/ClipsPage.vue`): its own page (separate from YouTube), most viewed first, `?order=recent`
+  for newest. Paginated with "load more" (`GET /api/public/clips`, `GET /api/public/clips/info` for the header); the
+  backend never sends hidden clips.
+- Clips play in `components/clips/ClipPlayerDialog.vue` with the Twitch embed
+  (`https://clips.twitch.tv/embed?clip=<id>&parent=<host>`). Twitch requires `parent` = the embedding domain:
+  `clipEmbedUrl` (`types/clips.ts`) takes `window.location.hostname`, so it works locally and in production with no
+  config. The id is validated (`isClipId`) first. CSP: `frame-src https://clips.twitch.tv`, thumbnails from
+  `static-cdn.jtvnw.net` and `clips-media-assets2.twitch.tv` (the backend drops any other thumbnail host).
+- Admin `/admin/clips`: channel (`PUT /api/admin/clips/channel/{login}`, `DELETE .../channel`; independent of the
+  Discord live announcements), sync (`POST /api/admin/clips/sync`, 1 min cooldown) and a per-clip visible/hidden toggle
+  (`PUT /api/admin/clips/{id}/hidden`).
+- Video and clip cards, the grid and the player dialog share the styles in `src/css/media.scss` (classes
+  `video-card`, `video-grid`, `player`), loaded globally so both pages get them.
+
 ## Stories (phase 5)
 
 - Stories → books (prologue, books, epilogue) → chapters. Public: `/relatos` (stories), `/relatos/:storySlug` (its books
@@ -105,7 +121,8 @@ vercel.json — Vercel build (pnpm 11), proxy of backend routes to Railway, SPA 
 ## Content-Security-Policy
 
 `index.html` adds a CSP `<meta>` only in production builds. `connect-src` = self + `API_BASE_URL`; `img-src` allows
-GitHub avatars and YouTube thumbnails (`i.ytimg.com`). **Adding a new external host (script, font, image, API) means
+GitHub avatars, YouTube thumbnails (`i.ytimg.com`) and Twitch clip thumbnails; `frame-src` the YouTube and Twitch clip
+players. **Adding a new external host (script, font, image, API) means
 updating the CSP**, or it breaks only in production. `frame-ancestors` and other headers live in `vercel.json`.
 
 ## Phase 6 (polish)

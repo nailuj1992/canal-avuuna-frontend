@@ -18,15 +18,3 @@ function open(video: Video) {
   playing.value = video
 }
 </script>
-
-<style lang="scss">
-.video-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 24px 18px;
-
-  &--shorts {
-    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-  }
-}
-</style>

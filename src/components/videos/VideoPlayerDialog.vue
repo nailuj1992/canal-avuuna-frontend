@@ -55,39 +55,3 @@ function close() {
   video.value = null
 }
 </script>
-
-<style lang="scss">
-.player {
-  width: min(960px, 94vw);
-  background: #000;
-  border-radius: 12px;
-  overflow: hidden;
-  color: #fff;
-
-  &--short {
-    width: min(400px, 94vw);
-  }
-
-  &__frame {
-    position: relative;
-    aspect-ratio: 16 / 9;
-
-    iframe {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
-  }
-
-  &--short &__frame {
-    aspect-ratio: 9 / 16;
-    max-height: 80vh;
-  }
-
-  &__bar {
-    padding: 8px 12px;
-  }
-}
-</style>
