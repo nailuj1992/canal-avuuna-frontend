@@ -1,0 +1,221 @@
+{
+  "sync": {
+    "title": "Sync with a document",
+    "titleNew": "New story from a document",
+    "subtitle": "Upload the whole manuscript (.docx). Before anything changes you'll see which chapters are new, which changed and which are missing from the document.",
+    "action": "Sync with document",
+    "actionNew": "Import document",
+    "back": "Back to the story",
+    "backAll": "Back to stories",
+    "safety": "Nothing is ever deleted or published: new chapters stay as drafts, published ones keep their date and announcements, and anything missing from the document is only reported.",
+    "steps": {
+      "file": "Document",
+      "upload": "Reading",
+      "review": "Review",
+      "report": "Result"
+    },
+    "file": {
+      "label": "Manuscript (.docx)",
+      "hint": "Export from Word, Google Docs (File → Download → Microsoft Word) or LibreOffice.",
+      "storyTitle": "Title of the new story",
+      "start": "Read document",
+      "notDocx": "Choose a .docx file",
+      "tooLarge": "The file is larger than {mb} MB"
+    },
+    "resume": {
+      "title": "There is an unfinished sync",
+      "uploading": "The upload of “{name}” was interrupted. Choose the same file again to continue where it stopped.",
+      "analyzed": "“{name}” is already analyzed: you can keep reviewing it.",
+      "continue": "Continue",
+      "discard": "Discard",
+      "otherFile": "It's a different file: a new sync is started."
+    },
+    "progress": {
+      "unzip": "Opening the document…",
+      "styles": "Reading the styles…",
+      "document": "Reading the text…",
+      "images": "Preparing the images…",
+      "uploadImages": "Sending images ({done}/{total})…",
+      "uploadBlocks": "Sending the text ({done}/{total})…",
+      "analyze": "Analyzing the structure and comparing with the site…",
+      "cancel": "Cancel"
+    },
+    "extract": {
+      "warnings": "While reading the document:",
+      "errors": {
+        "NOT_DOCX": "The file is not a valid .docx document.",
+        "FILE_TOO_LARGE": "The file is too large.",
+        "ARCHIVE_TOO_LARGE": "The uncompressed document is too large.",
+        "TOO_MANY_BLOCKS": "The document has too many paragraphs.",
+        "TOO_MUCH_TEXT": "The document has too much text.",
+        "BLOCK_TOO_LONG": "A paragraph is too long.",
+        "BLOCK_TOO_COMPLEX": "A paragraph has too many formatting changes.",
+        "TOO_MANY_IMAGES": "The document has too many images or they are too large.",
+        "EMPTY_DOCUMENT": "The document has no text.",
+        "READ_FAILED": "The file could not be read.",
+        "CANCELLED": "Cancelled.",
+        "UNEXPECTED": "The document could not be read."
+      },
+      "warn": {
+        "TRACKED_CHANGES": "It has tracked changes: the accepted text was used and deletions ignored ({n}).",
+        "TEXT_BOX_SKIPPED": "Text boxes were skipped ({n}).",
+        "IMAGE_EXTERNAL": "Images linked from outside the document were skipped ({n}).",
+        "IMAGE_MISSING": "Some images are missing from the document ({n}).",
+        "IMAGE_UNSUPPORTED": "Images in an unsupported format were skipped ({n}).",
+        "IMAGE_TOO_LARGE": "Images larger than 5 MB were skipped ({n}).",
+        "IMAGE_CONVERTED": "Images were converted to a supported format ({n})."
+      }
+    },
+    "summary": {
+      "sections": "Sections",
+      "chapters": "Chapters",
+      "NEW": "New",
+      "MODIFIED": "Modified",
+      "UNCHANGED": "Unchanged",
+      "ABSENT": "Missing",
+      "CONFLICT": "Conflicts",
+      "withErrors": "With errors",
+      "included": "Will apply"
+    },
+    "status": {
+      "NEW": "New",
+      "MODIFIED": "Modified",
+      "UNCHANGED": "Unchanged",
+      "ABSENT": "Missing",
+      "CONFLICT": "Conflict"
+    },
+    "review": {
+      "title": "Review the changes",
+      "orderDiffers": "The chapter order in the document differs from the site. This sync does not reorder anything: new chapters are added at the end of their book.",
+      "doubtful": "Doubtful headings",
+      "doubtfulText": "These lines could be chapter titles. Mark them and analyze again.",
+      "asChapter": "It's a chapter",
+      "reanalyze": "Analyze again",
+      "include": "Apply",
+      "excluded": "Won't be applied",
+      "matchTitle": "What is this chapter?",
+      "matchNew": "A new chapter",
+      "matchExclude": "Don't apply it",
+      "matchTo": "Replaces “{title}” ({score}%)",
+      "candidateBook": "in {book}",
+      "updateSlug": "Also change the address (URL)",
+      "compare": "Compare",
+      "renamed": "Before: “{title}”",
+      "words": "{from} → {to} words",
+      "wordsNew": "{n} words",
+      "images": "Images: +{added} −{removed}",
+      "currentIn": "On the site: “{title}”",
+      "noBook": "No book",
+      "apply": "Apply changes",
+      "applyDisabled": "Resolve or exclude the conflicts and errors to apply.",
+      "nothing": "Nothing to apply: the site already matches the document.",
+      "cancel": "Discard sync",
+      "cancelTitle": "Discard sync",
+      "cancelText": "The upload is deleted and nothing on the site changes.",
+      "saving": "Saving choice…",
+      "expires": "Available until {date}"
+    },
+    "confirm": {
+      "title": "Apply the sync",
+      "text": "{created} new chapters will be created (as drafts) and {updated} updated. Nothing is deleted or published: publication dates and announcements don't change.",
+      "ok": "Apply"
+    },
+    "stale": {
+      "title": "The story changed after the analysis",
+      "text": "Someone edited, created or reordered chapters while you were reviewing. Analyze again to see the current state.",
+      "action": "Analyze again"
+    },
+    "compare": {
+      "title": "Compare “{title}”",
+      "incoming": "In the document",
+      "current": "On the site",
+      "none": "Doesn't exist on the site.",
+      "close": "Close"
+    },
+    "publication": {
+      "DRAFT": "Draft",
+      "SCHEDULED": "Scheduled",
+      "PUBLISHED": "Published"
+    },
+    "report": {
+      "title": "Sync applied",
+      "storyCreated": "The story was created.",
+      "booksCreated": "Books created",
+      "booksRenamed": "Books renamed",
+      "chaptersCreated": "Chapters created (draft)",
+      "chaptersUpdated": "Chapters updated",
+      "unchanged": "Unchanged",
+      "excluded": "Excluded",
+      "absent": "Missing (not deleted)",
+      "imagesUploaded": "Images uploaded",
+      "open": "Go to the story",
+      "action": {
+        "CREATED": "Created",
+        "UPDATED": "Updated",
+        "RENAMED": "Renamed",
+        "UNCHANGED": "Unchanged",
+        "EXCLUDED": "Excluded",
+        "ABSENT": "Missing"
+      }
+    },
+    "kind": {
+      "PROLOGUE": "Prologue",
+      "BOOK": "Book {n}",
+      "EPILOGUE": "Epilogue"
+    },
+    "notices": {
+      "ANCHOR_UNKNOWN": "The chapter's bookmark doesn't match any chapter of the story.",
+      "APPENDED_AT_END": "It will be added at the end of its book.",
+      "BOOK_AMBIGUOUS": "It's unclear which book on the site it matches.",
+      "BOOK_NUMBERING": "The book numbering skips or repeats.",
+      "BOOK_UNRESOLVED": "Its book is not resolved: resolve the book first.",
+      "CHAPTER_NUMBERING": "The chapter numbering skips.",
+      "CHAPTER_NUMBER_REPEATED": "The chapter numbering repeats.",
+      "CONTENT_MISSING": "The content could not be read.",
+      "CONTENT_TOO_LONG": "The chapter is too long to save.",
+      "CREATED_BY_ADMIN": "You marked it as a new chapter.",
+      "CREATED_DESPITE_CANDIDATES": "It will be created as new although it resembles another chapter.",
+      "EMPTY_CHAPTER": "The chapter is empty in the document.",
+      "EMPTY_PUBLISHED": "The published chapter would be empty: it won't be applied.",
+      "EXCLUDED_BY_ADMIN": "You chose not to apply it.",
+      "FRONT_MATTER_SKIPPED": "The text before the first heading (cover) was skipped.",
+      "HEADING_WITHOUT_NUMBER": "Heading without a number.",
+      "IMAGES_OUTSIDE_CHAPTERS": "There are images outside the chapters: they are skipped.",
+      "IMAGES_REMOVED": "The document no longer has some of the chapter's images.",
+      "LARGE_WORD_DROP": "The chapter loses many words: review it.",
+      "MARKED_BY_ADMIN": "You marked it as a chapter.",
+      "MATCHED_BY_ADMIN": "You chose which chapter it matches.",
+      "MATCHED_BY_ANCHOR": "Recognized by its bookmark in the document.",
+      "NO_BOOK_HEADINGS": "The document has no book headings: everything goes into one book.",
+      "NO_STRUCTURE": "No chapter headings were found.",
+      "ORDER_DIFFERS": "The order differs from the site.",
+      "PARENT_EXCLUDED": "Its book won't be applied.",
+      "POSSIBLE_MERGE": "It could merge several chapters of the site.",
+      "POSSIBLE_SPLIT": "It could be part of a split chapter.",
+      "PUBLISHED_SLUG_CHANGES": "Changing the address of a published chapter breaks links already shared.",
+      "SECTION_WITHOUT_CHAPTERS": "A section has no chapters.",
+      "SLUG_KEPT": "The current address is kept.",
+      "SPECIAL_BOOK_EXISTS": "The story already has that section.",
+      "SPECIAL_BOOK_TITLE_KEPT": "The section's current title is kept.",
+      "TABLE_OF_CONTENTS_SKIPPED": "The document's table of contents was skipped.",
+      "TEXT_OUTSIDE_CHAPTERS": "There is text outside the chapters: it is skipped.",
+      "TITLE_FROM_NEXT_LINE": "The title was taken from the line after the heading: check it.",
+      "TITLE_MISSING": "The chapter has no title: a generic one will be used.",
+      "TITLE_TRUNCATED": "The title was too long and was cut."
+    },
+    "reasons": {
+      "SURE": "certain",
+      "SAME_TITLE": "same title",
+      "SIMILAR_TEXT": "similar text",
+      "SHARED_TEXT": "shared text",
+      "NUMBER_ONLY": "only the number matches",
+      "REWRITE": "rewritten",
+      "PARTIAL": "partial match",
+      "OTHER_BOOK": "in another book",
+      "POSSIBLE_MERGE": "possible merge",
+      "POSSIBLE_SPLIT": "possible split",
+      "WEAK_SIGNALS": "weak signals",
+      "NUMBER_OUT_OF_SEQUENCE": "number out of sequence"
+    }
+  }
+}

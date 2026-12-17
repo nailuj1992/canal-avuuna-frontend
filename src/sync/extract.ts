@@ -43,7 +43,14 @@ export function extractInWorker(
     file.arrayBuffer().then(
       (data) => {
         if (signal.aborted) return
-        worker.postMessage({ type: 'extract', data, limits } satisfies WorkerRequest, [data])
+        try {
+          // Copia plana: un objeto reactivo (Proxy de Vue) no se puede enviar a un worker.
+          const plain: ManuscriptLimits = JSON.parse(JSON.stringify(limits)) as ManuscriptLimits
+          worker.postMessage({ type: 'extract', data, limits: plain } satisfies WorkerRequest, [data])
+        } catch {
+          finish()
+          reject(new ExtractError('UNEXPECTED'))
+        }
       },
       () => {
         finish()

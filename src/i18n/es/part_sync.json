@@ -1,0 +1,221 @@
+{
+  "sync": {
+    "title": "Sincronizar con un documento",
+    "titleNew": "Nuevo relato desde un documento",
+    "subtitle": "Sube el manuscrito completo (.docx). Antes de cambiar nada verás qué capítulos son nuevos, cuáles cambiaron y cuáles no están en el documento.",
+    "action": "Sincronizar con documento",
+    "actionNew": "Importar documento",
+    "back": "Volver al relato",
+    "backAll": "Volver a los relatos",
+    "safety": "Nunca se borra nada ni se publica nada: los capítulos nuevos quedan en borrador, los publicados conservan su fecha y sus anuncios, y lo que falta en el documento solo se informa.",
+    "steps": {
+      "file": "Documento",
+      "upload": "Lectura",
+      "review": "Revisión",
+      "report": "Resultado"
+    },
+    "file": {
+      "label": "Manuscrito (.docx)",
+      "hint": "Exporta desde Word, Google Docs (Archivo → Descargar → Microsoft Word) o LibreOffice.",
+      "storyTitle": "Título del nuevo relato",
+      "start": "Leer documento",
+      "notDocx": "Elige un archivo .docx",
+      "tooLarge": "El archivo pesa más de {mb} MB"
+    },
+    "resume": {
+      "title": "Hay una sincronización sin terminar",
+      "uploading": "Se quedó a medias la subida de «{name}». Vuelve a elegir el mismo archivo para continuar donde se quedó.",
+      "analyzed": "«{name}» ya está analizado: puedes seguir revisándolo.",
+      "continue": "Continuar",
+      "discard": "Descartar",
+      "otherFile": "Es otro archivo: se empieza una sincronización nueva."
+    },
+    "progress": {
+      "unzip": "Abriendo el documento…",
+      "styles": "Leyendo los estilos…",
+      "document": "Leyendo el texto…",
+      "images": "Preparando las imágenes…",
+      "uploadImages": "Enviando imágenes ({done}/{total})…",
+      "uploadBlocks": "Enviando el texto ({done}/{total})…",
+      "analyze": "Analizando la estructura y comparando con el sitio…",
+      "cancel": "Cancelar"
+    },
+    "extract": {
+      "warnings": "Al leer el documento:",
+      "errors": {
+        "NOT_DOCX": "El archivo no es un documento .docx válido.",
+        "FILE_TOO_LARGE": "El archivo es demasiado grande.",
+        "ARCHIVE_TOO_LARGE": "El documento descomprimido es demasiado grande.",
+        "TOO_MANY_BLOCKS": "El documento tiene demasiados párrafos.",
+        "TOO_MUCH_TEXT": "El documento tiene demasiado texto.",
+        "BLOCK_TOO_LONG": "Hay un párrafo demasiado largo.",
+        "BLOCK_TOO_COMPLEX": "Hay un párrafo con demasiados cambios de formato.",
+        "TOO_MANY_IMAGES": "El documento tiene demasiadas imágenes o pesan demasiado.",
+        "EMPTY_DOCUMENT": "El documento no tiene texto.",
+        "READ_FAILED": "No se pudo leer el archivo.",
+        "CANCELLED": "Cancelado.",
+        "UNEXPECTED": "No se pudo leer el documento."
+      },
+      "warn": {
+        "TRACKED_CHANGES": "Tiene cambios controlados: se tomó el texto aceptado y se ignoró el borrado ({n}).",
+        "TEXT_BOX_SKIPPED": "Se omitieron cuadros de texto ({n}).",
+        "IMAGE_EXTERNAL": "Se omitieron imágenes enlazadas desde fuera del documento ({n}).",
+        "IMAGE_MISSING": "Faltan imágenes dentro del documento ({n}).",
+        "IMAGE_UNSUPPORTED": "Se omitieron imágenes en un formato no admitido ({n}).",
+        "IMAGE_TOO_LARGE": "Se omitieron imágenes de más de 5 MB ({n}).",
+        "IMAGE_CONVERTED": "Se convirtieron imágenes a un formato admitido ({n})."
+      }
+    },
+    "summary": {
+      "sections": "Secciones",
+      "chapters": "Capítulos",
+      "NEW": "Nuevos",
+      "MODIFIED": "Modificados",
+      "UNCHANGED": "Sin cambios",
+      "ABSENT": "Ausentes",
+      "CONFLICT": "Conflictos",
+      "withErrors": "Con errores",
+      "included": "Se aplicarán"
+    },
+    "status": {
+      "NEW": "Nuevo",
+      "MODIFIED": "Modificado",
+      "UNCHANGED": "Sin cambios",
+      "ABSENT": "Ausente",
+      "CONFLICT": "Conflicto"
+    },
+    "review": {
+      "title": "Revisa los cambios",
+      "orderDiffers": "El orden de los capítulos en el documento no coincide con el del sitio. Esta sincronización no reordena nada: los capítulos nuevos se agregan al final de su libro.",
+      "doubtful": "Encabezados dudosos",
+      "doubtfulText": "Estas líneas podrían ser títulos de capítulo. Márcalas y vuelve a analizar.",
+      "asChapter": "Es un capítulo",
+      "reanalyze": "Volver a analizar",
+      "include": "Aplicar",
+      "excluded": "No se aplicará",
+      "matchTitle": "¿Qué es este capítulo?",
+      "matchNew": "Un capítulo nuevo",
+      "matchExclude": "No aplicarlo",
+      "matchTo": "Reemplaza a «{title}» ({score}%)",
+      "candidateBook": "en {book}",
+      "updateSlug": "Cambiar también la dirección (URL)",
+      "compare": "Comparar",
+      "renamed": "Antes: «{title}»",
+      "words": "{from} → {to} palabras",
+      "wordsNew": "{n} palabras",
+      "images": "Imágenes: +{added} −{removed}",
+      "currentIn": "En el sitio: «{title}»",
+      "noBook": "Sin libro",
+      "apply": "Aplicar cambios",
+      "applyDisabled": "Resuelve o excluye los conflictos y los errores para poder aplicar.",
+      "nothing": "No hay nada que aplicar: el sitio ya coincide con el documento.",
+      "cancel": "Descartar sincronización",
+      "cancelTitle": "Descartar sincronización",
+      "cancelText": "Se borra lo subido y no se cambia nada en el sitio.",
+      "saving": "Guardando elección…",
+      "expires": "Disponible hasta {date}"
+    },
+    "confirm": {
+      "title": "Aplicar la sincronización",
+      "text": "Se crearán {created} capítulos nuevos (en borrador) y se actualizarán {updated}. Nada se borra ni se publica: las fechas de publicación y los anuncios no cambian.",
+      "ok": "Aplicar"
+    },
+    "stale": {
+      "title": "El relato cambió después del análisis",
+      "text": "Alguien editó, creó o reordenó capítulos mientras revisabas. Vuelve a analizar para ver el estado actual.",
+      "action": "Volver a analizar"
+    },
+    "compare": {
+      "title": "Comparar «{title}»",
+      "incoming": "En el documento",
+      "current": "En el sitio",
+      "none": "No existe en el sitio.",
+      "close": "Cerrar"
+    },
+    "publication": {
+      "DRAFT": "Borrador",
+      "SCHEDULED": "Programado",
+      "PUBLISHED": "Publicado"
+    },
+    "report": {
+      "title": "Sincronización aplicada",
+      "storyCreated": "Se creó el relato.",
+      "booksCreated": "Libros creados",
+      "booksRenamed": "Libros renombrados",
+      "chaptersCreated": "Capítulos creados (borrador)",
+      "chaptersUpdated": "Capítulos actualizados",
+      "unchanged": "Sin cambios",
+      "excluded": "Excluidos",
+      "absent": "Ausentes (no se borraron)",
+      "imagesUploaded": "Imágenes subidas",
+      "open": "Ir al relato",
+      "action": {
+        "CREATED": "Creado",
+        "UPDATED": "Actualizado",
+        "RENAMED": "Renombrado",
+        "UNCHANGED": "Sin cambios",
+        "EXCLUDED": "Excluido",
+        "ABSENT": "Ausente"
+      }
+    },
+    "kind": {
+      "PROLOGUE": "Prólogo",
+      "BOOK": "Libro {n}",
+      "EPILOGUE": "Epílogo"
+    },
+    "notices": {
+      "ANCHOR_UNKNOWN": "El marcador del capítulo no corresponde a ningún capítulo del relato.",
+      "APPENDED_AT_END": "Se agregará al final de su libro.",
+      "BOOK_AMBIGUOUS": "No está claro a qué libro del sitio corresponde.",
+      "BOOK_NUMBERING": "La numeración de los libros salta o se repite.",
+      "BOOK_UNRESOLVED": "Su libro no está resuelto: resuelve primero el libro.",
+      "CHAPTER_NUMBERING": "La numeración de los capítulos salta.",
+      "CHAPTER_NUMBER_REPEATED": "La numeración de los capítulos se repite.",
+      "CONTENT_MISSING": "No se pudo leer el contenido.",
+      "CONTENT_TOO_LONG": "El capítulo es demasiado largo para guardarlo.",
+      "CREATED_BY_ADMIN": "Lo marcaste como capítulo nuevo.",
+      "CREATED_DESPITE_CANDIDATES": "Se creará como nuevo aunque se parece a otro capítulo.",
+      "EMPTY_CHAPTER": "El capítulo está vacío en el documento.",
+      "EMPTY_PUBLISHED": "El capítulo publicado quedaría vacío: no se aplicará.",
+      "EXCLUDED_BY_ADMIN": "Decidiste no aplicarlo.",
+      "FRONT_MATTER_SKIPPED": "Se omitió el texto antes del primer encabezado (portada).",
+      "HEADING_WITHOUT_NUMBER": "Encabezado sin número.",
+      "IMAGES_OUTSIDE_CHAPTERS": "Hay imágenes fuera de los capítulos: se omiten.",
+      "IMAGES_REMOVED": "El documento ya no tiene algunas imágenes del capítulo.",
+      "LARGE_WORD_DROP": "El capítulo pierde muchas palabras: revísalo.",
+      "MARKED_BY_ADMIN": "Lo marcaste como capítulo.",
+      "MATCHED_BY_ADMIN": "Elegiste a qué capítulo corresponde.",
+      "MATCHED_BY_ANCHOR": "Reconocido por su marcador en el documento.",
+      "NO_BOOK_HEADINGS": "El documento no tiene encabezados de libro: todo va al mismo libro.",
+      "NO_STRUCTURE": "No se encontraron encabezados de capítulo.",
+      "ORDER_DIFFERS": "El orden difiere del sitio.",
+      "PARENT_EXCLUDED": "Su libro no se aplicará.",
+      "POSSIBLE_MERGE": "Podría unir varios capítulos del sitio.",
+      "POSSIBLE_SPLIT": "Podría ser parte de un capítulo dividido.",
+      "PUBLISHED_SLUG_CHANGES": "Cambiar la dirección de un capítulo publicado rompe los enlaces ya compartidos.",
+      "SECTION_WITHOUT_CHAPTERS": "Una sección no tiene capítulos.",
+      "SLUG_KEPT": "Se conserva la dirección actual.",
+      "SPECIAL_BOOK_EXISTS": "El relato ya tiene esa sección.",
+      "SPECIAL_BOOK_TITLE_KEPT": "Se conserva el título actual de la sección.",
+      "TABLE_OF_CONTENTS_SKIPPED": "Se omitió el índice del documento.",
+      "TEXT_OUTSIDE_CHAPTERS": "Hay texto fuera de los capítulos: se omite.",
+      "TITLE_FROM_NEXT_LINE": "El título se tomó de la línea siguiente al encabezado: compruébalo.",
+      "TITLE_MISSING": "El capítulo no tiene título: se usará uno genérico.",
+      "TITLE_TRUNCATED": "El título era demasiado largo y se recortó."
+    },
+    "reasons": {
+      "SURE": "seguro",
+      "SAME_TITLE": "mismo título",
+      "SIMILAR_TEXT": "texto parecido",
+      "SHARED_TEXT": "comparten texto",
+      "NUMBER_ONLY": "solo coincide el número",
+      "REWRITE": "reescrito",
+      "PARTIAL": "coincidencia parcial",
+      "OTHER_BOOK": "en otro libro",
+      "POSSIBLE_MERGE": "posible fusión",
+      "POSSIBLE_SPLIT": "posible división",
+      "WEAK_SIGNALS": "señales débiles",
+      "NUMBER_OUT_OF_SEQUENCE": "número fuera de secuencia"
+    }
+  }
+}

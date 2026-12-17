@@ -5,7 +5,8 @@
         <h1 class="text-h5 q-my-none">{{ t('stories.admin.title') }}</h1>
         <p class="text-muted q-mb-none">{{ t('stories.admin.subtitle') }}</p>
       </div>
-      <div class="col-auto">
+      <div class="col-auto row q-gutter-sm">
+        <q-btn outline no-caps color="primary" icon="upload_file" :label="t('sync.actionNew')" :to="{ name: 'admin-sync-new' }" />
         <q-btn unelevated no-caps color="primary" icon="add" :label="t('stories.admin.newStory')" @click="openStory(null)" />
       </div>
     </div>
