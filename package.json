@@ -25,6 +25,7 @@
     "@vercel/analytics": "^2.0.1",
     "axios": "^1.7.9",
     "fflate": "^0.8.4",
+    "pdfjs-dist": "^6.5.438",
     "pinia": "^2.1.6",
     "quasar": "^2.16.0",
     "saxes": "^6.0.0",

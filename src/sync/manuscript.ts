@@ -49,6 +49,8 @@ export interface ManuscriptLimits {
   maxTotalImageBytes: number
   maxChapters: number
   maxOpenSessions: number
+  /** Paginas de un PDF (los back anteriores no lo envian). */
+  maxPages?: number
 }
 
 /** Limites del archivo comprimido (proteccion contra documentos enormes o "bombas zip"). */
@@ -99,4 +101,14 @@ export class ExtractError extends Error {
   }
 }
 
-export const EXTRACTOR_VERSION = 'docx-1'
+export type ManuscriptFormat = 'DOCX' | 'PDF'
+
+/** Version del extractor de cada formato (el back la guarda con la sesion). */
+export const EXTRACTOR_VERSIONS: Record<ManuscriptFormat, string> = { DOCX: 'docx-1', PDF: 'pdf-1' }
+
+/** Formato por los primeros bytes (no por la extension): ZIP para DOCX, "%PDF-" para PDF. */
+export function detectFormat(head: Uint8Array): ManuscriptFormat | null {
+  if (head.length >= 4 && head[0] === 0x50 && head[1] === 0x4b && head[2] === 0x03 && head[3] === 0x04) return 'DOCX'
+  const start = new TextDecoder('latin1').decode(head.subarray(0, 1024))
+  return start.includes('%PDF-') ? 'PDF' : null
+}

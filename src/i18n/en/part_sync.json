@@ -2,7 +2,7 @@
   "sync": {
     "title": "Sync with a document",
     "titleNew": "New story from a document",
-    "subtitle": "Upload the whole manuscript (.docx). Before anything changes you'll see which chapters are new, which changed and which are missing from the document.",
+    "subtitle": "Upload the whole manuscript (.docx or .pdf). Before anything changes you'll see which chapters are new, which changed and which are missing from the document.",
     "action": "Sync with document",
     "actionNew": "Import document",
     "back": "Back to the story",
@@ -15,11 +15,11 @@
       "report": "Result"
     },
     "file": {
-      "label": "Manuscript (.docx)",
-      "hint": "Export from Word, Google Docs (File → Download → Microsoft Word) or LibreOffice.",
+      "label": "Manuscript (.docx or .pdf)",
+      "hint": "Prefer the .docx (Word, Google Docs → Download → Microsoft Word, LibreOffice): it keeps styles and formatting. A PDF works too if its text can be selected (not scanned).",
       "storyTitle": "Title of the new story",
       "start": "Read document",
-      "notDocx": "Choose a .docx file",
+      "notSupported": "Choose a .docx or .pdf file",
       "tooLarge": "The file is larger than {mb} MB"
     },
     "resume": {
@@ -34,6 +34,7 @@
       "unzip": "Opening the document…",
       "styles": "Reading the styles…",
       "document": "Reading the text…",
+      "pages": "Reading the pages ({done}/{total})…",
       "images": "Preparing the images…",
       "uploadImages": "Sending images ({done}/{total})…",
       "uploadBlocks": "Sending the text ({done}/{total})…",
@@ -54,7 +55,12 @@
         "EMPTY_DOCUMENT": "The document has no text.",
         "READ_FAILED": "The file could not be read.",
         "CANCELLED": "Cancelled.",
-        "UNEXPECTED": "The document could not be read."
+        "UNEXPECTED": "The document could not be read.",
+        "NOT_PDF": "The file is not a valid PDF.",
+        "PDF_PROTECTED": "The PDF is password protected: remove the protection and try again.",
+        "PDF_SCANNED": "The PDF has no text (it looks scanned). Use the original document or a PDF exported from the word processor.",
+        "TOO_MANY_PAGES": "The PDF has too many pages.",
+        "NOT_SUPPORTED": "The file is neither a .docx nor a .pdf."
       },
       "warn": {
         "TRACKED_CHANGES": "It has tracked changes: the accepted text was used and deletions ignored ({n}).",
@@ -63,7 +69,11 @@
         "IMAGE_MISSING": "Some images are missing from the document ({n}).",
         "IMAGE_UNSUPPORTED": "Images in an unsupported format were skipped ({n}).",
         "IMAGE_TOO_LARGE": "Images larger than 5 MB were skipped ({n}).",
-        "IMAGE_CONVERTED": "Images were converted to a supported format ({n})."
+        "IMAGE_CONVERTED": "Images were converted to a supported format ({n}).",
+        "SCANNED_PAGES": "Some pages are scanned, without text: they were skipped ({n}).",
+        "RUNNING_LINES_REMOVED": "Repeated headers, footers and page numbers were removed ({n} lines).",
+        "ROTATED_TEXT": "Rotated text was skipped ({n}).",
+        "OUTLINE_UNREADABLE": "The PDF outline could not be read: chapters are recognized by their shape."
       }
     },
     "summary": {

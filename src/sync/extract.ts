@@ -1,4 +1,12 @@
-import { ExtractError, type ExtractionResult, type ExtractProgress, type ManuscriptLimits } from './manuscript'
+import {
+  ARCHIVE_LIMITS,
+  detectFormat,
+  ExtractError,
+  type ExtractionResult,
+  type ExtractProgress,
+  type ManuscriptFormat,
+  type ManuscriptLimits,
+} from './manuscript'
 import type { WorkerRequest, WorkerResponse } from './docx.worker'
 
 /**
@@ -58,6 +66,53 @@ export function extractInWorker(
       },
     )
   })
+}
+
+/** Formato del archivo por su contenido (null si no es DOCX ni PDF). */
+export async function fileFormat(file: Blob): Promise<ManuscriptFormat | null> {
+  return detectFormat(new Uint8Array(await file.slice(0, 1024).arrayBuffer()))
+}
+
+/**
+ * Extrae un PDF. pdf.js analiza el archivo en su propio Web Worker; aqui solo se ordena el texto de cada pagina (poco
+ * trabajo, pagina por pagina, sin bloquear la pagina). pdf.js se carga solo al leer un PDF.
+ */
+export async function extractPdfFile(
+  file: Blob,
+  limits: ManuscriptLimits,
+  onProgress: (progress: ExtractProgress) => void,
+  signal: AbortSignal,
+): Promise<ExtractionResult> {
+  if (file.size > ARCHIVE_LIMITS.maxFileBytes) throw new ExtractError('FILE_TOO_LARGE')
+  const [pdfjs, worker, layout, reader] = await Promise.all([
+    import('pdfjs-dist/legacy/build/pdf.mjs'),
+    import('pdfjs-dist/legacy/build/pdf.worker.min.mjs?url'),
+    import('./pdf-layout'),
+    import('./pdf-source'),
+  ]).catch(() => {
+    throw new ExtractError('UNEXPECTED', 'pdf.js')
+  })
+  if (signal.aborted) throw new ExtractError('CANCELLED')
+  pdfjs.GlobalWorkerOptions.workerSrc = worker.default
+  const data = new Uint8Array(await file.arrayBuffer())
+  const source = await reader.openPdf(pdfjs as unknown as Parameters<typeof reader.openPdf>[0], data, {
+    encode: reader.canvasImageEncoder,
+    maxImageBytes: limits.maxImageBytes,
+    signal,
+  })
+  try {
+    return await layout.extractPdf(source, {
+      limits,
+      onProgress,
+      signal,
+      maxPages: limits.maxPages ?? layout.DEFAULT_MAX_PAGES,
+    })
+  } catch (e) {
+    if (signal.aborted) throw new ExtractError('CANCELLED')
+    throw e instanceof ExtractError ? e : new ExtractError('UNEXPECTED', (e as Error).message)
+  } finally {
+    void source.destroy()
+  }
 }
 
 /** Huella SHA-256 (hex) del archivo, para reconocer una sesion del mismo documento. */

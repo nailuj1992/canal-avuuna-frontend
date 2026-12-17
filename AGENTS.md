@@ -128,14 +128,23 @@ vercel.json — Vercel build (pnpm 11), proxy of backend routes to Railway, SPA 
   quotes, lists, page/section breaks, bookmarks `ca-<uuid>` as anchors, images (hashed, deduplicated, unsupported or
   too large ones converted with OffscreenCanvas when possible). Skips text boxes, deleted text, field codes and hidden
   text with warnings. Limits: `ARCHIVE_LIMITS` + the server's `ManuscriptLimits` (`GET /api/admin/sync/limits`).
-- It runs in a Web Worker (`docx.worker.ts`, `extract.ts`); cancelling terminates the worker. `upload.ts` sends
+- `.pdf`: `extract.ts` loads pdf.js on demand (legacy build, its own worker via `?url`, no eval) and
+  `pdf-source.ts` turns each page into positioned text (bold/italic from font names), images (placed by tracking the
+  content transform, encoded with OffscreenCanvas) and the outline. `pdf-layout.ts` is pure geometry (tested without
+  pdf.js): lines → paragraphs (spacing, first-line indent, short sentence-ending lines, cross-page continuation,
+  hyphenation), drops repeated headers/footers/page numbers, body size and margins, outline entries → `outlineLevel`,
+  centered lines, page breaks when a page ends with ≥ ¼ of the text block empty, bullets → list items, scanned pages.
+  Limits: `ManuscriptLimits.maxPages` (server, default 3000). The format is detected by magic bytes (`detectFormat`)
+  and sent with `EXTRACTOR_VERSIONS[format]`.
+- The DOCX extractor runs in a Web Worker (`docx.worker.ts`, `extract.ts`); cancelling terminates the worker. `upload.ts` sends
   images then chunks (≤ `maxBlocksPerChunk`, ≤ 3 MB JSON), retries network/5xx/429 with backoff, resumes from the
   server's `nextChunk`. The open session is remembered in `sessionStorage` to resume after a reload.
 - `pages/admin/AdminSyncPage.vue` (stepper) + `components/sync/*`: review by book, include toggles, conflict choice
   (candidate / new / exclude), slug toggle, doubtful headings → re-analyze, side-by-side compare (`ChapterContent`,
   not yet uploaded images shown from local blob URLs), confirmation, report. Apply is disabled until conflicts and
   errors are resolved (`src/sync/review.ts`, same rule as the backend, which checks again).
-- Unit tests: `pnpm test` (vitest, `src/sync/__tests__`, DOCX fixtures built with `zipSync`).
+- Unit tests: `pnpm test` (vitest, `src/sync/__tests__`, DOCX fixtures built with `zipSync`, PDF fixtures written by
+  `pdf-fixture.ts` and read with the pdf.js legacy build in Node).
 
 ## Content-Security-Policy
 
