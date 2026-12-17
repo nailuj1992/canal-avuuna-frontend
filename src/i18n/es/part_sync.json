@@ -2,7 +2,7 @@
   "sync": {
     "title": "Sincronizar con un documento",
     "titleNew": "Nuevo relato desde un documento",
-    "subtitle": "Sube el manuscrito completo (.docx). Antes de cambiar nada verás qué capítulos son nuevos, cuáles cambiaron y cuáles no están en el documento.",
+    "subtitle": "Sube el manuscrito completo (.docx o .pdf). Antes de cambiar nada verás qué capítulos son nuevos, cuáles cambiaron y cuáles no están en el documento.",
     "action": "Sincronizar con documento",
     "actionNew": "Importar documento",
     "back": "Volver al relato",
@@ -15,11 +15,11 @@
       "report": "Resultado"
     },
     "file": {
-      "label": "Manuscrito (.docx)",
-      "hint": "Exporta desde Word, Google Docs (Archivo → Descargar → Microsoft Word) o LibreOffice.",
+      "label": "Manuscrito (.docx o .pdf)",
+      "hint": "Mejor el .docx (Word, Google Docs → Descargar → Microsoft Word, LibreOffice): conserva estilos y formato. Un PDF también sirve si tiene texto seleccionable (no escaneado).",
       "storyTitle": "Título del nuevo relato",
       "start": "Leer documento",
-      "notDocx": "Elige un archivo .docx",
+      "notSupported": "Elige un archivo .docx o .pdf",
       "tooLarge": "El archivo pesa más de {mb} MB"
     },
     "resume": {
@@ -34,6 +34,7 @@
       "unzip": "Abriendo el documento…",
       "styles": "Leyendo los estilos…",
       "document": "Leyendo el texto…",
+      "pages": "Leyendo las páginas ({done}/{total})…",
       "images": "Preparando las imágenes…",
       "uploadImages": "Enviando imágenes ({done}/{total})…",
       "uploadBlocks": "Enviando el texto ({done}/{total})…",
@@ -54,7 +55,12 @@
         "EMPTY_DOCUMENT": "El documento no tiene texto.",
         "READ_FAILED": "No se pudo leer el archivo.",
         "CANCELLED": "Cancelado.",
-        "UNEXPECTED": "No se pudo leer el documento."
+        "UNEXPECTED": "No se pudo leer el documento.",
+        "NOT_PDF": "El archivo no es un PDF válido.",
+        "PDF_PROTECTED": "El PDF está protegido con contraseña: quítale la protección y vuelve a intentarlo.",
+        "PDF_SCANNED": "El PDF no tiene texto (parece escaneado). Usa el documento original o un PDF exportado desde el procesador de textos.",
+        "TOO_MANY_PAGES": "El PDF tiene demasiadas páginas.",
+        "NOT_SUPPORTED": "El archivo no es un .docx ni un .pdf."
       },
       "warn": {
         "TRACKED_CHANGES": "Tiene cambios controlados: se tomó el texto aceptado y se ignoró el borrado ({n}).",
@@ -63,7 +69,11 @@
         "IMAGE_MISSING": "Faltan imágenes dentro del documento ({n}).",
         "IMAGE_UNSUPPORTED": "Se omitieron imágenes en un formato no admitido ({n}).",
         "IMAGE_TOO_LARGE": "Se omitieron imágenes de más de 5 MB ({n}).",
-        "IMAGE_CONVERTED": "Se convirtieron imágenes a un formato admitido ({n})."
+        "IMAGE_CONVERTED": "Se convirtieron imágenes a un formato admitido ({n}).",
+        "SCANNED_PAGES": "Hay páginas escaneadas, sin texto: se omitieron ({n}).",
+        "RUNNING_LINES_REMOVED": "Se quitaron cabeceras, pies y números de página repetidos ({n} líneas).",
+        "ROTATED_TEXT": "Se omitió texto girado ({n}).",
+        "OUTLINE_UNREADABLE": "No se pudo leer el índice del PDF: los capítulos se reconocen por su forma."
       }
     },
     "summary": {

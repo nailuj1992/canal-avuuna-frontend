@@ -53,7 +53,7 @@
         <q-file
           v-model="file"
           outlined
-          accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+          accept=".docx,.pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/pdf"
           :label="t('sync.file.label')"
           :hint="t('sync.file.hint')"
           :error="!!fileError"
@@ -256,8 +256,14 @@ import { apiErrorMessage } from 'src/composables/apiError'
 import { formatDateTime } from 'components/videos/format'
 import SyncItemRow from 'components/sync/SyncItemRow.vue'
 import SyncCompareDialog from 'components/sync/SyncCompareDialog.vue'
-import { extractInWorker, fileSha256 } from 'src/sync/extract'
-import { ARCHIVE_LIMITS, EXTRACTOR_VERSION, ExtractError, type ExtractProgress } from 'src/sync/manuscript'
+import { extractInWorker, extractPdfFile, fileFormat, fileSha256 } from 'src/sync/extract'
+import {
+  ARCHIVE_LIMITS,
+  EXTRACTOR_VERSIONS,
+  ExtractError,
+  type ExtractProgress,
+  type ManuscriptFormat,
+} from 'src/sync/manuscript'
 import { uploadManuscript, type UploadProgress } from 'src/sync/upload'
 import { applyCounts, blockers, canApply, groupByBook } from 'src/sync/review'
 import type { ApiEnvelope } from 'src/types/api'
@@ -362,7 +368,7 @@ function discardPending() {
 
 const fileError = computed(() => {
   if (!file.value) return null
-  if (!/\.docx$/i.test(file.value.name)) return t('sync.file.notDocx')
+  if (!/\.(docx|pdf)$/i.test(file.value.name)) return t('sync.file.notSupported')
   if (file.value.size > ARCHIVE_LIMITS.maxFileBytes) {
     return t('sync.file.tooLarge', { mb: Math.round(ARCHIVE_LIMITS.maxFileBytes / 1024 / 1024) })
   }
@@ -372,8 +378,13 @@ const fileError = computed(() => {
 const progressText = ref('')
 const progressValue = ref<number | null>(null)
 
+let readingFormat: ManuscriptFormat = 'DOCX'
+
 function onExtract(p: ExtractProgress) {
-  progressText.value = t(`sync.progress.${p.phase}`)
+  progressText.value =
+    readingFormat === 'PDF' && p.phase === 'document'
+      ? t('sync.progress.pages', { done: p.done, total: p.total })
+      : t(`sync.progress.${p.phase}`)
   progressValue.value = p.total > 0 ? p.done / p.total : null
 }
 
@@ -404,8 +415,14 @@ async function start() {
   try {
     progressText.value = t('sync.progress.unzip')
     progressValue.value = null
+    const format = await fileFormat(chosen)
+    if (!format) throw new ExtractError('NOT_SUPPORTED')
+    readingFormat = format
     const sha = await fileSha256(chosen)
-    const result = await extractInWorker(chosen, limits.value, onExtract, signal)
+    const result =
+      format === 'PDF'
+        ? await extractPdfFile(chosen, limits.value, onExtract, signal)
+        : await extractInWorker(chosen, limits.value, onExtract, signal)
     clearLocalImages()
     for (const image of result.images) {
       localImages.set(
@@ -432,10 +449,10 @@ async function start() {
           storyId: storyId.value,
           newStoryTitle: storyId.value ? null : newTitle.value.trim(),
           fileName: chosen.name.slice(-200),
-          format: 'DOCX',
+          format,
           fileSize: chosen.size,
           fileSha256: sha,
-          extractorVersion: EXTRACTOR_VERSION,
+          extractorVersion: EXTRACTOR_VERSIONS[format],
         },
         { signal },
       )
