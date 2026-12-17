@@ -80,6 +80,11 @@ export interface ExtractionResult {
   /** Avisos del documento entero, con cuantas veces aparecen (TRACKED_CHANGES, TEXT_BOX_SKIPPED...). */
   warnings: Record<string, number>
   textLength: number
+  /**
+   * Solo DOCX: para cada bloque, el orden de su parrafo en word/document.xml (para poner marcadores). Nunca se envia
+   * al servidor.
+   */
+  paragraphs?: number[]
 }
 
 export type ExtractPhase = 'unzip' | 'styles' | 'document' | 'images'

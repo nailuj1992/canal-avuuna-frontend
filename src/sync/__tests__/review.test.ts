@@ -1,6 +1,15 @@
 import { describe, expect, it } from 'vitest'
-import { applyCounts, blockers, canApply, EXCLUDED_BY_ADMIN, groupByBook, withLocalImages } from '../review'
-import type { SyncAnalysis, SyncItem } from 'src/types/sync'
+import {
+  applyCounts,
+  blockers,
+  canApply,
+  EXCLUDED_BY_ADMIN,
+  groupByBook,
+  reorderCounts,
+  sameReorder,
+  withLocalImages,
+} from '../review'
+import type { OrderChange, SyncAnalysis, SyncItem } from 'src/types/sync'
 
 const item = (key: string, over: Partial<SyncItem> = {}): SyncItem => ({
   key,
@@ -95,5 +104,32 @@ describe('review helpers', () => {
     expect(result.content[0]?.attrs).toEqual({ src: 'blob:local', alt: 'mapa' })
     expect(result.content[1]?.attrs?.src).toBe('https://cdn.test/x/chapters/otra.png')
     expect(doc.content[0]?.attrs?.src).toContain('chapters/sync/') // el original no cambia
+  })
+
+  it('allows applying only a reorder once it is accepted', () => {
+    const change: OrderChange = {
+      kind: 'CHAPTER',
+      parentKey: 's1',
+      parentId: 'b1',
+      parentTitle: 'Libro',
+      current: [
+        { id: 'a', itemKey: 'c1', title: 'A' },
+        { id: 'b', itemKey: 'c2', title: 'B' },
+        { id: 'x', itemKey: null, title: 'X' },
+      ],
+      proposed: [
+        { id: 'b', itemKey: 'c2', title: 'B' },
+        { id: null, itemKey: 'c3', title: 'Nuevo' },
+        { id: 'a', itemKey: 'c1', title: 'A' },
+        { id: 'x', itemKey: null, title: 'X' },
+      ],
+    }
+    const onlyOrder = { ...analysis([item('c1', { status: 'UNCHANGED', included: false })]), reorder: [change] }
+    expect(canApply(onlyOrder)).toBe(false)
+    expect(canApply(onlyOrder, true)).toBe(true)
+    expect(canApply({ ...onlyOrder, reorder: [] }, true)).toBe(false)
+    expect(reorderCounts([change])).toEqual({ books: 0, chapters: 2 })
+    expect(sameReorder([change], [structuredClone(change)])).toBe(true)
+    expect(sameReorder([change], [])).toBe(false)
   })
 })

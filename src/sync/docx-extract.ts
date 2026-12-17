@@ -33,7 +33,14 @@ export interface ExtractOptions {
   convertImage?: (data: Uint8Array, maxBytes: number) => Promise<{ data: Uint8Array; contentType: string } | null>
 }
 
-const ANCHOR = /^ca[-_]([0-9a-f]{8})-?([0-9a-f]{4})-?([0-9a-f]{4})-?([0-9a-f]{4})-?([0-9a-f]{12})$/i
+/** Marcador de Word con el id de un capitulo: ca-<uuid> o ca_<uuid sin guiones> (Word no admite guiones). */
+export const ANCHOR = /^ca[-_]([0-9a-f]{8})-?([0-9a-f]{4})-?([0-9a-f]{4})-?([0-9a-f]{4})-?([0-9a-f]{12})$/i
+/**
+ * Lo que se descarta con todo su contenido (cuadros de texto, alternativas, borrados) y las ecuaciones. docx-markers
+ * cuenta los parrafos igual, saltando lo mismo.
+ */
+export const SKIPPED_CONTAINERS = new Set(['w:txbxContent', 'mc:Fallback', 'w:del', 'w:moveFrom'])
+export const SKIPPED_ELEMENTS = new Set(['m:oMath'])
 const SLICE = 256 * 1024
 const QUOTE_STYLE = /quote|cita/i
 const QUOTE_INDENT = 567 // twips (1 cm)
@@ -405,10 +412,12 @@ interface ParagraphState {
   anchor: string | null
   warnings: Set<string>
   pageBreakBefore: boolean
+  /** Orden del parrafo entre los de word/document.xml que se leen (para poner marcadores: docx-markers). */
+  index: number
 }
 
 /** Bloque aun sin imagen resuelta (las huellas se calculan al final). */
-type PendingBlock = Omit<ManuscriptBlock, 'seq'> & { imageRef?: string }
+type PendingBlock = Omit<ManuscriptBlock, 'seq'> & { imageRef?: string; paragraph: number }
 
 export async function extractDocx(input: Uint8Array, options: ExtractOptions): Promise<ExtractionResult> {
   const { limits, onProgress, signal } = options
@@ -450,8 +459,9 @@ export async function extractDocx(input: Uint8Array, options: ExtractOptions): P
   let pendingAlt: string | null = null
   let fieldDepth = 0
   let inFieldCode = false
+  let paragraphCount = 0
 
-  const skipTags = new Set(['w:txbxContent', 'mc:Fallback', 'w:del', 'w:moveFrom'])
+  const skipTags = SKIPPED_CONTAINERS
 
   const startParagraph = () => {
     paragraph = {
@@ -462,6 +472,7 @@ export async function extractDocx(input: Uint8Array, options: ExtractOptions): P
       anchor: null,
       warnings: new Set(),
       pageBreakBefore: pendingPageBreak,
+      index: paragraphCount++,
     }
     pendingPageBreak = false
     if (tableDepth > 0 && tableFirst) {
@@ -568,6 +579,7 @@ export async function extractDocx(input: Uint8Array, options: ExtractOptions): P
           page: null,
           anchor: first ? p.anchor : null,
           warnings: first ? [...p.warnings] : [],
+          paragraph: p.index,
         })
         textLength += text.length
         pageBreak = false
@@ -591,6 +603,7 @@ export async function extractDocx(input: Uint8Array, options: ExtractOptions): P
           anchor: null,
           warnings: [],
           imageRef: image.rId,
+          paragraph: p.index,
         })
         pageBreak = false
       }
@@ -792,9 +805,10 @@ export async function extractDocx(input: Uint8Array, options: ExtractOptions): P
   onProgress?.({ phase: 'images', done: refs.length, total: refs.length })
 
   const blocks: ManuscriptBlock[] = []
+  const paragraphs: number[] = []
   let carryBreak = false
   for (const block of pending) {
-    const { imageRef, ...rest } = block
+    const { imageRef, paragraph, ...rest } = block
     if (imageRef !== undefined) {
       const hash = byRef.get(imageRef)
       if (!hash) {
@@ -810,8 +824,9 @@ export async function extractDocx(input: Uint8Array, options: ExtractOptions): P
       rest.pageBreakBefore = true
       carryBreak = false
     }
+    paragraphs.push(paragraph)
     blocks.push({ seq: blocks.length, ...rest })
   }
   if (blocks.length === 0) throw new ExtractError('EMPTY_DOCUMENT')
-  return { blocks, images: [...images.values()], warnings: docWarnings, textLength }
+  return { blocks, images: [...images.values()], warnings: docWarnings, textLength, paragraphs }
 }
