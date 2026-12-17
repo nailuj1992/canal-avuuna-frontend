@@ -7,7 +7,7 @@ Deployed as static files on **Vercel** (`vercel.json`); the API is the Spring Bo
 
 ## Rules
 
-- **pnpm only** (v11), Node 22. Before finishing a change: `pnpm run lint`, `pnpm run typecheck`, `pnpm run build`.
+- **pnpm only** (v11), Node 22. Before finishing a change: `pnpm run lint`, `pnpm run typecheck`, `pnpm test`, `pnpm run build`.
 - Every page lives under a layout with a `<q-layout>` (PublicLayout, AdminLayout, BlankLayout).
 - All UI text goes through i18n (`src/i18n/{es,en}/*.json`, aggregated by `index.ts`). **Spanish is the default**;
   every key must exist in both catalogs.
@@ -120,6 +120,22 @@ vercel.json — Vercel build (pnpm 11), proxy of backend routes to Railway, SPA 
 - In vue-i18n messages a literal `@` must be written `{'@'}` and braces `{'{'}`/`{'}'}`.
 - Status types (`types/discord.ts`) never carry the webhook token or the Twitch subscription secret. `lastError` shows
   why the last message to that channel failed (e.g. the webhook was deleted in Discord: connect again).
+
+## Manuscript sync (`/admin/relatos/:storyId/sincronizar`, `/admin/relatos/sincronizar`)
+
+- `src/sync/docx-extract.ts` reads a `.docx` without the DOM (fflate streaming unzip with byte limits, saxes):
+  styles (basedOn chains, docDefaults, character styles), outline levels, sizes relative to the body, alignment,
+  quotes, lists, page/section breaks, bookmarks `ca-<uuid>` as anchors, images (hashed, deduplicated, unsupported or
+  too large ones converted with OffscreenCanvas when possible). Skips text boxes, deleted text, field codes and hidden
+  text with warnings. Limits: `ARCHIVE_LIMITS` + the server's `ManuscriptLimits` (`GET /api/admin/sync/limits`).
+- It runs in a Web Worker (`docx.worker.ts`, `extract.ts`); cancelling terminates the worker. `upload.ts` sends
+  images then chunks (≤ `maxBlocksPerChunk`, ≤ 3 MB JSON), retries network/5xx/429 with backoff, resumes from the
+  server's `nextChunk`. The open session is remembered in `sessionStorage` to resume after a reload.
+- `pages/admin/AdminSyncPage.vue` (stepper) + `components/sync/*`: review by book, include toggles, conflict choice
+  (candidate / new / exclude), slug toggle, doubtful headings → re-analyze, side-by-side compare (`ChapterContent`,
+  not yet uploaded images shown from local blob URLs), confirmation, report. Apply is disabled until conflicts and
+  errors are resolved (`src/sync/review.ts`, same rule as the backend, which checks again).
+- Unit tests: `pnpm test` (vitest, `src/sync/__tests__`, DOCX fixtures built with `zipSync`).
 
 ## Content-Security-Policy
 

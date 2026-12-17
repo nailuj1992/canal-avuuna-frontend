@@ -19,6 +19,15 @@
           @click="exportStory"
         />
         <q-btn
+          outline
+          no-caps
+          color="primary"
+          icon="sync"
+          :label="t('sync.action')"
+          :disable="!story"
+          :to="story ? { name: 'admin-sync', params: { storyId: story.id } } : undefined"
+        />
+        <q-btn
           unelevated
           no-caps
           color="primary"

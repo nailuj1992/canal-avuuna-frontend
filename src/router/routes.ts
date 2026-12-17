@@ -97,6 +97,19 @@ const routes: RouteRecordRaw[] = [
         meta: { titleKey: 'stories.admin.title' },
       },
       {
+        // Importar un relato nuevo desde un documento (ruta fija: tiene prioridad sobre relatos/:storyId).
+        path: 'relatos/sincronizar',
+        name: 'admin-sync-new',
+        component: () => import('pages/admin/AdminSyncPage.vue'),
+        meta: { titleKey: 'sync.titleNew' },
+      },
+      {
+        path: 'relatos/:storyId/sincronizar',
+        name: 'admin-sync',
+        component: () => import('pages/admin/AdminSyncPage.vue'),
+        meta: { titleKey: 'sync.title' },
+      },
+      {
         path: 'relatos/:storyId/libro/:bookId/nuevo',
         name: 'admin-chapter-new',
         component: () => import('pages/admin/AdminChapterEditorPage.vue'),
