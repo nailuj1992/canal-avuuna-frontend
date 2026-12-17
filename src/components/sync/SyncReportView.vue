@@ -34,6 +34,7 @@
       type="file"
       accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
       class="hidden"
+      :aria-label="t('sync.markers.action')"
       @change="picked"
     />
 
@@ -63,7 +64,7 @@ import { api } from 'boot/axios'
 import { apiErrorMessage } from 'src/composables/apiError'
 import { formatDateTime } from 'components/videos/format'
 import { extractInWorker, fileSha256 } from 'src/sync/extract'
-import { addMarkers, type MarkerTarget } from 'src/sync/docx-markers'
+import { addMarkers, type MarkerResult, type MarkerTarget } from 'src/sync/docx-markers'
 import { EXTRACTOR_VERSIONS, ExtractError } from 'src/sync/manuscript'
 import { download, reportCsv, reportFileName } from 'src/sync/report-csv'
 import type { ApiEnvelope } from 'src/types/api'
@@ -167,6 +168,17 @@ function picked(event: Event) {
   if (chosen) void mark(chosen)
 }
 
+function skipText(skip: MarkerResult['skipped'][number]) {
+  const reason = t(`sync.markers.reason.${skip.reason}`)
+  return `«${skip.title}» (${reason})`
+}
+
+function errorText(error: unknown) {
+  if (!(error instanceof ExtractError)) return apiErrorMessage(error)
+  const key = `sync.extract.errors.${error.code}`
+  return te(key) ? t(key) : t('sync.extract.errors.UNEXPECTED')
+}
+
 async function mark(file: File) {
   marking.value = true
   try {
@@ -202,7 +214,7 @@ async function mark(file: File) {
         result.kept > 0 ? t('sync.markers.kept', { n: result.kept }) : '',
         result.skipped.length > 0
           ? t('sync.markers.skipped', {
-              list: result.skipped.map((s) => `«${s.title}» (${t(`sync.markers.reason.${s.reason}`)})`).join(', '),
+              list: result.skipped.map(skipText).join(', '),
             })
           : '',
       ]
@@ -211,12 +223,7 @@ async function mark(file: File) {
       ok: { flat: true, noCaps: true, label: t('sync.compare.close') },
     })
   } catch (error) {
-    const message =
-      error instanceof ExtractError
-        ? te(`sync.extract.errors.${error.code}`)
-          ? t(`sync.extract.errors.${error.code}`)
-          : t('sync.extract.errors.UNEXPECTED')
-        : apiErrorMessage(error)
+    const message = errorText(error)
     $q.notify({ type: 'negative', message })
   } finally {
     marking.value = false

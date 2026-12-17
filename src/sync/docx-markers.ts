@@ -40,7 +40,7 @@ function anchorOf(name: string): string | null {
   return m ? `ca-${m[1]}-${m[2]}-${m[3]}-${m[4]}-${m[5]}`.toLowerCase() : null
 }
 
-const TAG = /<(\/?)([A-Za-z_][\w.:-]*)((?:[^>"']|"[^"]*"|'[^']*')*?)(\/?)>/g
+const TAG_NAME = /^[A-Za-z_][\w.:-]*$/
 const NAME_ATTR = /\bw:name\s*=\s*"([^"]*)"/
 const ID_ATTR = /\bw:id\s*=\s*"(\d+)"/
 
@@ -53,79 +53,115 @@ interface Paragraph {
   anchors: string[]
 }
 
+/** Una etiqueta del XML. */
+interface Tag {
+  name: string
+  attrs: string
+  closing: boolean
+  selfClosing: boolean
+  start: number
+  end: number
+}
+
 /**
- * Recorre las etiquetas del XML (el de Word no tiene "<" sueltos: van escapados) y numera los parrafos igual que el
- * extractor: los que estan dentro de cuadros de texto, alternativas, borrados o ecuaciones no cuentan.
+ * Las etiquetas del XML, en orden. El de Word no tiene "<" ni ">" sueltos (van escapados, tambien en los atributos), asi
+ * que basta buscar "<" y el siguiente ">".
  */
-export function scanParagraphs(xml: string): { paragraphs: Paragraph[]; maxBookmarkId: number; anchors: Set<string> } {
-  const paragraphs: Paragraph[] = []
-  const anchors = new Set<string>()
-  let maxBookmarkId = -1
-  let skipDepth = 0
-  let current: Paragraph | null = null
-  let awaitingFirstChild = false
-  let inPPr = false
-  TAG.lastIndex = 0
-  for (let m = TAG.exec(xml); m; m = TAG.exec(xml)) {
-    const closing = m[1] === '/'
-    const name = m[2] as string
-    const attrs = m[3] ?? ''
-    const selfClosing = m[4] === '/'
-    const end = m.index + m[0].length
-    if (name === 'w:bookmarkStart') {
-      const id = ID_ATTR.exec(attrs)
-      if (id) maxBookmarkId = Math.max(maxBookmarkId, Number(id[1]))
-      const anchor = anchorOf(NAME_ATTR.exec(attrs)?.[1] ?? '')
-      if (anchor) {
-        anchors.add(anchor)
-        if (current && skipDepth === 0) current.anchors.push(anchor)
-      }
-    } else if (name === 'w:bookmarkEnd') {
-      const id = ID_ATTR.exec(attrs)
-      if (id) maxBookmarkId = Math.max(maxBookmarkId, Number(id[1]))
+function* tags(xml: string): Generator<Tag> {
+  let from = xml.indexOf('<')
+  while (from >= 0) {
+    const close = xml.indexOf('>', from)
+    if (close < 0) return
+    let body = xml.slice(from + 1, close)
+    const closing = body.startsWith('/')
+    const selfClosing = body.endsWith('/')
+    if (closing) body = body.slice(1)
+    if (selfClosing) body = body.slice(0, -1)
+    const space = body.search(/\s/)
+    const name = space < 0 ? body : body.slice(0, space)
+    if (TAG_NAME.test(name)) {
+      yield { name, attrs: space < 0 ? '' : body.slice(space), closing, selfClosing, start: from, end: close + 1 }
     }
-    if (skipDepth > 0) {
-      if (closing) skipDepth--
-      else if (!selfClosing) skipDepth++
-      continue
+    from = xml.indexOf('<', close + 1)
+  }
+}
+
+export interface ParagraphScan {
+  paragraphs: Paragraph[]
+  maxBookmarkId: number
+  anchors: Set<string>
+}
+
+/**
+ * Numera los parrafos igual que el extractor: los que estan dentro de cuadros de texto, alternativas, borrados o
+ * ecuaciones no cuentan.
+ */
+class ParagraphScanner {
+  readonly result: ParagraphScan = { paragraphs: [], maxBookmarkId: -1, anchors: new Set() }
+  private skipDepth = 0
+  private current: Paragraph | null = null
+  private awaitingFirstChild = false
+  private inPPr = false
+
+  visit(tag: Tag) {
+    this.bookmark(tag)
+    if (this.skipDepth > 0) {
+      if (tag.closing) this.skipDepth--
+      else if (!tag.selfClosing) this.skipDepth++
+      return
     }
-    if (!closing && (SKIPPED_CONTAINERS.has(name) || SKIPPED_ELEMENTS.has(name))) {
-      if (!selfClosing) skipDepth++
-      awaitingFirstChild = false
-      continue
+    if (!tag.closing && (SKIPPED_CONTAINERS.has(tag.name) || SKIPPED_ELEMENTS.has(tag.name))) {
+      if (!tag.selfClosing) this.skipDepth++
+      this.awaitingFirstChild = false
+      return
     }
-    if (name === 'w:p' && !closing) {
-      if (selfClosing) {
-        // Parrafo vacio: cuenta, pero nunca es un titulo.
-        paragraphs.push({ insertAt: -1, start: m.index, end, anchors: [] })
-        continue
-      }
-      current = { insertAt: end, start: m.index, end, anchors: [] }
-      paragraphs.push(current)
-      awaitingFirstChild = true
-      continue
-    }
-    if (!current) continue
-    if (name === 'w:p' && closing) {
-      current.end = end
-      current = null
-      awaitingFirstChild = false
-      continue
-    }
-    if (awaitingFirstChild && !closing) {
-      awaitingFirstChild = false
-      if (name === 'w:pPr') {
-        if (selfClosing) current.insertAt = end
-        else inPPr = true
-      }
-      continue
-    }
-    if (inPPr && closing && name === 'w:pPr') {
-      inPPr = false
-      current.insertAt = end
+    if (tag.name === 'w:p') this.paragraph(tag)
+    else if (this.current) this.inside(this.current, tag)
+  }
+
+  private bookmark(tag: Tag) {
+    if (tag.name !== 'w:bookmarkStart' && tag.name !== 'w:bookmarkEnd') return
+    const id = ID_ATTR.exec(tag.attrs)
+    if (id) this.result.maxBookmarkId = Math.max(this.result.maxBookmarkId, Number(id[1]))
+    if (tag.name !== 'w:bookmarkStart') return
+    const anchor = anchorOf(NAME_ATTR.exec(tag.attrs)?.[1] ?? '')
+    if (!anchor) return
+    this.result.anchors.add(anchor)
+    if (this.current && this.skipDepth === 0) this.current.anchors.push(anchor)
+  }
+
+  private paragraph(tag: Tag) {
+    if (tag.closing) {
+      if (this.current) this.current.end = tag.end
+      this.current = null
+      this.awaitingFirstChild = false
+    } else if (tag.selfClosing) {
+      // Parrafo vacio: cuenta, pero nunca es un titulo.
+      this.result.paragraphs.push({ insertAt: -1, start: tag.start, end: tag.end, anchors: [] })
+    } else {
+      this.current = { insertAt: tag.end, start: tag.start, end: tag.end, anchors: [] }
+      this.result.paragraphs.push(this.current)
+      this.awaitingFirstChild = true
     }
   }
-  return { paragraphs, maxBookmarkId, anchors }
+
+  /** El marcador va despues de las propiedades del parrafo (w:pPr, que debe ir primero). */
+  private inside(current: Paragraph, tag: Tag) {
+    if (this.awaitingFirstChild && !tag.closing) {
+      this.awaitingFirstChild = false
+      if (tag.name === 'w:pPr' && tag.selfClosing) current.insertAt = tag.end
+      else if (tag.name === 'w:pPr') this.inPPr = true
+    } else if (this.inPPr && tag.closing && tag.name === 'w:pPr') {
+      this.inPPr = false
+      current.insertAt = tag.end
+    }
+  }
+}
+
+export function scanParagraphs(xml: string): ParagraphScan {
+  const scanner = new ParagraphScanner()
+  for (const tag of tags(xml)) scanner.visit(tag)
+  return scanner.result
 }
 
 const normalize = (text: string) =>

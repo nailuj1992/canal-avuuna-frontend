@@ -77,7 +77,7 @@ describe('docx markers', () => {
     expect(again.blocks[targets[0]!.seq]?.anchor).toBe(`ca-${ID_1}`)
     expect(again.blocks[targets[1]!.seq]?.anchor).toBe(`ca-${ID_2}`)
     expect(again.blocks[targets[2]!.seq]?.anchor).toBe(`ca-${ID_3}`)
-    expect(again.blocks.filter((b) => b.anchor).length).toBe(3)
+    expect(again.blocks.filter((b) => b.anchor)).toHaveLength(3)
 
     // El marcador va despues de las propiedades del parrafo (Word exige que vayan primero) y con un nombre valido.
     const xml = new TextDecoder().decode(unzipSync(result.data)['word/document.xml'])
