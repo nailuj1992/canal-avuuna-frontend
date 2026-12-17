@@ -10,7 +10,18 @@
     />
     <div class="q-my-md">
       <div v-if="storyTitle" class="text-overline text-gold">{{ storyTitle }}</div>
-      <h1 class="text-h5 q-my-none">{{ storyId ? t('sync.title') : t('sync.titleNew') }}</h1>
+      <div class="row items-center q-gutter-sm">
+        <h1 class="text-h5 q-my-none col">{{ storyId ? t('sync.title') : t('sync.titleNew') }}</h1>
+        <q-btn
+          v-if="storyId"
+          flat
+          dense
+          no-caps
+          icon="history"
+          :label="t('sync.report.history')"
+          :to="{ name: 'admin-sync-history', params: { storyId } }"
+        />
+      </div>
       <p class="text-muted q-mb-none">{{ t('sync.subtitle') }}</p>
     </div>
 
@@ -126,10 +137,13 @@
             </div>
           </div>
 
-          <q-banner v-if="analysis.orderDiffers" rounded class="bg-blue-1 text-dark q-mb-md">
-            <template #avatar><q-icon name="swap_vert" color="info" /></template>
-            {{ t('sync.review.orderDiffers') }}
-          </q-banner>
+          <SyncReorderCard
+            v-if="analysis.reorder?.length"
+            :changes="analysis.reorder"
+            :accepted="!!session.applyDocumentOrder"
+            :disabled="busy"
+            @update:accepted="setOrder"
+          />
 
           <q-card v-if="analysis.outline.doubtful.length || overrides.size" flat bordered class="q-mb-md">
             <q-card-section>
@@ -205,7 +219,7 @@
             />
             <q-btn flat no-caps color="negative" :label="t('sync.review.cancel')" :disable="busy" @click="confirmCancel" />
             <div v-if="!applicable" class="text-caption text-muted">
-              {{ analysis.summary.included === 0 && !blocked ? t('sync.review.nothing') : t('sync.review.applyDisabled') }}
+              {{ applyHint }}
             </div>
           </q-stepper-navigation>
         </template>
@@ -213,33 +227,28 @@
 
       <!-- 4. Resultado -->
       <q-step name="report" :title="t('sync.steps.report')" icon="task_alt">
-        <template v-if="report">
+        <template v-if="report && session">
           <div class="text-h6 q-mb-sm">{{ t('sync.report.title') }}</div>
-          <p v-if="report.storyCreated">{{ t('sync.report.storyCreated') }}</p>
-          <div class="row q-col-gutter-sm q-mb-md">
-            <div v-for="r in reportTiles" :key="r.key" class="col-6 col-sm-4 col-md-3">
-              <div class="sync-tile">
-                <div class="text-h6">{{ r.value }}</div>
-                <div class="text-caption">{{ r.label }}</div>
-              </div>
-            </div>
-          </div>
-          <q-list bordered separator dense class="rounded-borders q-mb-md">
-            <q-item v-for="line in report.lines" :key="line.itemKey + line.action">
-              <q-item-section side>
-                <q-badge outline color="primary">{{ actionLabel(line.action) }}</q-badge>
-              </q-item-section>
-              <q-item-section>{{ line.title }}</q-item-section>
-            </q-item>
-          </q-list>
-          <q-btn
-            unelevated
-            no-caps
-            color="primary"
-            icon="menu_book"
-            :label="t('sync.report.open')"
-            :to="{ name: 'admin-story', params: { storyId: report.storyId } }"
-          />
+          <SyncReportView :report="report" :session="session" :file="file">
+            <template #actions>
+              <q-btn
+                unelevated
+                no-caps
+                color="primary"
+                icon="menu_book"
+                :label="t('sync.report.open')"
+                :to="{ name: 'admin-story', params: { storyId: report.storyId } }"
+              />
+              <q-btn
+                flat
+                no-caps
+                color="primary"
+                icon="history"
+                :label="t('sync.report.history')"
+                :to="{ name: 'admin-sync-history', params: { storyId: report.storyId } }"
+              />
+            </template>
+          </SyncReportView>
         </template>
       </q-step>
     </q-stepper>
@@ -256,6 +265,8 @@ import { apiErrorMessage } from 'src/composables/apiError'
 import { formatDateTime } from 'components/videos/format'
 import SyncItemRow from 'components/sync/SyncItemRow.vue'
 import SyncCompareDialog from 'components/sync/SyncCompareDialog.vue'
+import SyncReorderCard from 'components/sync/SyncReorderCard.vue'
+import SyncReportView from 'components/sync/SyncReportView.vue'
 import { extractInWorker, extractPdfFile, fileFormat, fileSha256 } from 'src/sync/extract'
 import {
   ARCHIVE_LIMITS,
@@ -265,7 +276,7 @@ import {
   type ManuscriptFormat,
 } from 'src/sync/manuscript'
 import { uploadManuscript, type UploadProgress } from 'src/sync/upload'
-import { applyCounts, blockers, canApply, groupByBook } from 'src/sync/review'
+import { applyCounts, blockers, canApply, groupByBook, reorderCounts, sameReorder } from 'src/sync/review'
 import type { ApiEnvelope } from 'src/types/api'
 import type { AdminStory } from 'src/types/story'
 import type {
@@ -511,8 +522,17 @@ const blocked = computed(() => {
   const b = blockers(analysis.value)
   return b.conflicts > 0 || b.errors > 0 || b.structure
 })
-const applicable = computed(() => !!analysis.value && canApply(analysis.value))
+const applicable = computed(
+  () => !!analysis.value && canApply(analysis.value, !!session.value?.applyDocumentOrder),
+)
 const doubtful = computed(() => analysis.value?.outline.doubtful ?? [])
+
+/** Por que no se puede aplicar todavia. */
+const applyHint = computed(() => {
+  if (blocked.value) return t('sync.review.applyDisabled')
+  if (analysis.value?.reorder?.length) return t('sync.review.onlyOrder')
+  return t('sync.review.nothing')
+})
 
 const sections = computed(() => new Map((analysis.value?.outline.sections ?? []).map((s) => [s.key, s])))
 
@@ -561,11 +581,32 @@ async function decide(itemKey: string, decision: Omit<SyncDecision, 'itemKey'>) 
   if (!session.value) return
   busy.value = true
   try {
+    const before = analysis.value?.reorder
     const { data } = await api.patch<ApiEnvelope<SyncAnalysis>>(
       `/api/admin/sync/sessions/${session.value.id}/decisions`,
       { decisions: [{ itemKey, ...decision }] },
     )
     analysis.value = data.data
+    // Si cambio el orden propuesto, el back descarta la aceptacion: el administrador acepta lo que ve.
+    if (session.value && !sameReorder(before, data.data.reorder)) session.value.applyDocumentOrder = false
+  } catch (error) {
+    handleReviewError(error)
+  } finally {
+    busy.value = false
+  }
+}
+
+/** Acepta o rechaza el orden del documento (por defecto rechazado). */
+async function setOrder(accept: boolean) {
+  if (!session.value) return
+  busy.value = true
+  try {
+    const { data } = await api.patch<ApiEnvelope<SyncAnalysis>>(
+      `/api/admin/sync/sessions/${session.value.id}/decisions`,
+      { applyDocumentOrder: accept },
+    )
+    analysis.value = data.data
+    session.value.applyDocumentOrder = accept && (data.data.reorder?.length ?? 0) > 0
   } catch (error) {
     handleReviewError(error)
   } finally {
@@ -608,12 +649,19 @@ function compare(item: SyncItem) {
   })
 }
 
+function confirmText(counts: { created: number; updated: number }, order: { books: number; chapters: number } | null) {
+  if (!order) return t('sync.confirm.text', counts)
+  if (counts.created === 0 && counts.updated === 0) return t('sync.confirm.onlyReorder', order)
+  return `${t('sync.confirm.text', counts)} ${t('sync.confirm.reorder', order)}`
+}
+
 function confirmApply() {
   if (!analysis.value) return
   const counts = applyCounts(analysis.value)
+  const order = session.value?.applyDocumentOrder ? reorderCounts(analysis.value.reorder) : null
   $q.dialog({
     title: t('sync.confirm.title'),
-    message: t('sync.confirm.text', counts),
+    message: confirmText(counts, order),
     cancel: { flat: true, noCaps: true, label: t('common.cancel') },
     ok: { unelevated: true, noCaps: true, color: 'primary', label: t('sync.confirm.ok') },
     persistent: true,
@@ -651,28 +699,6 @@ function confirmCancel() {
     await router.push(storyId.value ? { name: 'admin-story', params: { storyId: storyId.value } } : { name: 'admin-stories' })
   })
 }
-
-// ---------------------------------------------------------------------------------------------- informe
-
-const reportTiles = computed(() => {
-  const r = report.value
-  if (!r) return []
-  return (
-    [
-      'chaptersCreated',
-      'chaptersUpdated',
-      'booksCreated',
-      'booksRenamed',
-      'unchanged',
-      'excluded',
-      'absent',
-      'imagesUploaded',
-    ] as const
-  ).map((key) => ({ key, value: r[key], label: t(`sync.report.${key}`) }))
-})
-
-const actionLabel = (action: string) =>
-  te(`sync.report.action.${action}`) ? t(`sync.report.action.${action}`) : action
 
 // ---------------------------------------------------------------------------------------------- ciclo de vida
 
@@ -713,6 +739,7 @@ onBeforeUnmount(() => {
 </script>
 
 <style lang="scss">
+/* .sync-tile esta en SyncReportView (la comparten la revision, el informe y el historial). */
 @media (max-width: 599px) {
   .sync-page .q-stepper__step-inner {
     padding: 12px 8px;
@@ -725,29 +752,5 @@ onBeforeUnmount(() => {
 
 .sync-safety {
   border: 1px solid rgba(76, 175, 80, 0.4);
-}
-
-.sync-tile {
-  border: 1px solid rgba(127, 127, 127, 0.25);
-  border-radius: 8px;
-  padding: 8px 12px;
-  text-align: center;
-
-  &--new {
-    border-color: var(--q-positive);
-  }
-
-  &--modified {
-    border-color: var(--q-info);
-  }
-
-  &--absent {
-    border-color: var(--q-warning);
-  }
-
-  &--conflict {
-    border-color: var(--q-negative);
-    color: var(--q-negative);
-  }
 }
 </style>

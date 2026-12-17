@@ -17,11 +17,15 @@ export interface SyncSessionInfo {
   fileName: string
   format: 'DOCX' | 'PDF'
   fileSize: number
+  fileSha256?: string
+  extractorVersion?: string
   status: SyncStatus
   blockCount: number
   nextChunk: number
   imageCount: number
   imageBytes: number
+  /** El administrador acepto aplicar el orden del documento. */
+  applyDocumentOrder?: boolean
   createdAt: string
   updatedAt: string
   expiresAt: string
@@ -138,6 +142,25 @@ export interface SyncAnalysis {
   orderDiffers: boolean
   notices: SyncNotice[]
   analyzedAt: string
+  /** Cambios de orden que propone el documento (solo se aplican si el administrador los acepta). */
+  reorder?: OrderChange[]
+}
+
+export interface OrderEntry {
+  /** null: se crea con esta sincronizacion. */
+  id: string | null
+  /** null: el documento no lo trae (conserva su lugar). */
+  itemKey: string | null
+  title: string | null
+}
+
+export interface OrderChange {
+  kind: ItemKind
+  parentKey: string | null
+  parentId: string | null
+  parentTitle: string | null
+  current: OrderEntry[]
+  proposed: OrderEntry[]
 }
 
 export interface ReportLine {
@@ -147,6 +170,9 @@ export interface ReportLine {
   title: string | null
   targetId: string | null
   detail: string | null
+  moved?: boolean
+  /** Bloque del titulo en el documento (para poner ahi el marcador del capitulo). */
+  headingSeq?: number | null
 }
 
 export interface SyncReport {
@@ -162,6 +188,8 @@ export interface SyncReport {
   imagesUploaded: number
   lines: ReportLine[]
   appliedAt: string
+  booksMoved?: number
+  chaptersMoved?: number
 }
 
 export interface SyncView {

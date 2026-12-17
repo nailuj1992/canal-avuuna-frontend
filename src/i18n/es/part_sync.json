@@ -96,7 +96,7 @@
     },
     "review": {
       "title": "Revisa los cambios",
-      "orderDiffers": "El orden de los capítulos en el documento no coincide con el del sitio. Esta sincronización no reordena nada: los capítulos nuevos se agregan al final de su libro.",
+      "orderDiffers": "El orden del documento no coincide con el del sitio. Revisa la propuesta de abajo: solo se reorganiza si la aceptas.",
       "doubtful": "Encabezados dudosos",
       "doubtfulText": "Estas líneas podrían ser títulos de capítulo. Márcalas y vuelve a analizar.",
       "asChapter": "Es un capítulo",
@@ -123,12 +123,15 @@
       "cancelTitle": "Descartar sincronización",
       "cancelText": "Se borra lo subido y no se cambia nada en el sitio.",
       "saving": "Guardando elección…",
-      "expires": "Disponible hasta {date}"
+      "expires": "Disponible hasta {date}",
+      "onlyOrder": "El contenido ya coincide con el documento. Para aplicar solo el orden del documento, actívalo arriba."
     },
     "confirm": {
       "title": "Aplicar la sincronización",
       "text": "Se crearán {created} capítulos nuevos (en borrador) y se actualizarán {updated}. Nada se borra ni se publica: las fechas de publicación y los anuncios no cambian.",
-      "ok": "Aplicar"
+      "ok": "Aplicar",
+      "reorder": "Además se reorganizará el orden según el documento ({books} libros y {chapters} capítulos cambian de lugar).",
+      "onlyReorder": "Solo se reorganizará el orden según el documento ({books} libros y {chapters} capítulos cambian de lugar). No cambia ningún texto, fecha de publicación ni anuncio."
     },
     "stale": {
       "title": "El relato cambió después del análisis",
@@ -166,7 +169,42 @@
         "UNCHANGED": "Sin cambios",
         "EXCLUDED": "Excluido",
         "ABSENT": "Ausente"
-      }
+      },
+      "chaptersMoved": "Capítulos reordenados",
+      "booksMoved": "Libros reordenados",
+      "moved": "Reordenado",
+      "book": "Libro: {title}",
+      "source": "«{name}», aplicado el {date}",
+      "csv": "Descargar informe (CSV)",
+      "history": "Historial",
+      "csvSummary": {
+        "file": "Archivo",
+        "format": "Formato",
+        "sha256": "Huella SHA-256",
+        "appliedAt": "Aplicado",
+        "chaptersCreated": "Capítulos creados",
+        "chaptersUpdated": "Capítulos actualizados",
+        "chaptersMoved": "Capítulos reordenados",
+        "booksCreated": "Libros creados",
+        "booksRenamed": "Libros renombrados",
+        "booksMoved": "Libros reordenados",
+        "unchanged": "Sin cambios",
+        "excluded": "Excluidos",
+        "absent": "Ausentes (no se borraron)",
+        "imagesUploaded": "Imágenes subidas"
+      },
+      "csvColumns": {
+        "kind": "Tipo",
+        "title": "Elemento",
+        "action": "Resultado",
+        "moved": "Reordenado",
+        "id": "Id en el sitio"
+      },
+      "csvKind": {
+        "BOOK": "Libro",
+        "CHAPTER": "Capítulo"
+      },
+      "csvYes": "Sí"
     },
     "kind": {
       "PROLOGUE": "Prólogo",
@@ -175,7 +213,7 @@
     },
     "notices": {
       "ANCHOR_UNKNOWN": "El marcador del capítulo no corresponde a ningún capítulo del relato.",
-      "APPENDED_AT_END": "Se agregará al final de su libro.",
+      "APPENDED_AT_END": "Se agregará al final de su libro (o en su lugar del documento, si aceptas el orden del documento).",
       "BOOK_AMBIGUOUS": "No está claro a qué libro del sitio corresponde.",
       "BOOK_NUMBERING": "La numeración de los libros salta o se repite.",
       "BOOK_UNRESOLVED": "Su libro no está resuelto: resuelve primero el libro.",
@@ -226,6 +264,46 @@
       "POSSIBLE_SPLIT": "posible división",
       "WEAK_SIGNALS": "señales débiles",
       "NUMBER_OUT_OF_SEQUENCE": "número fuera de secuencia"
+    },
+    "reorder": {
+      "title": "Orden del documento",
+      "text": "El documento propone otro orden. Solo se mueven libros y capítulos que están en el documento, entre los lugares que ya ocupan; lo que el documento no trae, o excluiste, se queda donde está. Los capítulos no cambian de libro y el prólogo y el epílogo no se mueven. Nunca cambian las fechas de publicación ni los anuncios.",
+      "books": "Libros del relato",
+      "chapters": "Capítulos de «{book}»",
+      "current": "Orden actual en el sitio",
+      "proposed": "Orden propuesto",
+      "moves": "Cambia de lugar",
+      "keeps": "no está en el documento: se queda en su lugar",
+      "accept": "Aplicar el orden del documento",
+      "acceptedHint": "Al aplicar, el sitio quedará en el orden propuesto y los capítulos nuevos irán en su lugar del documento.",
+      "notAcceptedHint": "Desactivado: el orden del sitio no cambia y los capítulos nuevos se agregan al final de su libro."
+    },
+    "markers": {
+      "action": "Descargar DOCX con marcadores",
+      "hint": "Descarga una copia de tu .docx con un marcador invisible de Word en el título de cada capítulo. Si sigues editando esa copia, las próximas sincronizaciones reconocerán cada capítulo aunque cambies su título o su texto. El archivo no sale de tu navegador.",
+      "suffix": " (con marcadores)",
+      "otherFile": "Ese no es el archivo que se sincronizó («{name}»). Elige exactamente el mismo archivo.",
+      "oldVersion": "Esta sincronización se hizo con una versión anterior del lector: vuelve a sincronizar el documento para poner los marcadores.",
+      "doneTitle": "Marcadores",
+      "added": "Se pusieron {n} marcadores; la copia se descargó.",
+      "none": "No hizo falta poner marcadores nuevos.",
+      "kept": "{n} capítulos ya tenían su marcador.",
+      "skipped": "Sin marcador: {list}.",
+      "reason": {
+        "TEXT_MISMATCH": "el título no coincide",
+        "OTHER_MARKER": "ya tiene el marcador de otro capítulo",
+        "MARKER_ELSEWHERE": "su marcador ya está en otro lugar",
+        "NOT_FOUND": "no se encontró el título"
+      }
+    },
+    "history": {
+      "title": "Historial de sincronizaciones",
+      "subtitle": "Cada sincronización aplicada, con su informe.",
+      "empty": "Todavía no se aplicó ninguna sincronización.",
+      "open": "Ver informe",
+      "summary": "{created} creados · {updated} actualizados · {moved} reordenados · {unchanged} sin cambios",
+      "back": "Volver a sincronizar",
+      "reportTitle": "Informe"
     }
   }
 }

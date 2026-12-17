@@ -121,7 +121,7 @@ vercel.json — Vercel build (pnpm 11), proxy of backend routes to Railway, SPA 
 - Status types (`types/discord.ts`) never carry the webhook token or the Twitch subscription secret. `lastError` shows
   why the last message to that channel failed (e.g. the webhook was deleted in Discord: connect again).
 
-## Manuscript sync (`/admin/relatos/:storyId/sincronizar`, `/admin/relatos/sincronizar`)
+## Manuscript sync (`/admin/relatos/:storyId/sincronizar`, `/admin/relatos/sincronizar`, `…/sincronizar/historial`)
 
 - `src/sync/docx-extract.ts` reads a `.docx` without the DOM (fflate streaming unzip with byte limits, saxes):
   styles (basedOn chains, docDefaults, character styles), outline levels, sizes relative to the body, alignment,
@@ -143,6 +143,17 @@ vercel.json — Vercel build (pnpm 11), proxy of backend routes to Railway, SPA 
   (candidate / new / exclude), slug toggle, doubtful headings → re-analyze, side-by-side compare (`ChapterContent`,
   not yet uploaded images shown from local blob URLs), confirmation, report. Apply is disabled until conflicts and
   errors are resolved (`src/sync/review.ts`, same rule as the backend, which checks again).
+- Reorder: `SyncReorderCard.vue` shows `analysis.reorder` (current vs proposed order) with an opt-in toggle
+  (`PATCH /decisions {applyDocumentOrder}`, off by default). The back drops the acceptance when a decision changes the
+  proposal; the page mirrors that (`sameReorder`). An accepted order alone is enough to apply.
+- Report and history: `SyncReportView.vue` (report step and `AdminSyncHistoryPage.vue`, `GET /api/admin/sync/history`)
+  shows the counts and lines (`moved`), downloads a CSV (`src/sync/report-csv.ts`: `;` + BOM for Spanish Excel,
+  formula-like cells escaped) and the DOCX with markers.
+- Markers: `src/sync/docx-markers.ts` adds a Word bookmark `ca_<uuid without dashes>` (Word rejects dashes; the
+  extractor accepts both forms) at the start of each chapter heading paragraph of the admin's own `.docx`, after
+  `w:pPr`. It re-extracts the same file (SHA-256 and extractor version must match the session) to map the report's
+  `headingSeq` to a paragraph (`ExtractionResult.paragraphs`, never uploaded), checks the heading text contains the
+  title, never adds a second chapter marker, and copies every other zip entry unchanged. All in the browser.
 - Unit tests: `pnpm test` (vitest, `src/sync/__tests__`, DOCX fixtures built with `zipSync`, PDF fixtures written by
   `pdf-fixture.ts` and read with the pdf.js legacy build in Node).
 

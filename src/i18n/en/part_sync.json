@@ -96,7 +96,7 @@
     },
     "review": {
       "title": "Review the changes",
-      "orderDiffers": "The chapter order in the document differs from the site. This sync does not reorder anything: new chapters are added at the end of their book.",
+      "orderDiffers": "The document order differs from the site. Check the proposal below: nothing is reordered unless you accept it.",
       "doubtful": "Doubtful headings",
       "doubtfulText": "These lines could be chapter titles. Mark them and analyze again.",
       "asChapter": "It's a chapter",
@@ -123,12 +123,15 @@
       "cancelTitle": "Discard sync",
       "cancelText": "The upload is deleted and nothing on the site changes.",
       "saving": "Saving choice…",
-      "expires": "Available until {date}"
+      "expires": "Available until {date}",
+      "onlyOrder": "The content already matches the document. To apply only the document order, turn it on above."
     },
     "confirm": {
       "title": "Apply the sync",
       "text": "{created} new chapters will be created (as drafts) and {updated} updated. Nothing is deleted or published: publication dates and announcements don't change.",
-      "ok": "Apply"
+      "ok": "Apply",
+      "reorder": "The order will also follow the document ({books} books and {chapters} chapters change place).",
+      "onlyReorder": "Only the order will follow the document ({books} books and {chapters} chapters change place). No text, publication date or announcement changes."
     },
     "stale": {
       "title": "The story changed after the analysis",
@@ -166,7 +169,42 @@
         "UNCHANGED": "Unchanged",
         "EXCLUDED": "Excluded",
         "ABSENT": "Missing"
-      }
+      },
+      "chaptersMoved": "Chapters reordered",
+      "booksMoved": "Books reordered",
+      "moved": "Reordered",
+      "book": "Book: {title}",
+      "source": "“{name}”, applied on {date}",
+      "csv": "Download report (CSV)",
+      "history": "History",
+      "csvSummary": {
+        "file": "File",
+        "format": "Format",
+        "sha256": "SHA-256 fingerprint",
+        "appliedAt": "Applied",
+        "chaptersCreated": "Chapters created",
+        "chaptersUpdated": "Chapters updated",
+        "chaptersMoved": "Chapters reordered",
+        "booksCreated": "Books created",
+        "booksRenamed": "Books renamed",
+        "booksMoved": "Books reordered",
+        "unchanged": "Unchanged",
+        "excluded": "Excluded",
+        "absent": "Absent (not deleted)",
+        "imagesUploaded": "Images uploaded"
+      },
+      "csvColumns": {
+        "kind": "Type",
+        "title": "Item",
+        "action": "Result",
+        "moved": "Reordered",
+        "id": "Site id"
+      },
+      "csvKind": {
+        "BOOK": "Book",
+        "CHAPTER": "Chapter"
+      },
+      "csvYes": "Yes"
     },
     "kind": {
       "PROLOGUE": "Prologue",
@@ -175,7 +213,7 @@
     },
     "notices": {
       "ANCHOR_UNKNOWN": "The chapter's bookmark doesn't match any chapter of the story.",
-      "APPENDED_AT_END": "It will be added at the end of its book.",
+      "APPENDED_AT_END": "It will be added at the end of its book (or in its document place, if you accept the document order).",
       "BOOK_AMBIGUOUS": "It's unclear which book on the site it matches.",
       "BOOK_NUMBERING": "The book numbering skips or repeats.",
       "BOOK_UNRESOLVED": "Its book is not resolved: resolve the book first.",
@@ -226,6 +264,46 @@
       "POSSIBLE_SPLIT": "possible split",
       "WEAK_SIGNALS": "weak signals",
       "NUMBER_OUT_OF_SEQUENCE": "number out of sequence"
+    },
+    "reorder": {
+      "title": "Document order",
+      "text": "The document proposes another order. Only books and chapters that are in the document move, among the places they already hold; anything the document lacks, or you excluded, stays where it is. Chapters never change book and the prologue and epilogue never move. Publication dates and announcements never change.",
+      "books": "Books of the story",
+      "chapters": "Chapters of “{book}”",
+      "current": "Current order on the site",
+      "proposed": "Proposed order",
+      "moves": "Moves",
+      "keeps": "not in the document: keeps its place",
+      "accept": "Apply the document order",
+      "acceptedHint": "When applying, the site will follow the proposed order and new chapters will go in their document place.",
+      "notAcceptedHint": "Off: the site order does not change and new chapters are added at the end of their book."
+    },
+    "markers": {
+      "action": "Download DOCX with markers",
+      "hint": "Downloads a copy of your .docx with an invisible Word bookmark on each chapter title. If you keep editing that copy, future syncs will recognize each chapter even if you change its title or text. The file never leaves your browser.",
+      "suffix": " (with markers)",
+      "otherFile": "That is not the synced file (“{name}”). Choose exactly the same file.",
+      "oldVersion": "This sync was made with an older reader version: sync the document again to add the markers.",
+      "doneTitle": "Markers",
+      "added": "{n} markers were added; the copy was downloaded.",
+      "none": "No new markers were needed.",
+      "kept": "{n} chapters already had their marker.",
+      "skipped": "Without marker: {list}.",
+      "reason": {
+        "TEXT_MISMATCH": "the title does not match",
+        "OTHER_MARKER": "it already has another chapter's marker",
+        "MARKER_ELSEWHERE": "its marker is already elsewhere",
+        "NOT_FOUND": "the title was not found"
+      }
+    },
+    "history": {
+      "title": "Sync history",
+      "subtitle": "Every applied sync, with its report.",
+      "empty": "No sync has been applied yet.",
+      "open": "View report",
+      "summary": "{created} created · {updated} updated · {moved} reordered · {unchanged} unchanged",
+      "back": "Back to sync",
+      "reportTitle": "Report"
     }
   }
 }

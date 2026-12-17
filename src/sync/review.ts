@@ -1,4 +1,4 @@
-import type { ItemStatus, SyncAnalysis, SyncItem, SyncNotice } from 'src/types/sync'
+import type { ItemStatus, OrderChange, SyncAnalysis, SyncItem, SyncNotice } from 'src/types/sync'
 
 /** Codigo del aviso que el back pone a un elemento que el administrador decidio no aplicar. */
 export const EXCLUDED_BY_ADMIN = 'EXCLUDED_BY_ADMIN'
@@ -54,9 +54,30 @@ export function blockers(analysis: SyncAnalysis): { conflicts: number; errors: n
   }
 }
 
-export function canApply(analysis: SyncAnalysis): boolean {
+/** Se puede aplicar: hay algo incluido (o un orden aceptado) y nada lo impide. */
+export function canApply(analysis: SyncAnalysis, orderAccepted = false): boolean {
   const b = blockers(analysis)
-  return analysis.summary.included > 0 && b.conflicts === 0 && b.errors === 0 && !b.structure
+  const reorders = orderAccepted && (analysis.reorder?.length ?? 0) > 0
+  return (analysis.summary.included > 0 || reorders) && b.conflicts === 0 && b.errors === 0 && !b.structure
+}
+
+/** Cuantos libros y capitulos existentes cambian de lugar con el orden propuesto. */
+export function reorderCounts(changes: OrderChange[] = []) {
+  let books = 0
+  let chapters = 0
+  for (const change of changes) {
+    const before = change.current.map((e) => e.id)
+    const after = change.proposed.filter((e) => e.id !== null).map((e) => e.id)
+    const moved = after.filter((id, i) => before[i] !== id).length
+    if (change.kind === 'BOOK') books += moved
+    else chapters += moved
+  }
+  return { books, chapters }
+}
+
+/** Mismo orden propuesto (para saber si la aceptacion anterior sigue valiendo: el back la descarta si no). */
+export function sameReorder(a: OrderChange[] = [], b: OrderChange[] = []): boolean {
+  return JSON.stringify(a) === JSON.stringify(b)
 }
 
 /** Cuantos capitulos se crean y cuantos se actualizan al aplicar (para la confirmacion). */

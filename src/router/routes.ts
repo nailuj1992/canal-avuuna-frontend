@@ -110,6 +110,12 @@ const routes: RouteRecordRaw[] = [
         meta: { titleKey: 'sync.title' },
       },
       {
+        path: 'relatos/:storyId/sincronizar/historial',
+        name: 'admin-sync-history',
+        component: () => import('pages/admin/AdminSyncHistoryPage.vue'),
+        meta: { titleKey: 'sync.history.title' },
+      },
+      {
         path: 'relatos/:storyId/libro/:bookId/nuevo',
         name: 'admin-chapter-new',
         component: () => import('pages/admin/AdminChapterEditorPage.vue'),
