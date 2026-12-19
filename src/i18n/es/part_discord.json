@@ -75,6 +75,10 @@
         "title": "Capítulo nuevo",
         "text": "Cuando sale un capítulo"
       },
+      "CHAPTER_BATCH": {
+        "title": "Varios capítulos a la vez",
+        "text": "Cuando salen juntos varios capítulos del mismo libro (un solo mensaje)"
+      },
       "VIDEO": {
         "title": "Video nuevo",
         "text": "Cuando subes un video"
@@ -102,6 +106,8 @@
       "relato": "Título del relato",
       "libro": "Título del libro",
       "capitulo": "Título del capítulo",
+      "cantidad": "Cuántos capítulos salieron",
+      "capitulos": "Cada capítulo: la línea donde lo pongas se repite por cada uno",
       "titulo": "Título del video o del directo",
       "juego": "Categoría del directo (si no hay, se omite la línea)",
       "canal": "Nombre de tu canal de Twitch",
@@ -148,7 +154,7 @@
       "groups": {
         "CHAPTERS": {
           "title": "Relatos",
-          "kinds": "Capítulo nuevo"
+          "kinds": "Capítulo nuevo o varios a la vez"
         },
         "YOUTUBE": {
           "title": "YouTube",

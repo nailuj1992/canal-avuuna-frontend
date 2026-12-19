@@ -75,6 +75,10 @@
         "title": "New chapter",
         "text": "When a chapter comes out"
       },
+      "CHAPTER_BATCH": {
+        "title": "Several chapters at once",
+        "text": "When several chapters of the same book come out together (one message)"
+      },
       "VIDEO": {
         "title": "New video",
         "text": "When you upload a video"
@@ -102,6 +106,8 @@
       "relato": "Story title",
       "libro": "Book title",
       "capitulo": "Chapter title",
+      "cantidad": "How many chapters came out",
+      "capitulos": "Each chapter: the line you put it on is repeated for each one",
       "titulo": "Video or live title",
       "juego": "Live category (the line is left out when empty)",
       "canal": "Your Twitch channel name",
@@ -148,7 +154,7 @@
       "groups": {
         "CHAPTERS": {
           "title": "Stories",
-          "kinds": "New chapter"
+          "kinds": "New chapter or several at once"
         },
         "YOUTUBE": {
           "title": "YouTube",
