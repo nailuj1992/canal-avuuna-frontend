@@ -3,7 +3,7 @@ export const DISCORD_PURPOSES = ['CHAPTERS', 'YOUTUBE', 'LIVE'] as const
 export type DiscordPurpose = (typeof DISCORD_PURPOSES)[number]
 
 /** Tipos de anuncio (MessageKind del back), con el canal al que van. */
-export const MESSAGE_KINDS = ['CHAPTER', 'VIDEO', 'SHORT', 'PREMIERE', 'LIVE'] as const
+export const MESSAGE_KINDS = ['CHAPTER', 'CHAPTER_BATCH', 'VIDEO', 'SHORT', 'PREMIERE', 'LIVE'] as const
 export type MessageKind = (typeof MESSAGE_KINDS)[number]
 
 export type Mention = 'NONE' | 'ROLE' | 'EVERYONE' | 'HERE'
@@ -83,26 +83,47 @@ export function unknownVariables(text: string, allowed: string[]): string[] {
 
 /**
  * Vista previa del mensaje, como lo arma el back (MessageTemplate.render): reemplaza las variables, omite una linea
- * cuya variable esta vacia si no le queda texto y antepone la mencion. Los valores no se escapan aqui: se muestran tal
- * cual se veran.
+ * cuya variable esta vacia si no le queda texto y antepone la mencion. Una variable de lista ({capitulos}, un elemento
+ * por linea) repite su linea por cada elemento. Los valores no se escapan aqui: se muestran tal cual se veran.
  */
 export function renderPreview(text: string, values: Record<string, string>, mention: Mention,
   roleId: string | null): string {
   const lines: string[] = []
   for (const line of text.replace(/\r\n/g, '\n').trim().split('\n')) {
-    let hadEmpty = false
-    const rendered = line.replace(VARIABLE, (_, name: string) => {
-      const value = (values[name] ?? '').trim()
-      if (value === '') hadEmpty = true
-      return value
-    })
-    const rest = line.replace(VARIABLE, '')
-    if (hadEmpty && !/[\p{L}\p{N}]/u.test(rest)) continue
-    lines.push(rendered)
+    for (const each of expandList(line, values)) {
+      const rendered = renderLine(line, each)
+      if (rendered !== null) lines.push(rendered)
+    }
   }
-  const prefix = mention === 'ROLE' ? `@${roleId ?? 'rol'} ` : mention === 'EVERYONE' ? '@everyone '
-    : mention === 'HERE' ? '@here ' : ''
-  return (prefix + lines.join('\n').trim()).slice(0, DISCORD_MAX)
+  return (mentionPrefix(mention, roleId) + lines.join('\n').trim()).slice(0, DISCORD_MAX)
+}
+
+/** Los valores con que se pinta la linea: una vez, o una por elemento si usa una variable de lista. */
+function expandList(line: string, values: Record<string, string>): Record<string, string>[] {
+  const list = [...line.matchAll(VARIABLE)].map((m) => m[1] ?? '').find((name) => values[name]?.includes('\n'))
+  if (list === undefined) return [values]
+  const items = (values[list] ?? '').split('\n').map((item) => item.trim()).filter((item) => item !== '')
+  return items.map((item) => ({ ...values, [list]: item }))
+}
+
+function renderLine(line: string, values: Record<string, string>): string | null {
+  let hadEmpty = false
+  const rendered = line.replace(VARIABLE, (_, name: string) => {
+    const value = (values[name] ?? '').trim()
+    if (value === '') hadEmpty = true
+    return value
+  })
+  const rest = line.replace(VARIABLE, '')
+  return hadEmpty && !/[\p{L}\p{N}]/u.test(rest) ? null : rendered
+}
+
+function mentionPrefix(mention: Mention, roleId: string | null): string {
+  switch (mention) {
+    case 'ROLE': return `@${roleId ?? 'rol'} `
+    case 'EVERYONE': return '@everyone '
+    case 'HERE': return '@here '
+    default: return ''
+  }
 }
 
 function escapeHtml(value: string): string {

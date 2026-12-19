@@ -107,7 +107,7 @@ const groups = computed(() => DISCORD_PURPOSES.map((purpose) => {
         // Una variable puede significar algo distinto en cada canal ({titulo}: video o directo).
         const specific = `discord.reference.vars.${purpose}.${name}`
         const label = te(specific) ? t(specific) : t(`discord.variables.${name}`)
-        variables.push({ name, tag: `{${name}}`, label, example: template.sample[name] ?? '' })
+        variables.push({ name, tag: `{${name}}`, label, example: (template.sample[name] ?? '').replace(/\n/g, ', ') })
       }
     }
   }
