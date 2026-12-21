@@ -115,10 +115,15 @@ export function withLocalImages(doc: unknown, local: Map<string, string>): unkno
   const node = doc as { type?: string; attrs?: { src?: unknown }; content?: unknown[] }
   let result: Record<string, unknown> = node as Record<string, unknown>
   if (node.type === 'image' && typeof node.attrs?.src === 'string') {
-    const match = /chapters\/sync\/([0-9a-f]{64})\.[a-z]+$/.exec(node.attrs.src)
-    const url = match ? local.get(match[1] as string) : undefined
-    if (url) result = { ...node, attrs: { ...node.attrs, src: url } }
+    const url = localImageUrl(node.attrs.src, local)
+    if (url !== node.attrs.src) result = { ...node, attrs: { ...node.attrs, src: url } }
   }
   if (Array.isArray(node.content)) result = { ...result, content: withLocalImages(node.content, local) }
   return result
+}
+
+/** La copia local de una imagen nueva de la sincronizacion (aun no subida), o la misma URL si no hay copia. */
+export function localImageUrl(src: string, local: Map<string, string>): string {
+  const match = /chapters\/sync\/([0-9a-f]{64})\.[a-z]+$/.exec(src)
+  return (match ? local.get(match[1] as string) : undefined) ?? src
 }

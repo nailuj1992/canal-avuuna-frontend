@@ -1,5 +1,6 @@
 /** Espejo de los DTO de relatos del back (api-rest/story/dto). Mantener sincronizado a mano. */
 import type { JSONContent } from '@tiptap/core'
+import type { PublicAdaptationInfo } from './adaptation'
 
 export type BookKind = 'PROLOGUE' | 'BOOK' | 'EPILOGUE'
 export type ChapterStatus = 'DRAFT' | 'SCHEDULED' | 'PUBLISHED'
@@ -122,4 +123,10 @@ export interface PublicChapter {
   updatedAt: string
   previous: ChapterLink | null
   next: ChapterLink | null
+  /** Idioma de este texto ('es' el original). Ausente en respuestas antiguas. */
+  locale?: string
+  /** Idiomas en los que se puede leer: 'es' y las adaptaciones publicadas. */
+  availableLocales?: string[]
+  /** Solo si es una adaptacion: de que version del original deriva y si el original cambio despues. */
+  adaptation?: PublicAdaptationInfo | null
 }

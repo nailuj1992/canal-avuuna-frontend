@@ -6,6 +6,8 @@ import part_backup from './part_backup.json'
 import part_discord from './part_discord.json'
 import part_clips from './part_clips.json'
 import part_sync from './part_sync.json'
+import part_diff from './part_diff.json'
+import part_adaptation from './part_adaptation.json'
 
 export default {
   ...core,
@@ -16,4 +18,6 @@ export default {
   ...part_discord,
   ...part_clips,
   ...part_sync,
+  ...part_diff,
+  ...part_adaptation,
 }

@@ -143,7 +143,10 @@
       "incoming": "In the document",
       "current": "On the site",
       "none": "Doesn't exist on the site.",
-      "close": "Close"
+      "close": "Close",
+      "diff": "Differences",
+      "side": "Side by side",
+      "diffHint": "Green: what the document brings in. Red: what leaves the site. For information only: the choice is made per chapter."
     },
     "publication": {
       "DRAFT": "Draft",
