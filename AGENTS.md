@@ -159,6 +159,31 @@ vercel.json — Vercel build (pnpm 11), proxy of backend routes to Railway, SPA 
 - Unit tests: `pnpm test` (vitest, `src/sync/__tests__`, DOCX fixtures built with `zipSync`, PDF fixtures written by
   `pdf-fixture.ts` and read with the pdf.js legacy build in Node).
 
+## Structural diff (`src/diff/tiptap-diff.ts`, `components/diff/*`)
+
+- `diffDocuments(before, after)` compares two Tiptap documents of the SAME language block by block (paragraph,
+  heading, image, rule, with their container: list item / quote), then word by word inside modified blocks; marks
+  (bold, italic, underline, strike), heading level, alignment and image src/alt/width count as changes. Pure and tested
+  (`src/diff/__tests__`). No text-diff dependency. Very long documents fall back to an approximate middle section.
+- `DocumentDiff.vue`: unified/split (split hidden below `md`; preference in `localStorage['ca-diff-mode']`), context
+  folding, stats. Used in `SyncCompareDialog.vue` (tab "Diferencias", informative only: sync decisions stay per
+  chapter) and in the adaptation page. **Never diff across languages**: Spanish vs English is the bilingual view.
+
+## AI adaptations (`/admin/relatos/capitulo/:chapterId/ingles`, `/admin/relatos/:storyId/adaptaciones/costes`, `/admin/relatos/glosario`)
+
+- Spanish is always the original. `AdminAdaptationPage.vue`: request/regenerate (polls
+  `GET /api/admin/adaptation-generations/{id}` every 2 s while QUEUED/RUNNING), pending proposals, bilingual review
+  (Spanish `ChapterContent` read-only + English `ChapterEditor`), English diff (current vs selected), Spanish diff
+  (source of the current version vs the current original), history, generations (model, tokens, cost), approve /
+  discard / publish / unpublish with `editVersion` / `lockVersion` (a 409 reloads). Approving is not publishing.
+  Unsaved edits are guarded (route leave, beforeunload, switching versions).
+- `AdminAdaptationCostsPage.vue` (cost report and projection), `AdminAdaptationGlossaryPage.vue` (glossary + style
+  guide). Types in `src/types/adaptation.ts`; texts in `i18n/*/part_adaptation.json` (parity tested).
+- Public `ChapterPage.vue`: content language is `?lang=en` (UI language is separate: `LanguageSwitcher`); it calls
+  the same API URL with `?locale=en`, shows the toggle only when `availableLocales` has more than Spanish, an
+  adaptation notice and the outdated notice, and falls back to Spanish on 404 (never invented English).
+- The OpenAI key lives only in the backend; the front never calls an AI provider (no CSP change needed).
+
 ## Content-Security-Policy
 
 `index.html` adds a CSP `<meta>` only in production builds. `connect-src` = self + `API_BASE_URL`; `img-src` allows

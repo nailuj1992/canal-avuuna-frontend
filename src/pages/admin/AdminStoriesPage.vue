@@ -7,6 +7,14 @@
       </div>
       <div class="col-auto row q-gutter-sm">
         <q-btn outline no-caps color="primary" icon="upload_file" :label="t('sync.actionNew')" :to="{ name: 'admin-sync-new' }" />
+        <q-btn
+          outline
+          no-caps
+          color="primary"
+          icon="translate"
+          :label="t('adaptation.glossary.open')"
+          :to="{ name: 'admin-adaptation-glossary' }"
+        />
         <q-btn unelevated no-caps color="primary" icon="add" :label="t('stories.admin.newStory')" @click="openStory(null)" />
       </div>
     </div>

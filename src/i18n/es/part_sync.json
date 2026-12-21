@@ -143,7 +143,10 @@
       "incoming": "En el documento",
       "current": "En el sitio",
       "none": "No existe en el sitio.",
-      "close": "Cerrar"
+      "close": "Cerrar",
+      "diff": "Diferencias",
+      "side": "Lado a lado",
+      "diffHint": "Verde: lo que entra con el documento. Rojo: lo que sale del sitio. Solo informativo: la decisión se toma por capítulo."
     },
     "publication": {
       "DRAFT": "Borrador",

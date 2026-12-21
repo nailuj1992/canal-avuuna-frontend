@@ -1,0 +1,34 @@
+{
+  "diff": {
+    "label": "Diferencias entre versiones",
+    "unified": "Unificada",
+    "split": "Dividida",
+    "mode": "Formato de las diferencias",
+    "showAll": "Ver todo el texto",
+    "before": "Antes",
+    "after": "Después",
+    "title": "Título",
+    "noChanges": "Sin cambios",
+    "statAdded": "+{n} bloques",
+    "statRemoved": "−{n} bloques",
+    "statModified": "{n} modificados",
+    "statWords": "+{added} / −{removed} palabras",
+    "statFormat": "{n} con cambios de formato",
+    "statHeadings": "{n} en encabezados",
+    "statImages": "{n} en imágenes",
+    "expand": "Mostrar {n} bloques sin cambios",
+    "approximate": "El texto es muy largo: las diferencias del tramo central se muestran como bloques quitados y añadidos.",
+    "image": "Imagen",
+    "rule": "Separador de escena",
+    "emptyParagraph": "(párrafo vacío)",
+    "change": {
+      "text": "texto",
+      "format": "formato",
+      "level": "nivel de encabezado",
+      "kind": "tipo de bloque",
+      "align": "alineación",
+      "container": "cita o lista",
+      "image": "imagen"
+    }
+  }
+}

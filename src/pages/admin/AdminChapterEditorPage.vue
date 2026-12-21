@@ -22,6 +22,16 @@
         </div>
         <div class="col-auto row q-gutter-sm">
           <q-btn
+            v-if="chapter"
+            outline
+            no-caps
+            color="primary"
+            icon="translate"
+            :label="t('adaptation.open')"
+            :disable="saving"
+            :to="{ name: 'admin-adaptation', params: { chapterId: chapter.id } }"
+          />
+          <q-btn
             outline
             no-caps
             color="primary"

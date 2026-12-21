@@ -1,0 +1,34 @@
+{
+  "diff": {
+    "label": "Differences between versions",
+    "unified": "Unified",
+    "split": "Split",
+    "mode": "Diff layout",
+    "showAll": "Show the whole text",
+    "before": "Before",
+    "after": "After",
+    "title": "Title",
+    "noChanges": "No changes",
+    "statAdded": "+{n} blocks",
+    "statRemoved": "−{n} blocks",
+    "statModified": "{n} modified",
+    "statWords": "+{added} / −{removed} words",
+    "statFormat": "{n} with formatting changes",
+    "statHeadings": "{n} in headings",
+    "statImages": "{n} in images",
+    "expand": "Show {n} unchanged blocks",
+    "approximate": "The text is very long: the middle part is shown as removed and added blocks.",
+    "image": "Image",
+    "rule": "Scene break",
+    "emptyParagraph": "(empty paragraph)",
+    "change": {
+      "text": "text",
+      "format": "formatting",
+      "level": "heading level",
+      "kind": "block type",
+      "align": "alignment",
+      "container": "quote or list",
+      "image": "image"
+    }
+  }
+}

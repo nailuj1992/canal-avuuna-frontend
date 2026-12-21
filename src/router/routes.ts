@@ -122,6 +122,26 @@ const routes: RouteRecordRaw[] = [
         meta: { titleKey: 'stories.admin.editorTitle' },
       },
       {
+        // Adaptacion al ingles de un capitulo (el español es siempre el original).
+        path: 'relatos/capitulo/:chapterId/ingles',
+        name: 'admin-adaptation',
+        component: () => import('pages/admin/AdminAdaptationPage.vue'),
+        meta: { titleKey: 'adaptation.title' },
+      },
+      {
+        path: 'relatos/:storyId/adaptaciones/costes',
+        name: 'admin-adaptation-costs',
+        component: () => import('pages/admin/AdminAdaptationCostsPage.vue'),
+        meta: { titleKey: 'adaptation.costs.title' },
+      },
+      {
+        // Ruta fija: tiene prioridad sobre relatos/:storyId.
+        path: 'relatos/glosario',
+        name: 'admin-adaptation-glossary',
+        component: () => import('pages/admin/AdminAdaptationGlossaryPage.vue'),
+        meta: { titleKey: 'adaptation.glossary.title' },
+      },
+      {
         path: 'respaldos',
         name: 'admin-backups',
         component: () => import('pages/admin/AdminBackupsPage.vue'),
