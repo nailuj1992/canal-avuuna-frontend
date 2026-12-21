@@ -82,7 +82,9 @@ export interface StoryBook {
   title: string
   slug: string
   description: string | null
-  chapters: { title: string; slug: string; wordCount: number; publishedAt: string }[]
+  /** Idioma de titulo y descripcion: el pedido si estan traducidos; si no, 'es' (el original). */
+  locale?: string
+  chapters: { title: string; slug: string; wordCount: number; publishedAt: string; locale?: string }[]
 }
 
 /** PublicStorySummaryResponse */
@@ -90,6 +92,7 @@ export interface PublicStorySummary {
   title: string
   slug: string
   description: string | null
+  locale?: string
   bookCount: number
   chapterCount: number
   wordCount: number
@@ -101,6 +104,7 @@ export interface PublicStory {
   title: string
   slug: string
   description: string | null
+  locale?: string
   books: StoryBook[]
 }
 

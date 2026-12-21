@@ -4,8 +4,10 @@
 
     <header v-if="story" class="q-mb-lg">
       <div class="text-overline text-gold">{{ t('stories.kicker') }}</div>
-      <h1 class="text-h4 q-my-xs">{{ story.title }}</h1>
-      <p v-if="story.description" class="text-muted q-mb-none book-description">{{ story.description }}</p>
+      <div :lang="story.locale">
+        <h1 class="text-h4 q-my-xs">{{ story.title }}</h1>
+        <p v-if="story.description" class="text-muted q-mb-none book-description">{{ story.description }}</p>
+      </div>
       <q-btn
         v-if="progress"
         unelevated
@@ -37,15 +39,29 @@
     <div v-else class="column q-gutter-lg">
       <section v-for="book in books" :key="book.slug" class="ca-card q-pa-lg" :aria-labelledby="`book-${book.slug}`">
         <div class="text-overline text-gold">{{ kindLabel(book) }}</div>
-        <h2 :id="`book-${book.slug}`" class="text-h5 q-my-xs">{{ book.title }}</h2>
-        <p v-if="book.description" class="text-muted book-description">{{ book.description }}</p>
+        <div :lang="book.locale">
+          <h2 :id="`book-${book.slug}`" class="text-h5 q-my-xs">{{ book.title }}</h2>
+          <p v-if="book.description" class="text-muted book-description">{{ book.description }}</p>
+        </div>
         <ol class="chapter-list">
           <li v-for="chapter in book.chapters" :key="chapter.slug">
             <router-link
               :to="{ name: 'chapter', params: { storySlug: story!.slug, bookSlug: book.slug, chapterSlug: chapter.slug } }"
               class="chapter-list__link"
             >
-              <span class="chapter-list__title">{{ chapter.title }}</span>
+              <span class="chapter-list__title" :lang="chapter.locale">
+                {{ chapter.title }}
+                <!-- Elegido otro idioma, pero este capitulo aun se lee en el original. -->
+                <q-badge
+                  v-if="untranslated(chapter.locale)"
+                  outline
+                  color="grey-7"
+                  class="q-ml-xs"
+                  :label="t('adaptation.public.originalBadge')"
+                  :aria-label="t('adaptation.public.notTranslated')"
+                  :title="t('adaptation.public.notTranslated')"
+                />
+              </span>
               <span class="text-caption text-muted">
                 {{ formatDate(chapter.publishedAt) }} ·
                 {{ t('stories.minutes', { n: readingMinutes(chapter.wordCount) }) }}
@@ -68,6 +84,7 @@ import type { PublicStory, StoryBook } from 'src/types/story'
 import { formatDate } from 'components/videos/format'
 import { bookNumbers, readingMinutes, toRoman } from 'components/stories/story'
 import { loadProgress } from 'components/stories/progress'
+import { contentLocale, contentParams } from 'src/i18n/content'
 
 const { t } = useI18n()
 const route = useRoute()
@@ -78,16 +95,19 @@ const failed = ref(false)
 const notFound = ref(false)
 const numbers = computed(() => bookNumbers(books.value))
 
-/** Ultimo capitulo leido en este navegador, si sigue publicado. */
+/** Ultimo capitulo leido en este navegador, si sigue publicado, con su titulo en el idioma elegido ahora. */
 const progress = computed(() => {
   if (!story.value) return null
   const saved = loadProgress(story.value.slug)
   if (!saved) return null
-  const exists = books.value.some(
-    (b) => b.slug === saved.bookSlug && b.chapters.some((c) => c.slug === saved.chapterSlug),
-  )
-  return exists ? saved : null
+  const chapter = books.value
+    .find((b) => b.slug === saved.bookSlug)
+    ?.chapters.find((c) => c.slug === saved.chapterSlug)
+  return chapter ? { ...saved, title: chapter.title } : null
 })
+
+const untranslated = (locale: string | undefined) => contentLocale.value !== 'es' && locale === 'es'
+
 
 function kindLabel(book: StoryBook) {
   const n = numbers.value.get(book)
@@ -100,7 +120,9 @@ async function load() {
   loading.value = true
   try {
     const slug = encodeURIComponent(String(route.params.storySlug))
-    const { data } = await api.get<ApiEnvelope<PublicStory>>(`/api/public/stories/${slug}`)
+    const { data } = await api.get<ApiEnvelope<PublicStory>>(`/api/public/stories/${slug}`, {
+      params: contentParams(contentLocale.value),
+    })
     story.value = data.data
     document.title = `${data.data.title} · ${t('site.name')}`
   } catch (error) {
@@ -113,7 +135,7 @@ async function load() {
   }
 }
 
-watch(() => route.params.storySlug, load, { immediate: true })
+watch(() => [route.params.storySlug, contentLocale.value], load, { immediate: true })
 </script>
 
 <style lang="scss">
