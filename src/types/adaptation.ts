@@ -1,4 +1,5 @@
 import type { JSONContent } from '@tiptap/core'
+import type { BookKind } from './story'
 
 /**
  * Adaptaciones al ingles (el español es siempre el original). Espejo de los DTO del back
@@ -211,4 +212,41 @@ export function formatCost(value: number | null | undefined): string {
   if (value === null || value === undefined) return '—'
   const digits = value !== 0 && Math.abs(value) < 0.01 ? 4 : 2
   return `$${value.toFixed(digits)}`
+}
+
+/** TitleAdaptationResponse: titulo y descripcion de un relato o libro en otro idioma (propuesta y publicado). */
+export interface TitleText {
+  title: string
+  description: string | null
+}
+
+export interface TitleGeneration {
+  id: string
+  provider: string
+  model: string
+  promptVersion: string
+  status: 'SUCCEEDED' | 'FAILED'
+  attempts: number
+  inputTokens: number
+  outputTokens: number
+  estimatedCost: number
+  errorMessage: string | null
+  createdAt: string
+}
+
+export interface TitleAdaptation {
+  kind: 'STORY' | 'BOOK'
+  entityId: string
+  bookKind: BookKind | null
+  targetLocale: string
+  source: TitleText | null
+  proposal: TitleText | null
+  proposalOrigin: RevisionOrigin | null
+  proposedAt: string | null
+  proposalOutdated: boolean
+  published: TitleText | null
+  publishedAt: string | null
+  publishedOutdated: boolean
+  lockVersion: number
+  generations: TitleGeneration[]
 }

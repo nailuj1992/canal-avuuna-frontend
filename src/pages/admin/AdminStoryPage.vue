@@ -37,6 +37,15 @@
           :to="story ? { name: 'admin-adaptation-costs', params: { storyId: story.id } } : undefined"
         />
         <q-btn
+          outline
+          no-caps
+          color="primary"
+          icon="translate"
+          :label="t('adaptation.titles.open')"
+          :disable="!story"
+          :to="story ? { name: 'admin-adaptation-titles', params: { storyId: story.id } } : undefined"
+        />
+        <q-btn
           unelevated
           no-caps
           color="primary"

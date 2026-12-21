@@ -161,12 +161,48 @@
       }
     },
     "public": {
-      "language": "Idioma del texto",
-      "es": "Español (original)",
-      "en": "English",
       "adaptedNotice": "Adaptación al inglés del original en español.",
       "outdatedNotice": "El original en español se actualizó después de esta adaptación; puede haber diferencias.",
-      "readOriginal": "Leer el original"
+      "fallbackNotice": "Este capítulo aún no está traducido a este idioma: estás leyendo el original en español.",
+      "originalBadge": "ES",
+      "notTranslated": "Aún sin traducir: se muestra el original en español"
+    },
+    "titles": {
+      "title": "Títulos en inglés",
+      "open": "Títulos en inglés",
+      "intro": "Título y descripción del relato y de cada libro en inglés. La IA solo propone: revisa, corrige si hace falta y publica. Mientras no publiques, los lectores que elijan inglés ven el original en español.",
+      "loadError": "No se pudieron cargar las traducciones de títulos.",
+      "story": "Relato",
+      "original": "Original (español)",
+      "publishedEnglish": "Publicado en inglés",
+      "published": "Publicado",
+      "notPublished": "Sin publicar",
+      "pendingReview": "Propuesta por revisar",
+      "fallbackHint": "Sin traducción publicada: se muestra el original en español.",
+      "publishedOutdated": "El original cambió después de publicar esta traducción. Sigue visible hasta que publiques una nueva.",
+      "proposalOutdated": "El original cambió después de esta propuesta: revísala o genera otra.",
+      "proposal": "Propuesta",
+      "origin": {
+        "AI": "generada por IA",
+        "MANUAL": "escrita a mano"
+      },
+      "englishTitle": "Título en inglés",
+      "englishDescription": "Descripción en inglés",
+      "generate": "Proponer con IA",
+      "aiMissing": "La IA no está configurada en el servidor (OPENAI_API_KEY).",
+      "saveProposal": "Guardar propuesta",
+      "saveFirst": "Guarda los cambios antes de publicar.",
+      "publish": "Publicar",
+      "discard": "Descartar propuesta",
+      "discardConfirm": "Se descarta la propuesta. Lo publicado (si lo hay) no cambia.",
+      "unpublish": "Retirar publicación",
+      "unpublishConfirm": "Los lectores que elijan inglés volverán a ver el original en español.",
+      "generations": "Generaciones con IA: {n} · coste estimado {cost}",
+      "generatedOk": "Propuesta generada: revísala antes de publicarla",
+      "savedOk": "Propuesta guardada",
+      "publishedOk": "Traducción publicada",
+      "discardedOk": "Propuesta descartada",
+      "unpublishedOk": "Publicación retirada"
     }
   }
 }

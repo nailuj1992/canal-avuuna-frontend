@@ -135,6 +135,13 @@ const routes: RouteRecordRaw[] = [
         meta: { titleKey: 'adaptation.costs.title' },
       },
       {
+        // Titulos y descripciones del relato y sus libros en ingles.
+        path: 'relatos/:storyId/adaptaciones/titulos',
+        name: 'admin-adaptation-titles',
+        component: () => import('pages/admin/AdminAdaptationTitlesPage.vue'),
+        meta: { titleKey: 'adaptation.titles.title' },
+      },
+      {
         // Ruta fija: tiene prioridad sobre relatos/:storyId.
         path: 'relatos/glosario',
         name: 'admin-adaptation-glossary',

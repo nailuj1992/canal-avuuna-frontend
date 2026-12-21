@@ -169,7 +169,7 @@ vercel.json — Vercel build (pnpm 11), proxy of backend routes to Railway, SPA 
   folding, stats. Used in `SyncCompareDialog.vue` (tab "Diferencias", informative only: sync decisions stay per
   chapter) and in the adaptation page. **Never diff across languages**: Spanish vs English is the bilingual view.
 
-## AI adaptations (`/admin/relatos/capitulo/:chapterId/ingles`, `/admin/relatos/:storyId/adaptaciones/costes`, `/admin/relatos/glosario`)
+## AI adaptations (`/admin/relatos/capitulo/:chapterId/ingles`, `/admin/relatos/:storyId/adaptaciones/costes`, `/admin/relatos/:storyId/adaptaciones/titulos`, `/admin/relatos/glosario`)
 
 - Spanish is always the original. `AdminAdaptationPage.vue`: request/regenerate (polls
   `GET /api/admin/adaptation-generations/{id}` every 2 s while QUEUED/RUNNING), pending proposals, bilingual review
@@ -179,9 +179,17 @@ vercel.json — Vercel build (pnpm 11), proxy of backend routes to Railway, SPA 
   Unsaved edits are guarded (route leave, beforeunload, switching versions).
 - `AdminAdaptationCostsPage.vue` (cost report and projection), `AdminAdaptationGlossaryPage.vue` (glossary + style
   guide). Types in `src/types/adaptation.ts`; texts in `i18n/*/part_adaptation.json` (parity tested).
-- Public `ChapterPage.vue`: content language is `?lang=en` (UI language is separate: `LanguageSwitcher`); it calls
-  the same API URL with `?locale=en`, shows the toggle only when `availableLocales` has more than Spanish, an
-  adaptation notice and the outdated notice, and falls back to Spanish on 404 (never invented English).
+- `AdminAdaptationTitlesPage.vue`: English title/description of the story and its books (AI proposal → edit →
+  publish; discard / unpublish; `lockVersion`, a 409 reloads; generations with model, tokens and cost).
+- **Public content language = the top `LanguageSwitcher` and nothing else** (`src/i18n/content.ts`:
+  `contentLocale`, `contentParams`). `StoriesPage`, `StoryPage` and `ChapterPage` send `?locale=en` (nothing for
+  Spanish) and reload when the selector changes. Anything not translated and published comes back in Spanish with its
+  `locale` (field by field): the story page marks those chapters with an «ES» badge and the chapter page shows a
+  notice; adapted chapters show the adaptation (and outdated) notice. No per-chapter toggle, no `?lang` state.
+- `?lang=en|es` on any URL (share links, sitemap) only sets that selector (router `beforeEach`, `chooseLocale`) and is
+  removed from the URL. The share button adds `?lang=en` when English is selected.
+- Reading progress (`components/stories/progress.ts`) stores slugs only; the story page shows the chapter title in
+  the current language (old entries with a stored title still work).
 - The OpenAI key lives only in the backend; the front never calls an AI provider (no CSP change needed).
 
 ## Content-Security-Policy
