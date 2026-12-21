@@ -61,11 +61,13 @@
 
     <q-page-container>
       <router-view />
+      <ScrollTopButton />
     </q-page-container>
   </q-layout>
 </template>
 
 <script setup lang="ts">
+import ScrollTopButton from 'components/ScrollTopButton.vue'
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'

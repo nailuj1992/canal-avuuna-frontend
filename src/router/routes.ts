@@ -142,6 +142,13 @@ const routes: RouteRecordRaw[] = [
         meta: { titleKey: 'adaptation.titles.title' },
       },
       {
+        // Ruta fija: tiene prioridad sobre relatos/:storyId. Todas las generaciones con IA.
+        path: 'relatos/historial-ia',
+        name: 'admin-ai-history',
+        component: () => import('pages/admin/AdminAiHistoryPage.vue'),
+        meta: { titleKey: 'adaptation.history.title' },
+      },
+      {
         // Ruta fija: tiene prioridad sobre relatos/:storyId.
         path: 'relatos/glosario',
         name: 'admin-adaptation-glossary',

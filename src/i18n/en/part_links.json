@@ -4,7 +4,8 @@
     "save": "Save",
     "edit": "Edit",
     "delete": "Delete",
-    "retry": "Retry"
+    "retry": "Retry",
+    "scrollTop": "Back to top"
   },
   "links": {
     "title": "Official links",

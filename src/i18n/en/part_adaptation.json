@@ -203,6 +203,28 @@
       "publishedOk": "Translation published",
       "discardedOk": "Proposal discarded",
       "unpublishedOk": "Unpublished"
+    },
+    "history": {
+      "title": "AI history",
+      "open": "AI history",
+      "back": "Back to stories",
+      "intro": "Every AI generation (chapters and story and book titles): model, calls, tokens, estimated cost and errors. Each chapter generation adds up its calls (one per block, plus retries).",
+      "period": "Period",
+      "lastDays": "Last {n} days",
+      "all": "All",
+      "loadError": "The history could not be loaded.",
+      "generations": "Generations",
+      "succeededFailed": "{ok} succeeded · {ko} failed",
+      "truncated": "Showing the {n} most recent; totals include all of them. Narrow the period to see the rest.",
+      "empty": "No generations in this period.",
+      "what": "What",
+      "calls": "Calls / blocks",
+      "deleted": "(deleted)",
+      "kind": {
+        "CHAPTER": "Chapter",
+        "STORY": "Story title",
+        "BOOK": "Book title"
+      }
     }
   }
 }

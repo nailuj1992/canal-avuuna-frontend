@@ -214,6 +214,43 @@ export function formatCost(value: number | null | undefined): string {
   return `$${value.toFixed(digits)}`
 }
 
+/** AiHistory: generaciones con IA de un periodo (capitulos y titulos) con sus totales. */
+export interface AiHistoryEntry {
+  id: string
+  createdAt: string
+  kind: 'CHAPTER' | 'STORY' | 'BOOK'
+  entityId: string | null
+  storyId: string | null
+  storyTitle: string | null
+  title: string | null
+  targetLocale: string | null
+  status: GenerationStatus
+  provider: string
+  model: string
+  promptVersion: string
+  attempts: number
+  segments: number
+  sourceWords: number
+  inputTokens: number
+  outputTokens: number
+  estimatedCost: number
+  errorMessage: string | null
+}
+
+export interface AiHistory {
+  from: string
+  to: string
+  entries: AiHistoryEntry[]
+  truncated: boolean
+  generations: number
+  succeeded: number
+  failed: number
+  inputTokens: number
+  outputTokens: number
+  estimatedCost: number
+  models: string[]
+}
+
 /** TitleAdaptationResponse: titulo y descripcion de un relato o libro en otro idioma (propuesta y publicado). */
 export interface TitleText {
   title: string

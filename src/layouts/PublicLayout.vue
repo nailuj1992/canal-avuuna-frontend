@@ -43,6 +43,7 @@
 
     <q-page-container>
       <router-view />
+      <ScrollTopButton />
     </q-page-container>
 
     <q-footer class="app-footer bg-transparent">
@@ -55,6 +56,7 @@
 </template>
 
 <script setup lang="ts">
+import ScrollTopButton from 'components/ScrollTopButton.vue'
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute } from 'vue-router'

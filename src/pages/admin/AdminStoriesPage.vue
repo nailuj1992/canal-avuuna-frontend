@@ -15,6 +15,14 @@
           :label="t('adaptation.glossary.open')"
           :to="{ name: 'admin-adaptation-glossary' }"
         />
+        <q-btn
+          outline
+          no-caps
+          color="primary"
+          icon="history"
+          :label="t('adaptation.history.open')"
+          :to="{ name: 'admin-ai-history' }"
+        />
         <q-btn unelevated no-caps color="primary" icon="add" :label="t('stories.admin.newStory')" @click="openStory(null)" />
       </div>
     </div>
