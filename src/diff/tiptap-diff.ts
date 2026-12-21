@@ -120,7 +120,7 @@ export function flattenDocument(doc: unknown): DiffBlock[] {
       case 'image': {
         const attrs = node.attrs ?? {}
         const image = {
-          src: String(attrs.src ?? ''),
+          src: typeof attrs.src === 'string' ? attrs.src : '',
           alt: stringOrNull(attrs.alt),
           align: stringOrNull(attrs.align),
           width: typeof attrs.width === 'number' ? attrs.width : null,
@@ -157,7 +157,7 @@ function inlineRuns(content: JsonNode[]): Run[] {
       const marks = (node.marks ?? [])
         .map((m) => m.type)
         .filter((m): m is DiffMark => typeof m === 'string' && MARK_SET.has(m))
-        .sort()
+        .sort((x, y) => x.localeCompare(y))
       runs.push({ text: node.text, marks })
     }
   }
@@ -215,43 +215,45 @@ function diffSequences(a: string[], b: string[]): { ops: Op[]; approximate: bool
   for (let i = 0; i < start; i++) ops.push({ op: 'equal', a: i, b: i })
   const n = endA - start
   const m = endB - start
-  let approximate = false
-  if (n > 0 && m > 0 && (n + 1) * (m + 1) <= MAX_LCS_CELLS) {
-    // Tabla de longitudes desde el final, para reconstruir el camino hacia delante.
-    const width = m + 1
-    const table = new Uint32Array((n + 1) * width)
-    for (let i = n - 1; i >= 0; i--) {
-      for (let j = m - 1; j >= 0; j--) {
-        table[i * width + j] =
-          a[start + i] === b[start + j]
-            ? (table[(i + 1) * width + j + 1] as number) + 1
-            : Math.max(table[(i + 1) * width + j] as number, table[i * width + j + 1] as number)
-      }
-    }
-    let i = 0
-    let j = 0
-    while (i < n && j < m) {
-      if (a[start + i] === b[start + j]) {
-        ops.push({ op: 'equal', a: start + i, b: start + j })
-        i++
-        j++
-      } else if ((table[(i + 1) * width + j] as number) >= (table[i * width + j + 1] as number)) {
-        ops.push({ op: 'delete', a: start + i })
-        i++
-      } else {
-        ops.push({ op: 'insert', b: start + j })
-        j++
-      }
-    }
-    for (; i < n; i++) ops.push({ op: 'delete', a: start + i })
-    for (; j < m; j++) ops.push({ op: 'insert', b: start + j })
+  const exact = n > 0 && m > 0 && (n + 1) * (m + 1) <= MAX_LCS_CELLS
+  if (exact) {
+    lcsOps(a, b, start, n, m, ops)
   } else {
-    approximate = n > 0 && m > 0
     for (let i = 0; i < n; i++) ops.push({ op: 'delete', a: start + i })
     for (let j = 0; j < m; j++) ops.push({ op: 'insert', b: start + j })
   }
   for (let k = 0; k < a.length - endA; k++) ops.push({ op: 'equal', a: endA + k, b: endB + k })
-  return { ops, approximate }
+  return { ops, approximate: !exact && n > 0 && m > 0 }
+}
+
+/** LCS exacta del tramo central ({@code n} x {@code m} elementos desde {@code start}). */
+function lcsOps(a: string[], b: string[], start: number, n: number, m: number, ops: Op[]) {
+  // Tabla de longitudes desde el final, para reconstruir el camino hacia delante.
+  const width = m + 1
+  const table = new Uint32Array((n + 1) * width)
+  const at = (i: number, j: number) => table[i * width + j] as number
+  for (let i = n - 1; i >= 0; i--) {
+    for (let j = m - 1; j >= 0; j--) {
+      table[i * width + j] = a[start + i] === b[start + j] ? at(i + 1, j + 1) + 1 : Math.max(at(i + 1, j), at(i, j + 1))
+    }
+  }
+  let i = 0
+  let j = 0
+  while (i < n && j < m) {
+    if (a[start + i] === b[start + j]) {
+      ops.push({ op: 'equal', a: start + i, b: start + j })
+      i++
+      j++
+    } else if (at(i + 1, j) >= at(i, j + 1)) {
+      ops.push({ op: 'delete', a: start + i })
+      i++
+    } else {
+      ops.push({ op: 'insert', b: start + j })
+      j++
+    }
+  }
+  for (; i < n; i++) ops.push({ op: 'delete', a: start + i })
+  for (; j < m; j++) ops.push({ op: 'insert', b: start + j })
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -283,37 +285,52 @@ export function diffInline(oldRuns: Run[], newRuns: Run[]) {
     a.map((t) => t.text),
     b.map((t) => t.text),
   )
-  const oldSegments: Segment[] = []
-  const newSegments: Segment[] = []
-  let wordsAdded = 0
-  let wordsRemoved = 0
-  let formatChanged = false
-  for (const op of ops) {
-    if (op.op === 'equal') {
-      const ta = a[op.a] as Token
-      const tb = b[op.b] as Token
-      const format = !sameMarks(ta.marks, tb.marks)
-      if (format && ta.text.trim() !== '') formatChanged = true
-      oldSegments.push({ ...ta, op: format ? 'format' : 'equal' })
-      newSegments.push({ ...tb, op: format ? 'format' : 'equal' })
-    } else if (op.op === 'delete') {
-      const ta = a[op.a] as Token
-      if (isWord(ta.text)) wordsRemoved++
-      oldSegments.push({ ...ta, op: 'delete' })
-    } else {
-      const tb = b[op.b] as Token
-      if (isWord(tb.text)) wordsAdded++
-      newSegments.push({ ...tb, op: 'insert' })
-    }
+  const acc: InlineAccumulator = {
+    oldSegments: [],
+    newSegments: [],
+    wordsAdded: 0,
+    wordsRemoved: 0,
+    formatChanged: false,
   }
+  for (const op of ops) applyInlineOp(op, a, b, acc)
   const sameOp = (x: Segment, y: Segment) => x.op === y.op
   return {
-    oldSegments: mergeRuns(oldSegments, sameOp),
-    newSegments: mergeRuns(newSegments, sameOp),
-    wordsAdded,
-    wordsRemoved,
-    formatChanged,
+    oldSegments: mergeRuns(acc.oldSegments, sameOp),
+    newSegments: mergeRuns(acc.newSegments, sameOp),
+    wordsAdded: acc.wordsAdded,
+    wordsRemoved: acc.wordsRemoved,
+    formatChanged: acc.formatChanged,
   }
+}
+
+interface InlineAccumulator {
+  oldSegments: Segment[]
+  newSegments: Segment[]
+  wordsAdded: number
+  wordsRemoved: number
+  formatChanged: boolean
+}
+
+function applyInlineOp(op: Op, a: Token[], b: Token[], acc: InlineAccumulator) {
+  if (op.op === 'delete') {
+    const ta = a[op.a] as Token
+    if (isWord(ta.text)) acc.wordsRemoved++
+    acc.oldSegments.push({ ...ta, op: 'delete' })
+    return
+  }
+  if (op.op === 'insert') {
+    const tb = b[op.b] as Token
+    if (isWord(tb.text)) acc.wordsAdded++
+    acc.newSegments.push({ ...tb, op: 'insert' })
+    return
+  }
+  const ta = a[op.a] as Token
+  const tb = b[op.b] as Token
+  const format = !sameMarks(ta.marks, tb.marks)
+  if (format && ta.text.trim() !== '') acc.formatChanged = true
+  const segmentOp = format ? 'format' : 'equal'
+  acc.oldSegments.push({ ...ta, op: segmentOp })
+  acc.newSegments.push({ ...tb, op: segmentOp })
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -437,57 +454,72 @@ function pairHunk(
   const pushInserted = (until: number) => {
     for (; next < until; next++) {
       const b = inserted[next] as number
-      const block = newBlocks[b] as DiffBlock
-      lines.push({ type: 'added', oldNo: null, newNo: b + 1, old: null, new: block })
-      stats.added++
-      stats.wordsAdded += words(block.text).length
-      if (block.kind === 'image') stats.imageChanges++
-      if (block.kind === 'heading') stats.headingChanges++
+      lines.push(addedLine(b, newBlocks[b] as DiffBlock, stats))
     }
   }
   for (const a of deleted) {
     const oldBlock = oldBlocks[a] as DiffBlock
-    let match = -1
-    // Se mira una ventana corta: un parrafo movido lejos se ve como borrado + añadido, que es mas honesto.
-    for (let j = next; j < Math.min(inserted.length, next + 8); j++) {
-      if (blockSimilarity(oldBlock, newBlocks[inserted[j] as number] as DiffBlock) >= MODIFIED_THRESHOLD) {
-        match = j
-        break
-      }
-    }
+    const match = findMatch(oldBlock, inserted, next, newBlocks)
     if (match < 0) {
-      lines.push({ type: 'removed', oldNo: a + 1, newNo: null, old: oldBlock, new: null })
-      stats.removed++
-      stats.wordsRemoved += words(oldBlock.text).length
-      if (oldBlock.kind === 'image') stats.imageChanges++
-      if (oldBlock.kind === 'heading') stats.headingChanges++
+      lines.push(removedLine(a, oldBlock, stats))
       continue
     }
     pushInserted(match)
     const b = inserted[match] as number
-    const newBlock = newBlocks[b] as DiffBlock
-    const inline = diffInline(oldBlock.runs, newBlock.runs)
-    const changes = blockChanges(oldBlock, newBlock, inline.formatChanged, oldBlock.text !== newBlock.text)
-    lines.push({
-      type: 'modified',
-      oldNo: a + 1,
-      newNo: b + 1,
-      old: oldBlock,
-      new: newBlock,
-      oldSegments: inline.oldSegments,
-      newSegments: inline.newSegments,
-      changes,
-    })
-    stats.modified++
-    stats.wordsAdded += inline.wordsAdded
-    stats.wordsRemoved += inline.wordsRemoved
-    if (changes.includes('format')) stats.formatChanges++
-    if (changes.includes('image')) stats.imageChanges++
-    if (oldBlock.kind === 'heading' || newBlock.kind === 'heading') stats.headingChanges++
+    lines.push(modifiedLine(a, oldBlock, b, newBlocks[b] as DiffBlock, stats))
     next = match + 1
   }
   pushInserted(inserted.length)
   return lines
+}
+
+/** Primer añadido pendiente suficientemente parecido, en una ventana corta (un parrafo movido lejos se ve como
+ * borrado + añadido, que es mas honesto). -1 si no hay. */
+function findMatch(oldBlock: DiffBlock, inserted: number[], from: number, newBlocks: DiffBlock[]): number {
+  for (let j = from; j < Math.min(inserted.length, from + 8); j++) {
+    if (blockSimilarity(oldBlock, newBlocks[inserted[j] as number] as DiffBlock) >= MODIFIED_THRESHOLD) return j
+  }
+  return -1
+}
+
+function countKind(block: DiffBlock, stats: DiffStats) {
+  if (block.kind === 'image') stats.imageChanges++
+  if (block.kind === 'heading') stats.headingChanges++
+}
+
+function addedLine(b: number, block: DiffBlock, stats: DiffStats): DiffLine {
+  stats.added++
+  stats.wordsAdded += words(block.text).length
+  countKind(block, stats)
+  return { type: 'added', oldNo: null, newNo: b + 1, old: null, new: block }
+}
+
+function removedLine(a: number, block: DiffBlock, stats: DiffStats): DiffLine {
+  stats.removed++
+  stats.wordsRemoved += words(block.text).length
+  countKind(block, stats)
+  return { type: 'removed', oldNo: a + 1, newNo: null, old: block, new: null }
+}
+
+function modifiedLine(a: number, oldBlock: DiffBlock, b: number, newBlock: DiffBlock, stats: DiffStats): DiffLine {
+  const inline = diffInline(oldBlock.runs, newBlock.runs)
+  const changes = blockChanges(oldBlock, newBlock, inline.formatChanged, oldBlock.text !== newBlock.text)
+  stats.modified++
+  stats.wordsAdded += inline.wordsAdded
+  stats.wordsRemoved += inline.wordsRemoved
+  if (changes.includes('format')) stats.formatChanges++
+  if (changes.includes('image')) stats.imageChanges++
+  if (oldBlock.kind === 'heading' || newBlock.kind === 'heading') stats.headingChanges++
+  return {
+    type: 'modified',
+    oldNo: a + 1,
+    newNo: b + 1,
+    old: oldBlock,
+    new: newBlock,
+    oldSegments: inline.oldSegments,
+    newSegments: inline.newSegments,
+    changes,
+  }
 }
 
 // ---------------------------------------------------------------------------------------------------------------
