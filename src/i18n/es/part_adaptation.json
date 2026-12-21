@@ -203,6 +203,28 @@
       "publishedOk": "Traducción publicada",
       "discardedOk": "Propuesta descartada",
       "unpublishedOk": "Publicación retirada"
+    },
+    "history": {
+      "title": "Historial de IA",
+      "open": "Historial de IA",
+      "back": "Volver a relatos",
+      "intro": "Todas las generaciones con IA (capítulos y títulos de relatos y libros): modelo, llamadas, tokens, coste estimado y errores. Cada generación de capítulo suma sus llamadas (una por bloque, más los reintentos).",
+      "period": "Periodo",
+      "lastDays": "Últimos {n} días",
+      "all": "Todos",
+      "loadError": "No se pudo cargar el historial.",
+      "generations": "Generaciones",
+      "succeededFailed": "{ok} completadas · {ko} fallidas",
+      "truncated": "Se muestran las {n} más recientes; los totales incluyen todas. Reduce el periodo para ver el resto.",
+      "empty": "No hay generaciones en este periodo.",
+      "what": "Qué",
+      "calls": "Llamadas / bloques",
+      "deleted": "(eliminado)",
+      "kind": {
+        "CHAPTER": "Capítulo",
+        "STORY": "Título del relato",
+        "BOOK": "Título del libro"
+      }
     }
   }
 }

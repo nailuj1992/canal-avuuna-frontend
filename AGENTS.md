@@ -22,7 +22,8 @@ src/
   i18n/                — index.ts (createI18n, default es), locale.ts (applyLocale / chooseLocale)
   router/              — routes.ts (table) + index.ts (guard, RouteMeta typing)
   stores/admin-store.ts — admin session (profile from GET /api/admin/me)
-  layouts/             — PublicLayout (site), AdminLayout (panel), BlankLayout (login, 404)
+  layouts/             — PublicLayout (site), AdminLayout (panel), BlankLayout (login, 404); all three include
+                         ScrollTopButton (floating "back to top", inside q-page-container)
   pages/public/, pages/admin/
   types/               — hand-written mirrors of backend DTOs (keep in sync manually)
 vercel.json — Vercel build (pnpm 11), proxy of backend routes to Railway, SPA rewrite, security and cache headers
@@ -179,6 +180,8 @@ vercel.json — Vercel build (pnpm 11), proxy of backend routes to Railway, SPA 
   Unsaved edits are guarded (route leave, beforeunload, switching versions).
 - `AdminAdaptationCostsPage.vue` (cost report and projection), `AdminAdaptationGlossaryPage.vue` (glossary + style
   guide). Types in `src/types/adaptation.ts`; texts in `i18n/*/part_adaptation.json` (parity tested).
+- `AdminAiHistoryPage.vue` (`/admin/relatos/historial-ia`, button on the stories page): every AI generation
+  (chapters and titles) from `GET /api/admin/adaptation-history`, period presets, status/model filters, totals.
 - `AdminAdaptationTitlesPage.vue`: English title/description of the story and its books (AI proposal → edit →
   publish; discard / unpublish; `lockVersion`, a 409 reloads; generations with model, tokens and cost).
 - **Public content language = the top `LanguageSwitcher` and nothing else** (`src/i18n/content.ts`:

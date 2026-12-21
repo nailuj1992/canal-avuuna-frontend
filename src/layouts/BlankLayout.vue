@@ -9,11 +9,13 @@
         <LanguageSwitcher />
       </div>
       <router-view />
+      <ScrollTopButton />
     </q-page-container>
   </q-layout>
 </template>
 
 <script setup lang="ts">
+import ScrollTopButton from 'components/ScrollTopButton.vue'
 import BrandLink from 'components/BrandLink.vue'
 import LanguageSwitcher from 'components/LanguageSwitcher.vue'
 import ThemeToggle from 'components/ThemeToggle.vue'
