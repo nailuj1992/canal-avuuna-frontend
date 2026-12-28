@@ -56,6 +56,11 @@ a {
   color: var(--ca-muted);
 }
 
+// Descripciones de relatos y libros: respetan los saltos de linea con que se guardaron (lista y pagina del relato).
+.book-description {
+  white-space: pre-line;
+}
+
 .text-gold {
   color: var(--ca-gold);
 }
