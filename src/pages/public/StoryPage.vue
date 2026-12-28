@@ -143,10 +143,6 @@ watch(() => [route.params.storySlug, contentLocale.value], load, { immediate: tr
   max-width: 820px;
 }
 
-.book-description {
-  white-space: pre-line;
-}
-
 .chapter-list {
   margin: 12px 0 0;
   padding: 0;
